@@ -61,6 +61,7 @@ html.js:not(.ready) .cv-top,html.js:not(.ready) .hint{opacity:0}
 #cover.open .cv-top,#cover.open .hint,#cover.open .ring,#cover.open .sealmono{opacity:0;animation:none}
 #bloom{position:fixed;inset:0;background:radial-gradient(circle,#fffaf0,#f3e3bd);opacity:0;pointer-events:none;transition:opacity .7s;z-index:9}
 #bloom.on{opacity:1}
+#demo{position:fixed;z-index:8;inset:10px auto auto 10px;margin:0;padding:1px 12px 4px;font-size:14px;font-weight:700;line-height:1.5;color:#4a3509;background:rgba(255,251,240,.86);border:1px solid var(--gold);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 </style>
 <button id="cover" type="button" aria-label="فتح الدعوة">
   <img src="cover2.jpg" alt="ظرف عاجي بحافة ذهبية وختم شمع ذهبي على حرير بيج">
@@ -75,6 +76,7 @@ html.js:not(.ready) .cv-top,html.js:not(.ready) .hint{opacity:0}
 </button>
 <div id="bg" aria-hidden="true"></div>
 <div id="bloom" aria-hidden="true"></div>
+<p id="demo">نموذج للعرض</p>
 <style>
 #snd{position:fixed;z-index:8;inset:auto auto 16px 16px;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:rgba(255,251,240,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:none;place-items:center;cursor:pointer;box-shadow:0 8px 18px -8px rgba(125,95,34,.6)}
 #snd.show{display:grid}
@@ -227,7 +229,7 @@ html.js:not(.ready) .cv-top,html.js:not(.ready) .hint{opacity:0}
       <p style="font-size:23px;font-weight:700">الاستقبال يبدأ 7:00 مساءً</p>
       <div class="icos">
         <a class="ico" href="https://www.google.com/maps/search/?api=1&query=24.3721885%2C54.6672211&query_place_id=ChIJr_93Cic2Xj4R-kNZOgmcXbM"><span class="med i-pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><b>افتحي الخريطة</b></a>
-        <a class="ico" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%D8%B2%D9%81%D8%A7%D9%81%20%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85%20%D9%88%D9%81%D8%A7%D8%B7%D9%85%D8%A9&dates=20270103T123000Z/20270103T180000Z&location=Al%20Orgwana%20Wedding%20Hall%2C%20Al%20Shawamekh%2C%20Abu%20Dhabi"><span class="med i-cal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 9.5h16M8 3v4M16 3v4"/><text x="12" y="18" text-anchor="middle">3</text></svg></span><b>أضيفيه للتقويم</b></a>
+        <a class="ico" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%D8%B2%D9%81%D8%A7%D9%81%20%D8%B9%D9%8A%D8%B3%D9%89%20%D9%88%D9%81%D8%AC%D8%B1&dates=20270103T123000Z/20270103T180000Z&location=Al%20Orgwana%20Wedding%20Hall%2C%20Al%20Shawamekh%2C%20Abu%20Dhabi"><span class="med i-cal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 9.5h16M8 3v4M16 3v4"/><text x="12" y="18" text-anchor="middle">3</text></svg></span><b>أضيفيه للتقويم</b></a>
       </div>
       <button type="button" class="turn" id="unturn">رجوع للبطاقة</button>
     </div>
