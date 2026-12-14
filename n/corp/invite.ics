@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Hayyakum//Invitation//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:n-corp-20270415T150000Z@hayyakum.net
+DTSTAMP:20261214T094340Z
+DTSTART:20270415T150000Z
+DTEND:20270415T190000Z
+SUMMARY:Madar Group - HQ Opening
+LOCATION:مقر مجموعة مدار، جزيرة الريم، أبوظب
+ ي
+URL:https://www.google.com/maps/search/?api=1&query=24.4990%2C54.4060
+DESCRIPTION:الموقع على الخريطة: https://www.google.com/maps
+ /search/?api=1&query=24.4990%2C54.4060
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Madar Group - HQ Opening
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

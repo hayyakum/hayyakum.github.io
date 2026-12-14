@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Hayyakum//Invitation//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:n-grad-royal-20270506T150000Z@hayyakum.net
+DTSTAMP:20261214T094340Z
+DTSTART:20270506T150000Z
+DTEND:20270506T190000Z
+SUMMARY:حفل تخرج مريم
+LOCATION:قاعة الاحتفالات، مدينة خليفة، أبوظب
+ ي
+URL:https://www.google.com/maps/search/?api=1&query=24.4210%2C54.5780
+DESCRIPTION:الموقع على الخريطة: https://www.google.com/maps
+ /search/?api=1&query=24.4210%2C54.5780
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:حفل تخرج مريم
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Hayyakum//Invitation//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:n-ramadan-20270219T140000Z@hayyakum.net
+DTSTAMP:20261214T094340Z
+DTSTART:20270219T140000Z
+DTEND:20270219T170000Z
+SUMMARY:عزيمة فطور رمضان
+LOCATION:مجلس المنصوري، البطين، أبوظبي
+URL:https://www.google.com/maps/search/?api=1&query=24.4539%2C54.3773
+DESCRIPTION:الموقع على الخريطة: https://www.google.com/maps
+ /search/?api=1&query=24.4539%2C54.3773
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:عزيمة فطور رمضان
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
