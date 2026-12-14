@@ -218,7 +218,7 @@ footer .d,footer .w{color:#e3c77f}
 </svg>
   <p class="adhan"><small>أذان المغرب يوم العزيمة في <span id="emn">أبوظبي</span></small><b id="mt">–:–</b><span>مساءً</span></p>
   <div class="emi" id="emi" role="group" aria-label="اختر الإمارة"></div>
-  <p class="note">الوقت محسوب فلكياً حسب الإمارة، وقد يختلف دقيقة أو دقيقتين</p>
+  <p class="note">الوقت محسوب حسب موقع كل إمارة، وقد يختلف دقيقة أو دقيقتين عن تقويم الأوقاف</p>
 </section>
 
 <section id="date" class="rise">
@@ -333,21 +333,21 @@ function fxLoop(){fx.clearRect(0,0,innerWidth,innerHeight);
     if(p.round){fx.beginPath();fx.arc(0,0,p.w/2.4,0,6.28);fx.fill()}else{fx.scale(1,Math.cos(p.l/6));fx.fillRect(-p.w/2,-p.h/2,p.w,p.h)}fx.restore()}
   if(parts.length)requestAnimationFrame(fxLoop);else{fxOn=false;fx.clearRect(0,0,innerWidth,innerHeight)}}
 
-// sunset (NOAA) + 2 min, UAE time (UTC+4)
+// sunset (NOAA) + 4 min, matching the Awqaf tables (Abu Dhabi, Dubai, RAK checked), UAE time (UTC+4)
 const EM=[['أبوظبي',24.4539,54.3773],['دبي',25.2048,55.2708],['الشارقة',25.3463,55.4209],['عجمان',25.4052,55.5136],['أم القيوين',25.5647,55.5552],['رأس الخيمة',25.8007,55.9762],['الفجيرة',25.1288,56.3265],['العين',24.2075,55.7447]];
 const EV=[2027,2,19],VENUE=0;
-function maghrib(lat,lng){const [y,m,d]=EV,N=Math.round((Date.UTC(y,m-1,d)-Date.UTC(y,0,0))/864e5),g=2*Math.PI/365*(N-1+(18-4-12)/24),r=Math.PI/180;
+function maghrib(lat,lng,add){const [y,m,d]=EV,N=Math.round((Date.UTC(y,m-1,d)-Date.UTC(y,0,0))/864e5),g=2*Math.PI/365*(N-1+(18-4-12)/24),r=Math.PI/180;
   const eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g));
   const de=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g);
   const ha=Math.acos(Math.cos(90.833*r)/(Math.cos(lat*r)*Math.cos(de))-Math.tan(lat*r)*Math.tan(de))/r;
-  return Math.round(720-4*(lng-ha)-eq+240+2)}
+  return Math.round(720-4*(lng-ha)-eq+240+(add||4))}
 const fmt=t=>(Math.floor(t/60)-12)+':'+String(t%60).padStart(2,'0');
-function setEm(i){const e=EM[i],t=maghrib(e[1],e[2]);$('mt').textContent=fmt(t);$('emn').textContent=e[0];
+function setEm(i){const e=EM[i],t=maghrib(e[1],e[2],e[3]);$('mt').textContent=fmt(t);$('emn').textContent=e[0];
   [...$('emi').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i))}
 $('emi').innerHTML=EM.map((e,i)=>'<button type="button" aria-pressed="false">'+e[0]+'</button>').join('');
 [...$('emi').children].forEach((b,i)=>b.addEventListener('click',()=>setEm(i)));setEm(VENUE);
 // countdown runs to maghrib at the venue
-(function(){const t=maghrib(EM[VENUE][1],EM[VENUE][2]);T=Date.UTC(EV[0],EV[1]-1,EV[2],0,t-240);tick()})();
+(function(){const t=maghrib(EM[VENUE][1],EM[VENUE][2],EM[VENUE][3]);T=Date.UTC(EV[0],EV[1]-1,EV[2],0,t-240);tick()})();
 once($('mg'),()=>$('mg').classList.add('seen'),.45);
 
 // twinkling stars
