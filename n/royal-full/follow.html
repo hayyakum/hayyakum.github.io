@@ -29,10 +29,12 @@ li:last-child{border-bottom:0}
 .when{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:16px;color:var(--muted);direction:ltr;text-align:right}
 .msg{margin-top:6px;padding:10px 14px;background:#fffdf8;border-inline-start:3px solid var(--gold);white-space:pre-wrap;overflow-wrap:anywhere}
 button{font:inherit;font-weight:700;font-size:18px;padding:6px 26px 9px;border:1px solid #8a6a26;background:linear-gradient(135deg,#8a6a26,#c9a352 50%,#8a6a26);color:#fffaf0;cursor:pointer;justify-self:center}
+#demo{position:fixed;z-index:8;inset:10px auto auto 10px;margin:0;padding:1px 12px 4px;font-size:14px;font-weight:700;line-height:1.5;color:#4a3509;background:rgba(255,251,240,.9);border:1px solid var(--gold)}
 #state{text-align:center;font-weight:700}
 </style>
 </head>
 <body>
+<p id="demo" hidden>نموذج للعرض</p>
 <main>
   <div class="box"><h1 id="ttl">متابعة الدعوة</h1><p class="sub">زفاف عيسى وفجر · 5 مارس 2027</p></div>
   <div class="box tiles"><div><b id="yes">–</b><span>مؤكدات</span></div><div><b id="no">–</b><span>معتذرات</span></div><div><b id="guests">–</b><span>مجموع الحاضرات</span></div></div>
@@ -43,15 +45,22 @@ button{font:inherit;font-weight:700;font-size:18px;padding:6px 26px 9px;border:1
 const SB='https://bussybewfaxvkqxiiljp.supabase.co',SK='sb_publishable_8AWpY-J9vFhKI5ZSlIrDOg_h1qE0sgp';
 const $=id=>document.getElementById(id),key=decodeURIComponent(location.hash.slice(1));
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+const H=36e5,now=Date.now(),DEMO={ok:true,role:'host',yes:3,no:1,guests:8,rows:[
+ {name:'أم سعيد',attending:true,guests:3,at:now-2*H,message:'ألف مبروك يا فجر، الله يتمم عليكم بخير'},
+ {name:'مريم علي',attending:true,guests:2,at:now-5*H,message:''},
+ {name:'شما خالد',attending:false,guests:0,at:now-9*H,message:'سامحيني ما بقدر أحضر، مبروك من القلب'},
+ {name:'نورة',attending:true,guests:3,at:now-26*H,message:'متحمسين نشوفج عروس'}]};
 async function load(){
   const st=$('state'),ul=$('list');
-  if(!key){st.textContent='الرابط ناقص. افتحي الرابط الكامل اللي وصلج.';return}
   st.textContent='جاري التحميل…';
   try{
-    const r=await fetch(SB+'/rest/v1/rpc/wedding_view',{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json'},body:JSON.stringify({p_key:key})});
+    let d;
+    // sample page: with no key it shows made-up replies, so visitors can see what the couple gets
+    if(!key){$('demo').hidden=false;d=DEMO}
+    else{const r=await fetch(SB+'/rest/v1/rpc/wedding_view',{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json'},body:JSON.stringify({p_key:key})});
     if(!r.ok)throw new Error(r.status);
-    const d=await r.json();
-    if(!d.ok){st.textContent='الرابط غير صحيح.';return}
+    d=await r.json();
+    if(!d.ok){st.textContent='الرابط غير صحيح.';return}}
     $('ttl').textContent=d.role==='bride'?'ردود الضيفات ورسايل العروس':'متابعة تأكيد الحضور';
     $('yes').textContent=d.yes;$('no').textContent=d.no;$('guests').textContent=d.guests;
     ul.textContent='';
