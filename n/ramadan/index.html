@@ -154,7 +154,7 @@ footer .w{font-size:18px;color:#efe2c0}
   <span class="cv-top">
     <span class="eyebrow">Ramadan Kareem</span>
     <span class="cv-t foil lightfoil">رمضان كريم</span>
-    <span class="cv-s">دعوة على مائدة الإفطار</span>
+    <span class="cv-s">دعوة إفطار</span>
   </span>
   <span class="hint">المس الفانوس عشان ينوّر<b>TAP THE LANTERN</b></span>
 </button>
@@ -183,7 +183,7 @@ footer .w{font-size:18px;color:#efe2c0}
   <p class="eyebrow">Iftar Invitation</p>
   <p class="lead">بمناسبة شهر رمضان المبارك</p>
   <p class="host"><span>يتشرف</span>خليفة أحمد المنصوري</p>
-  <p class="lead">بدعوتكم لمشاركته مائدة الإفطار</p>
+  <p class="lead">بدعوتكم لتناول طعام الإفطار</p>
   <p class="big"><span class="foil">حيّاكم الله</span></p>
   <p class="hijri">الجمعة 12 رمضان 1448</p>
   <p class="greg">19 فبراير 2027 · مع أذان المغرب</p>
@@ -273,7 +273,7 @@ footer .w{font-size:18px;color:#efe2c0}
   <h2 class="foil">تأكيد الحضور</h2>
   <form id="f" novalidate>
     <label>الاسم<input name="nm" autocomplete="name"></label>
-    <div class="seg" role="group" aria-label="الحضور"><label><input type="radio" name="att" value="yes" checked>بحضر بإذن الله</label><label><input type="radio" name="att" value="no">أعتذر</label></div>
+    <div class="seg" role="group" aria-label="الحضور"><label><input type="radio" name="att" value="yes" checked>سأحضر بإذن الله</label><label><input type="radio" name="att" value="no">أعتذر عن الحضور</label></div>
     <label>عدد الحضور<select name="cnt"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
     <label>دعوة أو رسالة للمعزب<textarea name="msg"></textarea></label>
     <button class="sub" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>إرسال</button>
@@ -281,7 +281,7 @@ footer .w{font-size:18px;color:#efe2c0}
   </form>
 </section>
 </main>
-<footer><p class="n foil">رمضان كريم</p><p class="w">تقبّل الله منا ومنكم</p></footer>
+<footer><p class="n foil">مبارك عليكم الشهر</p><p class="w">تقبّل الله صيامكم وقيامكم</p></footer>
 
 <div id="bloom" aria-hidden="true"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -348,7 +348,7 @@ cover.addEventListener('click',()=>{if(cover.classList.contains('lit'))return;co
   openWithBloom(2100)});
 
 countdown(()=>{const t=maghrib(EM[VENUE][1],EM[VENUE][2],EM[VENUE][3]);return Date.UTC(EV[0],EV[1]-1,EV[2],0,t-240)},(d,h,m,s)=>{$('cdd').textContent=d;$('ch').textContent=p2(h);$('cm').textContent=p2(m);$('cs').textContent=p2(s)});
-seen('.arch',.35);sampleForm('f','وصل ردك، شكراً لك');
+seen('.arch',.35);sampleForm('f','وصل ردك، حيّاك الله');
 </script>
 </body>
 </html>
