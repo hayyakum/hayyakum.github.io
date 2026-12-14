@@ -113,7 +113,7 @@ a,button,summary,input,label{touch-action:manipulation}
 .occin button[aria-selected=true]{background:var(--em);color:var(--ivory);border-color:var(--em)}
 .dm{position:absolute;inset:0;overflow:hidden;background:#0a2a23;font-family:var(--f-b);direction:rtl}
 .dm-base{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:filter 1s}
-.dm[data-s=color] .dm-base{filter:hue-rotate(140deg) saturate(1.25)}
+.dm[data-s=color] .dm-base{filter:hue-rotate(140deg) saturate(1.25)}.dm.real[data-s=color] .dm-base{filter:none}
 .dm[data-s=color2] .dm-base{filter:hue-rotate(250deg) saturate(1.1)}
 .dm-url{position:absolute;inset:8px 8px auto;height:24px;border-radius:12px;background:rgba(255,253,248,.95);box-shadow:0 4px 10px -4px rgba(0,0,0,.5);font:600 11px/24px var(--f-n);direction:ltr;text-align:center;color:var(--ink);overflow:hidden;opacity:0;transition:opacity .5s}
 .dm-url span{position:absolute;inset:0;transition:transform .6s,opacity .6s}
@@ -148,7 +148,7 @@ a,button,summary,input,label{touch-action:manipulation}
 .pal{margin-top:14px;padding-top:12px;border-top:1px dashed #d9cfb6}.pal p{margin:0 0 8px;font-size:14px;font-weight:700}
 .pal div{display:flex;gap:8px;flex-wrap:wrap}.pal a{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 8px;border:1px solid #ddd5c2;border-radius:99px;background:#fff;color:inherit;text-decoration:none;font-size:13px;font-weight:600}
 .pal a i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
-.dm.corp .dm-rsvp p.dm-f.dm-i,.dm.corp .dm-tiles p:nth-child(3){display:none}.dm.corp .dm-tiles.dm-i{grid-template-columns:1fr 1fr}
+.dm.corp .dm-url,.dm.corp .dm-mono,.dm.corp .dm-rsvp p.dm-f.dm-i,.dm.corp .dm-tiles p:nth-child(3){display:none}.dm.corp .dm-tiles.dm-i{grid-template-columns:1fr 1fr}
 .dm .dm-a,.dm.ann .dm-i{display:none}.dm.ann .dm-a{display:block}.dm.ann .dm-tiles.dm-a{display:grid}
 .dm-one{grid-template-columns:1fr!important}.dm-msg{text-align:right;line-height:1.5;min-height:3.2em}
 .dm-now{min-height:2.2em;margin-top:12px;text-align:center;font-weight:700;font-size:16px;color:var(--em)}
@@ -506,7 +506,7 @@ const OCC={
   open:['فانوس ينور باللمس','الضيف يلمس الفانوس، وينور وتنفتح الدعوة.'],sig:['موعد أذان المغرب','وقت أذان المغرب يوم العزيمة في مكانها، مع عد تنازلي للإفطار.']},
  birthday:{calc:1,mono:'الحرف الأول من اسم صاحب الحفلة أو شعار خاص',hero:['عيد ميلاد','شما'],v:'birthday',ltr:'ش',slug:'shamma',
   open:['شمعة تنطفي باللمس أو بالنفخ','الضيف يطفي الشمعة بإصبعه، أو ينفخ على مايك التلفون.'],sig:['بالونات تفقع','تفاصيل الحفلة مخبية في البالونات، والضيف يفقعها ويكشفها.']},
- corp:{calc:2,hero:['دعوة خاصة','افتتاح'],v:'corp',vids:['corp-basic'],links:['n/corp/','n/corp/','n/corp/?g=%D8%A8%D9%88%20%D8%AE%D8%A7%D9%84%D8%AF'],names:['الأساسية','المميزة','التنفيذية'],corp:true,mono:'شعار شركتكم في الدعوة',
+ corp:{calc:2,hero:['دعوة خاصة','افتتاح'],v:'corp',vids:['corp-basic'],links:['n/corp/','n/corp/premium/','n/corp/exec/?g=%D8%A8%D9%88%20%D8%AE%D8%A7%D9%84%D8%AF'],next:'corp-premium',names:['الأساسية','المميزة','التنفيذية'],corp:true,mono:'شعار شركتكم في الدعوة',
   what:['دعوة فعاليتكم في رابط واحد','رابط تطرشونه لضيوفكم على الواتساب أو الإيميل، بدون طباعة ولا توصيل.','بهوية شركتكم','شعاركم وألوانكم على الدعوة، بالعربي والإنجليزي.','التاريخ، وبرنامج الفعالية، والموقع على الخريطة.',
    'كيف نطرش الدعوة لضيوفنا؟','تستلمون رابط، وتطرشونه على الواتساب أو الإيميل. الضيف يفتحه من تلفونه على طول، بدون ما ينزل أي برنامج.',
    'الأساسية: شعار شركتكم وألوانها على تصميم من تصاميمنا، مع البرنامج والموقع، بالعربي والإنجليزي. المميزة: كل اللي في الأساسية، والتصميم كامل مبني على هوية شركتكم. التنفيذية: كل اللي في المميزة، وكل ضيف يوصله رابط باسمه فيه بطاقة دخول برمز (QR)، ويسجل حضوره منها، والردود توصلكم في صفحة متابعة. كل باقة لين 300 ضيف.',
@@ -515,10 +515,12 @@ const OCC={
    'إيه. تشوفون التصميم وتعتمدونه قبل ما يوصل ضيوفكم، وأي تعديل بعد الاعتماد بـ50 درهم.']}};
 // the 3 ready colours of each occasion: colour 1 is n/<occ>/, the others n/<occ>/2/ and n/<occ>/3/
 const PAL={"baby": [["زيتوني ناعم", "#8fab89", "#f4d6d0"], ["سماوي", "#809cb3", "#d5e4ef"], ["وردي", "#b3818b", "#f4d6d0"]], "grad": [["كحلي وذهبي", "#14244a", "#c9a656"], ["عنابي وذهبي", "#49151e", "#c9a656"], ["زمردي وذهبي", "#174737", "#c9a656"]], "ramadan": [["ليلي وذهبي", "#1c2b5a", "#d9b464"], ["زمردي وذهبي", "#21554b", "#d9b464"], ["بنفسجي وذهبي", "#3d2155", "#d9b464"]], "birthday": [["وردي", "#f9cbd6", "#ddd1f5"], ["أزرق ونعناعي", "#cbe0f9", "#d5f1e7"], ["بنفسجي", "#e6d0f4", "#f5d1da"]]};
-const LINK={baby:'n/baby/',grad:'n/grad/',ramadan:'n/ramadan/',birthday:'n/birthday/'};
 let occ='wed';
 const o=()=>OCC[occ],wed=()=>occ==='wed',ann=()=>!!o().ann,N=()=>o().noun||'دعوة';
-const vidOf=i=>o().vids?o().vids[i]||o().vids[0]:o().v,linkOf=i=>o().links?o().links[i]:LINK[occ];
+// every package has its own sample: n/<occ>/ (ready), n/<occ>/custom/, n/<occ>/royal/
+const vidOf=i=>o().vids?o().vids[i]||o().vids[0]:o().v,linkOf=i=>o().links?o().links[i]:'n/'+occ+'/'+['','custom/','royal/?g=%D8%A8%D9%88%20%D8%AE%D8%A7%D9%84%D8%AF'][i];
+// the next package's own cover, which the package demo swaps in (weddings keep the colour shift on one cover)
+const nextOf=()=>o().next||(o().v?o().v+'-custom':null);
 const monoOf=()=>o().mono||'حروفكم الأولى أو شعار خاص فيكم';
 
 // what each package gives, worded for the chosen occasion
@@ -559,7 +561,7 @@ tabs.forEach((b,i)=>b.addEventListener('click',()=>show(i,true)));
 // what changes from one package to the next, played step by step on the occasion's own cover
 const ROYAL_ANN=[['guest','الفرق الأول: اسم كل شخص على بشارته',0],['rsvp','الفرق الثاني: التهاني تنكتب في البشارة',1],['follow','الفرق الثالث: التهاني توصلكم أول بأول',2]];
 const STEPS=[null,
- [['base','نفس تصميم الجاهزة…',-1],['color','الفرق الأول: ألوان على ذوقكم',0],['color2','أي ألوان تبونها',0],['mono','الفرق الثاني: '+'MONO',1],['url','الفرق الثالث: رابط باسمكم',2]],
+ [['base','نفس تصميم الجاهزة…',-1],['color','الفرق الأول: ألوان وغلاف على ذوقكم',0],['color2','أي ألوان تبونها',0],['mono','الفرق الثاني: '+'MONO',1],['url','الفرق الثالث: رابط باسمكم',2]],
  [['guest','الفرق الأول: اسم كل ضيف على بطاقته',0],['rsvp','الفرق الثاني: الضيف يأكد حضوره منها',1],['follow','الفرق الثالث: الردود توصلكم أول بأول',2]]];
 const CORP=[null,[['base','نفس تصميم الأساسية…',-1],['color','الفرق: تصميم كامل بهوية شركتكم',0],['color2','بألوان شركتكم وأسلوبها',0]],
  [['guest','الفرق الأول: بطاقة دخول باسم كل ضيف',0],['rsvp','الفرق الثاني: الضيف يسجل حضوره منها',1],['follow','الفرق الثالث: الردود توصلكم أول بأول',2]]];
@@ -568,12 +570,12 @@ let dmT=null;
 function demo(i){clearTimeout(dmT);const dm=$('dm'),now=$('dm-now');
   if(i<=0){dm.hidden=true;dm.removeAttribute('data-k');now.innerHTML=i===0?'<span>'+(o().corp?'الأساس: شعار شركتكم وبيانات الفعالية':'الأساس: التصميم كامل ببياناتكم')+'</span>':'';return}
   const c=o();dm.hidden=false;dm.dataset.k=i===1?'custom':'royal';
-  $('dm-base').src=c.v?'about/'+c.v+'-cover.webp':'about/ready.jpg';
+  const nx=nextOf(),base=c.v?'about/'+c.v+'-cover.webp':'about/ready.jpg';$('dm-base').src=i===2&&nx?'about/'+nx+'-cover.webp':base;dm.classList.toggle('real',!!nx);
   $('dm-u1').innerHTML='hayyakum.net/<b></b>';$('dm-u2').innerHTML='<b></b>.hayyakum.net';document.querySelectorAll('.dm-url b').forEach(b=>b.textContent=c.slug);
   $('dm-l').textContent=c.ltr||'س م';
   const g=dm.querySelector('.dm-guest'),nw=dm.querySelector('.dm-new.dm-i');if(G0==null)G0=[g.innerHTML,nw.textContent];g.innerHTML=c.corp?'<small>بطاقة دخول</small>بو خالد':G0[0];nw.textContent=c.corp?'رد يديد: بو خالد':G0[1];dm.classList.toggle('corp',!!c.corp);
   dm.classList.toggle('ann',ann());const st=c.corp?CORP[i]:i===2&&ann()?ROYAL_ANN:STEPS[i];let k=0;
-  (function step(){const [name,txt,li]=st[k];dm.dataset.s=name;
+  (function step(){const [name,txt,li]=st[k];dm.dataset.s=name;if(i===1&&nx)$('dm-base').src=name==='base'?base:'about/'+nx+'-cover.webp';
     now.innerHTML='<span></span>';now.firstChild.textContent=txt.replace('MONO',wed()?'حروفكم الأولى على الختم':'حروفكم الأولى أو شعاركم');
     [...$('pk-l').children].forEach((x,j)=>x.classList.toggle('now',j===li));
     if(name==='follow'){$('dm-c1').textContent='3';$('dm-c2').textContent='8';$('dm-w').textContent='11';setTimeout(()=>{if(dm.dataset.s==='follow'){$('dm-c1').textContent='4';$('dm-c2').textContent='11';$('dm-w').textContent='12'}},1000)}
