@@ -10,7 +10,7 @@ async function scratch(p){const r=await (await p.$('#scratch')).boundingBox();aw
 const PLAN={
  baby:{open:scratch,shots:[['sig','.band.sage',10],['date','main > section:nth-of-type(3)',10],['rsvp','.band.blushb',10],['place','.band.visit','c']],cover:'#ticket',card:'#hero .nm'},
  grad:{open:p=>p.click('#cover'),shots:[['sig','#scroll',0],['date','#cdd',205],['place','.pass','c'],['rsvp','main section:last-of-type',10]],cover:'#cap',card:'#invite .host',cardAt:88},
- ramadan:{open:p=>p.click('#cover'),shots:[['sig','#mt','c'],['date','#cdd','c'],['place','#venue','c'],['rsvp','#rsvp',0]],cover:'#lan',card:'#invite',cardAt:10},
+ ramadan:{open:p=>p.click('#cover'),shots:[['sig','#mt',250],['date','#cdd',95],['place','#venue','c'],['rsvp','#rsvp',0]],cover:'#lan',card:'#invite',cardAt:10},
  birthday:{open:p=>p.click('#cake'),pre:async p=>{await band(p,'#party',10);await p.waitForTimeout(900);for(const x of await p.$$('#party .pb')){await x.click({force:true});await p.waitForTimeout(600)}await p.waitForTimeout(1400)},
   shots:[['sig','#party',10],['date','.t.date',12],['place','.venue',10],['rsvp','.rs',10]],cover:'#cake',card:'#invite',cardAt:10}};
 async function band(p,sel,at){return p.evaluate(([sel,at,H])=>{const e=document.querySelector(sel);if(!e)return null;const r=e.getBoundingClientRect(),abs=r.top+scrollY;
