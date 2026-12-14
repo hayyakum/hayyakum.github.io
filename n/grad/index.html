@@ -184,14 +184,14 @@ footer .d{font-family:var(--f-lat);font-weight:600;letter-spacing:.4em;font-size
   <p class="eyebrow">Graduation Invitation</p>
   <p class="lead">بكل فخر واعتزاز، تتشرف عائلة السيد</p>
   <p class="host">سالم علي الظاهري</p>
-  <p class="lead">بدعوتكم لحضور حفل تخرج ابنتهم</p>
+  <p class="lead">بدعوتكم لحضور حفل تخرّج كريمتهم</p>
   <p class="nm">مريم</p>
   <p class="deg">بكالوريوس الهندسة المعمارية<span>جامعة الإمارات العربية المتحدة</span></p>
 </section>
 
 <section class="sec">
   <span class="idx">01</span>
-  <h2>مشوار يستاهل الفرحة</h2>
+  <h2>حصاد السنين</h2>
   <div class="scroll" id="scroll"><i class="rod"></i>
     <div class="paper"><div><div class="pin">
       <p class="t">CERTIFICATE OF PRIDE</p>
@@ -205,7 +205,7 @@ footer .d{font-family:var(--f-lat);font-weight:600;letter-spacing:.4em;font-size
 <circle cx="60" cy="60" r="36" fill="none" stroke="#fff3cf" stroke-width="1.2"/><circle cx="60" cy="60" r="31" fill="none" stroke="#6b5117" stroke-width=".6"/>
 <text x="60" y="56" text-anchor="middle" font-family="Cormorant Garamond,serif" font-weight="700" font-size="11" letter-spacing="2" fill="#3a2a08">CLASS OF</text>
 <text x="60" y="76" text-anchor="middle" font-family="Cormorant Garamond,serif" font-weight="700" font-size="20" fill="#3a2a08">2027</text></svg>
-      <div class="sign"><span>الأهل</span><span>الأحباب</span></div>
+      <div class="sign"><span>الأهل</span><span>الأحبة</span></div>
     </div></div></div>
   <i class="rod"></i></div>
 </section>
@@ -246,9 +246,9 @@ footer .d{font-family:var(--f-lat);font-weight:600;letter-spacing:.4em;font-size
   <h2>تأكيد الحضور</h2>
   <form id="f" novalidate>
     <label>الاسم<input name="nm" autocomplete="name"></label>
-    <div class="seg" role="group" aria-label="الحضور"><label><input type="radio" name="att" value="yes" checked>بحضر بإذن الله</label><label><input type="radio" name="att" value="no">أعتذر</label></div>
+    <div class="seg" role="group" aria-label="الحضور"><label><input type="radio" name="att" value="yes" checked>سأحضر بإذن الله</label><label><input type="radio" name="att" value="no">أعتذر عن الحضور</label></div>
     <label>عدد الحضور<select name="cnt"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
-    <label>رسالة تهنئة لمريم<textarea name="msg"></textarea></label>
+    <label>كلمة تهنئة للخريجة<textarea name="msg"></textarea></label>
     <button class="sub" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>إرسال</button>
     <p class="done" role="status"></p>
   </form>
@@ -290,7 +290,7 @@ function fxLoop(){fx.clearRect(0,0,innerWidth,innerHeight);parts=parts.filter(p=
   if(parts.length)requestAnimationFrame(fxLoop);else{fxOn=false;fx.clearRect(0,0,innerWidth,innerHeight)}}
 
 (function(){let p=[];for(let i=0;i<48;i++){const r=i%2?40:46,a=i*Math.PI/24;p.push((60+r*Math.sin(a)).toFixed(1)+','+(60-r*Math.cos(a)).toFixed(1))}$('star').setAttribute('points',p.join(' '))})();
-seen('#scroll',.25);seen('#tl',.5);sampleForm('f','وصل ردك، شكراً لك');
+seen('#scroll',.25);seen('#tl',.5);sampleForm('f','وصل ردك، حيّاك الله');
 countdown(()=>Date.parse('2027-05-06T19:00:00+04:00'),(d,h,m,s)=>{$('cdd').textContent=d;$('ch').textContent=p2(h);$('cm').textContent=p2(m);$('cs').textContent=p2(s)});
 const cover=$('cover');
 cover.addEventListener('click',()=>{if(cover.classList.contains('toss'))return;cover.classList.add('toss');
