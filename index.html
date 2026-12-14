@@ -397,10 +397,12 @@ const PK=[
   l:[['دعوة باسم كل ضيف','اسمه يطلع على الغلاف'],['تأكيد حضور ورسايل لكم','الضيف يرد من الدعوة نفسها'],['صفحة متابعة','كم أكد، كم اعتذر، ومجموع الحضور'],['مشهد غلاف خاص فيكم',''],['نسخة ثانية رياييل / حريم','']]}];
 const $=id=>document.getElementById(id),vid=$('vid'),tabs=[$('v0'),$('v1'),$('v2')],num=n=>Number(n).toLocaleString('en-US');
 let cur=0;
+let from=false;// companies: one starting price, shown as «من»
 function price(i){return (typeof T!=='undefined'&&T[i])?T[i].price:null}
+function ptxt(i){const p=price(i);return p==null?'':(from?'من ':'')+num(p)}
 function show(i,play){cur=i;const p=PK[i];
   tabs.forEach((b,k)=>b.setAttribute('aria-selected',k===i));$('vpill').style.transform='translateX('+(-100*i)+'%)';
-  $('pk-n').textContent=['الجاهزة','المخصصة','الملكية'][i];$('pk-p').textContent=price(i)!=null?num(price(i)):'';
+  $('pk-n').textContent=['الجاهزة','المخصصة','الملكية'][i];$('pk-p').textContent=ptxt(i);
   $('pk-fit').textContent=p.fit;$('pk-meta').innerHTML=p.meta.map(m=>'<span>'+m+'</span>').join('');
   $('pk-h').textContent=p.h;const ul=$('pk-l');ul.textContent='';
   p.l.forEach(([t,s])=>{const li=document.createElement('li'),d=document.createElement('div');d.textContent=t;if(s){const sm=document.createElement('small');sm.textContent=s;if(/hayyakum/.test(s))sm.style.direction='ltr',sm.style.textAlign='right';d.append(sm)}li.append(d);ul.append(li)});
@@ -421,7 +423,7 @@ function badges(){document.querySelectorAll('#rail .in').forEach(p=>{const from=
 // comparison table: [service, ready, custom, royal]; true = included, false = no, 'add:<button id>' = paid extra, text = shown as is
 const ROWS=[['ظرف وختم ينفتح باللمس',1,1,1],['أسماؤكم وأغنيتكم',1,1,1],['تقويم وساعة البرنامج وموقع القاعة',1,1,1],['الألوان','5 جاهزة','على ذوقكم','على ذوقكم'],['حرفينكم على الختم',0,1,1],['رابط باسمكم',0,1,1],['دعوة باسم كل ضيف',0,0,1],['تأكيد حضور وصفحة متابعة','add:a-rsvp','add:a-rsvp',1],['مشهد غلاف خاص',0,0,1],['نسخة ثانية (رياييل / حريم)','add:a-copy','add:a-copy',1],['جولات التعديل','–','2','3'],['التسليم','يوم','3 أيام','أسبوع']];
 function table(){
-  document.querySelectorAll('#cmp [data-p]').forEach(s=>{const p=price(+s.dataset.p);s.textContent=p!=null?num(p):''});
+  document.querySelectorAll('#cmp [data-p]').forEach(s=>{s.textContent=ptxt(+s.dataset.p)});
   $('cmp-b').innerHTML=ROWS.map(r=>'<tr><th scope="row">'+r[0]+'</th>'+r.slice(1).map(c=>{
     if(c===1)return '<td><span class="y" role="img" aria-label="موجود"></span></td>';
     if(c===0)return '<td><span class="n" aria-label="غير موجود">–</span></td>';
@@ -430,7 +432,7 @@ function table(){
 function all(){show(cur,false);badges();table()}
 all();
 // the calculator can switch occasion and change prices
-document.addEventListener('hy:occasion',()=>requestAnimationFrame(all));
+document.addEventListener('hy:occasion',e=>{const d=e.detail||{};from=/شركات/.test(d.name||'');requestAnimationFrame(all)});
 
 // carousel dots
 const rail=$('rail'),dots=$('dots'),n=rail.children.length;dots.innerHTML='<i></i>'.repeat(n);
