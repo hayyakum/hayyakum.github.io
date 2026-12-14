@@ -55,12 +55,12 @@ h2{font-family:var(--f-b);font-weight:700;font-size:29px;line-height:1.45;text-w
     <nav class="jump"><a href="#tour">شوفوا الباقات</a><a href="#pick">احسبوا السعر</a></nav>
     <div class="arch" aria-hidden="true">
       <div class="phone" id="hph">
-        <img data-o="wed" src="about/ready.jpg" alt="" class="on">
+        <img data-o="wed" src="about/ready.jpg" alt="">
         <img data-o="baby" src="about/baby-cover.webp" alt="">
-        <img data-o="grad" src="about/grad-cover.webp" alt="">
+        <img data-o="grad" src="about/grad-cover.webp" alt="" class="on">
         <img data-o="ramadan" src="about/ramadan-cover.webp" alt="">
         <img data-o="birthday" src="about/birthday-cover.webp" alt="">
-        <span class="cap" id="hcap">زفاف</span>
+        <span class="cap" id="hcap">تخرج</span>
       </div>
     </div>
   </div>
@@ -520,7 +520,7 @@ function table(){$('cmp').hidden=!!o().corp;if(o().corp)return;
     return '<td class="t">'+c+'</td>'}).join('')+'</tr>').join('')}
 
 const CAP={wed:'زفاف وملكة',baby:'عقيقة ومواليد',grad:'تخرج',ramadan:'رمضان والعزايم',birthday:'عيد ميلاد',corp:'شركات'};
-let chosen=false,hk=0,htimer=null;const HO=['wed','baby','grad','ramadan','birthday'];
+let chosen=false,hk=0,htimer=null;const HO=['grad','birthday','ramadan','baby','wed'];// starts on a non-wedding occasion on purpose
 function heroShow(k){document.querySelectorAll('#hph img').forEach(i=>i.classList.toggle('on',i.dataset.o===k));const c=$('hcap');c.style.opacity=0;setTimeout(()=>{c.textContent=CAP[k];c.style.opacity=1},400)}
 function hero(){if(!chosen||o().corp){if(!htimer){heroShow(HO[hk]);htimer=setInterval(()=>{hk=(hk+1)%HO.length;heroShow(HO[hk])},2600)}return}
   clearInterval(htimer);htimer=null;heroShow(occ)}
