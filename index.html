@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>حيّاكم | دعوات زفاف رقمية</title>
+<title>حيّاكم | دعوات رقمية للأعراس وكل المناسبات</title>
 <meta name="claude:search" content="صفحة تعريفية لخدمة «حيّاكم» لتصميم دعوات الزفاف الرقمية، بهوية خضراء زمردية وعاجية ونحاسية. فيها نموذج دعوة داخل هاتف تحت قوس، ثم حاسبة باقات: يختار الزائر بين الجاهزة والمخصصة والملكية فيتغير السعر بالدرهم وتتلون البنود المشمولة، ويضيف الإضافات فيُحسب المجموع، ثم يطلب عبر واتساب برسالة فيها اختياراته. Wedding e-invitation studio profile, package picker and price calculator.">
-<meta name="description" content="حيّاكم · دعوات زفاف رقمية · اختاروا باقتكم واحسبوا سعرها">
+<meta name="description" content="حيّاكم · دعوات رقمية للأعراس وكل المناسبات · اختاروا باقتكم واحسبوا سعرها">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&display=block" rel="stylesheet">
@@ -55,7 +55,7 @@ h2{font-family:var(--f-b);font-weight:700;font-size:29px;line-height:1.45;text-w
   <div class="wrap">
     <span class="mark" aria-hidden="true"></span>
     <h1 class="brand">حيّا<span>كم</span></h1>
-    <p class="tagline">دعوات زفاف رقمية تنفتح بلمسة</p>
+    <p class="tagline">دعوات رقمية تنفتح بلمسة، للأعراس وكل المناسبات</p>
     <div class="arch" aria-hidden="true">
       <div class="phone">
         <img src="cover2.jpg" alt="">
@@ -91,6 +91,11 @@ h2{font-family:var(--f-b);font-weight:700;font-size:29px;line-height:1.45;text-w
 .seg i{position:absolute;inset:4px auto 4px auto;width:calc((100% - 8px)/3);right:4px;background:var(--em);border-radius:11px;transition:transform .45s cubic-bezier(.3,1.2,.4,1);box-shadow:0 8px 14px -8px rgba(15,61,51,.8)}
 .seg button{position:relative;border:0;background:none;padding:9px 2px 10px;font-family:var(--f-b);font-weight:700;font-size:18px;cursor:pointer;color:var(--em);transition:color .3s;-webkit-tap-highlight-color:transparent}
 .seg button[aria-selected=true]{color:var(--ivory)}
+.occ{display:flex;justify-content:center;gap:6px;margin-bottom:6px}
+.occ button{border:1px solid #d9d3c1;background:#fff;color:var(--em);border-radius:999px;padding:5px 13px 7px;font-family:var(--f-b);font-weight:700;font-size:15px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .3s,color .3s,border-color .3s}
+.occ button[aria-selected=true]{background:var(--brass);border-color:var(--brass);color:#1c2a22}
+.occ-note{font-size:14px;color:var(--muted);margin-bottom:14px;min-height:1.6em}
+.seg[hidden],.adds[hidden],.subh[hidden],.inc li[hidden]{display:none}
 .pline{font-size:16px;color:var(--muted);margin-top:16px;min-height:1.75em}
 .price{display:flex;justify-content:center;align-items:baseline;gap:8px;direction:ltr;flex-direction:row-reverse;font-family:var(--f-n);font-weight:600;font-size:84px;line-height:1.05;color:var(--em);font-variant-numeric:lining-nums tabular-nums}
 .price small,.price em{font-family:var(--f-b);font-style:normal;font-weight:600;font-size:18px;color:var(--muted)}
@@ -125,21 +130,27 @@ h2{font-family:var(--f-b);font-weight:700;font-size:29px;line-height:1.45;text-w
   <p class="kick">Packages</p>
   <h2>اختاروا باقتكم</h2>
   <div class="panel">
-    <div class="seg" role="tablist" aria-label="الباقات">
+    <div class="occ" role="tablist" aria-label="المناسبة">
+      <button type="button" role="tab" id="o0" aria-selected="true">أعراس وملكة</button>
+      <button type="button" role="tab" id="o1" aria-selected="false">مناسبات ثانية</button>
+      <button type="button" role="tab" id="o2" aria-selected="false">شركات</button>
+    </div>
+    <p class="occ-note" id="onote">زفاف، ملكة، حنة</p>
+    <div class="seg" role="tablist" aria-label="الباقات" id="seg">
       <i id="pill" aria-hidden="true" style="transform:translateX(-100%)"></i>
       <button type="button" role="tab" id="t0" aria-selected="false">الجاهزة</button>
       <button type="button" role="tab" id="t1" aria-selected="true">المخصصة</button>
       <button type="button" role="tab" id="t2" aria-selected="false">الملكية</button>
     </div>
     <p class="pline" id="pline">ألوان ومشهد يتصممون على ذوقكم</p>
-    <p class="price"><span id="pnum">700</span><small>درهم</small><em id="pfrom" hidden>من</em></p>
+    <p class="price"><em id="pfrom" hidden>من</em><span id="pnum">400</span><small>درهم</small></p>
     <div class="chips" id="pchips"><span>التسليم خلال 3 أيام</span><span>تعديلين مجاناً</span></div>
     <ul class="inc" id="inc">
       <li class="on" data-t="0">ظرف وختم ينفتح باللمس</li>
       <li class="on" data-t="0">بيانات الحفل وأغنيتكم</li>
       <li class="on" data-t="0">تقويم وبرنامج وموقع القاعة</li>
       <li class="on" data-t="1">ألوان ومشهد على ذوقكم</li>
-      <li class="on" data-t="1">حرفين العروسين برسمة خاصة</li>
+      <li class="on" data-t="1" id="inc-mono">حرفين العروسين برسمة خاصة</li>
       <li class="on" data-t="1">رابط باسمكم</li>
       <li data-t="2">دعوة باسم كل ضيف</li>
       <li data-t="2" id="inc-rsvp">تأكيد حضور وصفحة متابعة</li>
@@ -147,19 +158,19 @@ h2{font-family:var(--f-b);font-weight:700;font-size:29px;line-height:1.45;text-w
       <li data-t="2" id="inc-copy">نسخة ثانية (رياييل / حريم)</li>
     </ul>
 
-    <p class="subh">الإضافات</p>
-    <div class="adds">
-      <button type="button" id="a-rsvp" aria-pressed="false" data-add="150"><span>تأكيد الحضور وصفحة المتابعة</span><b id="a-rsvp-p">150 درهم</b><span class="sw"></span></button>
-      <button type="button" id="a-copy" aria-pressed="false" data-add="100"><span>نسخة ثانية (رياييل / حريم)</span><b id="a-copy-p">100 درهم</b><span class="sw"></span></button>
+    <p class="subh" id="addh">الإضافات</p>
+    <div class="adds" id="adds">
+      <button type="button" id="a-rsvp" aria-pressed="false" ><span>تأكيد الحضور وصفحة المتابعة</span><b id="a-rsvp-p">100 درهم</b><span class="sw"></span></button>
+      <button type="button" id="a-copy" aria-pressed="false" ><span>نسخة ثانية (رياييل / حريم)</span><b id="a-copy-p">50 درهم</b><span class="sw"></span></button>
       <button type="button" id="a-rush" aria-pressed="false"><span>تسليم مستعجل خلال 24 ساعة</span><b id="a-rush-p">+30%</b><span class="sw"></span></button>
     </div>
 
     <div class="total">
       <p>السعر التقديري</p>
-      <p class="sum"><span id="sum">700</span><small>درهم</small><em id="sfrom" hidden>من</em></p>
+      <p class="sum"><em id="sfrom" hidden>من</em><span id="sum">400</span><small>درهم</small></p>
       <a class="cta" id="cta" href="https://wa.me/971563877292"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.300-4.200A8 8 0 1 1 8.400 19z"/></svg><span>اطلبوا عبر الواتساب</span></a>
     </div>
-    <p class="fine">التعديل بعد الاعتماد 50 درهم للتعديل الواحد. الدومين الخاص وفيديو الافتتاح ونسخة العربي والإنجليزي حسب الطلب وبسعر يتحدد وقتها.</p>
+    <p class="fine">التعديل بعد الاعتماد <span id="fee">50</span> درهم للتعديل الواحد. الدومين الخاص وفيديو الافتتاح ونسخة العربي والإنجليزي حسب الطلب وبسعر يتحدد وقتها.</p>
   </div>
 </section>
 
@@ -195,41 +206,56 @@ footer p{color:#cfe0d8;font-size:16px}
 
 <script>
 const T=[
- {name:'الجاهزة',price:300,line:'تصميم من تصاميمنا ببيانات حفلكم',chips:['التسليم خلال يوم']},
- {name:'المخصصة',price:700,line:'ألوان ومشهد يتصممون على ذوقكم',chips:['التسليم خلال 3 أيام','تعديلين مجاناً']},
- {name:'الملكية',price:1500,line:'الدعوة تستقبل ضيوفكم وتحسبهم عنكم',chips:['التسليم خلال أسبوع','ثلاث جولات تعديل']}];
+ {name:'الجاهزة',price:200,line:'تصميم من تصاميمنا ببيانات حفلكم',chips:['التسليم خلال يوم']},
+ {name:'المخصصة',price:400,line:'ألوان ومشهد يتصممون على ذوقكم',chips:['التسليم خلال 3 أيام','تعديلين مجاناً']},
+ {name:'الملكية',price:800,line:'الدعوة تستقبل ضيوفكم وتحسبهم عنكم',chips:['التسليم خلال أسبوع','ثلاث جولات تعديل']}];
 const $=id=>document.getElementById(id),tabs=[$('t0'),$('t1'),$('t2')],reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// prices per occasion; T[i].price always holds the selected occasion's prices
+const O=[
+ {name:'أعراس وملكة',note:'زفاف، ملكة، حنة',ask:'دعوة زفاف رقمية',p:[200,400,800],rsvp:100,copy:50,fee:50,mono:'حرفين العروسين برسمة خاصة'},
+ {name:'مناسبات ثانية',note:'ميلاد، مواليد، تخرج، خطوبة، رمضان والعيد، بيت يديد، عزايم',ask:'دعوة رقمية لمناسبة',p:[80,200,400],rsvp:50,copy:50,fee:30,mono:'حروف أو رسمة خاصة على الختم'},
+ {name:'شركات',note:'مؤتمرات، افتتاحات، حفلات الموظفين',ask:'دعوة رقمية لفعالية شركة',p:[500,500,500],corp:true,fee:50,mono:'شعار الشركة على الختم'}];
+const occs=[$('o0'),$('o1'),$('o2')];let oc=0;
 const rsvp=$('a-rsvp'),copy=$('a-copy'),rush=$('a-rush');
-let cur=1,shown={pnum:700,sum:700};
+let cur=1,shown={pnum:400,sum:400};
 function roll(id,to){const el=$(id),from=shown[id];shown[id]=to;
   if(reduce||from===to){el.textContent=to.toLocaleString('en-US');return}
   const t0=performance.now(),d=600;(function s(t){const k=Math.min(1,(t-t0)/d),v=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));el.textContent=v.toLocaleString('en-US');if(k<1)requestAnimationFrame(s)})(t0)}
-function total(){const t=T[cur];let s=t.price;
-  if(cur<2&&rsvp.getAttribute('aria-pressed')==='true')s+=150;
-  if(cur<2&&copy.getAttribute('aria-pressed')==='true')s+=100;
+function total(){const t=T[cur],o=O[oc];let s=t.price;
+  if(cur<2&&rsvp.getAttribute('aria-pressed')==='true')s+=o.rsvp;
+  if(cur<2&&copy.getAttribute('aria-pressed')==='true')s+=o.copy;
   if(cur<2&&rush.getAttribute('aria-pressed')==='true')s=Math.round(s*1.3);
   return s}
-function render(){const t=T[cur];
+function render(){const t=T[cur],o=O[oc];
+  occs.forEach((b,i)=>b.setAttribute('aria-selected',i===oc));$('onote').textContent=o.note;
+  $('seg').hidden=$('adds').hidden=$('addh').hidden=$('inc-copy').hidden=!!o.corp;$('inc-mono').textContent=o.mono;$('fee').textContent=o.fee;
   tabs.forEach((b,i)=>b.setAttribute('aria-selected',i===cur));
   $('pill').style.transform='translateX('+(-100*cur)+'%)';
-  $('pline').textContent=t.line;$('pfrom').hidden=!t.from;$('sfrom').hidden=!t.from;
-  $('pchips').innerHTML=t.chips.map(c=>'<span>'+c+'</span>').join('');
+  $('pline').textContent=o.corp?'دعوة باسم كل ضيف بهوية شركتكم':t.line;$('pfrom').hidden=!o.corp;$('sfrom').hidden=!o.corp;
+  $('pchips').innerHTML=(o.corp?['السعر النهائي حسب عدد الضيوف']:t.chips).map(c=>'<span>'+c+'</span>').join('');
   document.querySelectorAll('#inc li').forEach((li,i)=>{const on=+li.dataset.t<=cur||(li.id==='inc-rsvp'&&rsvp.getAttribute('aria-pressed')==='true')||(li.id==='inc-copy'&&copy.getAttribute('aria-pressed')==='true');
     setTimeout(()=>li.classList.toggle('on',on),reduce?0:i*45)});
   // the royal package already includes RSVP
-  rsvp.disabled=cur===2;$('a-rsvp-p').textContent=cur===2?'مشمول':'150 درهم';if(cur===2)rsvp.setAttribute('aria-pressed','true');
-  copy.disabled=cur===2;$('a-copy-p').textContent=cur===2?'مشمول':'100 درهم';if(cur===2)copy.setAttribute('aria-pressed','true');
+  rsvp.disabled=cur===2;$('a-rsvp-p').textContent=cur===2?'مشمول':o.rsvp+' درهم';if(cur===2)rsvp.setAttribute('aria-pressed','true');
+  copy.disabled=cur===2;$('a-copy-p').textContent=cur===2?'مشمول':o.copy+' درهم';if(cur===2)copy.setAttribute('aria-pressed','true');
   rush.disabled=cur===2;$('a-rush-p').textContent=cur===2?'غير متاح':'+30%';if(cur===2)rush.setAttribute('aria-pressed','false');
   roll('pnum',t.price);const s=total();roll('sum',s);
   const adds=[];if(cur<2&&rsvp.getAttribute('aria-pressed')==='true')adds.push('تأكيد الحضور وصفحة المتابعة');
   if(cur<2&&copy.getAttribute('aria-pressed')==='true')adds.push('نسخة ثانية');if(cur<2&&rush.getAttribute('aria-pressed')==='true')adds.push('تسليم مستعجل');
-  const msg='السلام عليكم، أبغي دعوة زفاف رقمية.\nالباقة: '+t.name+'\n'+(adds.length?'الإضافات: '+adds.join('، ')+'\n':'')+'السعر التقديري: '+(t.from?'من ':'')+s.toLocaleString('en-US')+' درهم';
+  const msg='السلام عليكم، أبغي '+o.ask+'.\nالمناسبة: '+o.name+'\n'+(o.corp?'':'الباقة: '+t.name+'\n')+(adds.length?'الإضافات: '+adds.join('، ')+'\n':'')+'السعر التقديري: '+(o.corp?'من ':'')+s.toLocaleString('en-US')+' درهم';
   $('cta').href='https://wa.me/971563877292?text='+encodeURIComponent(msg)}
+function setOcc(i){
+  if(O[i].corp&&!O[oc].corp){was.prev=cur;if(cur!==2)was={...was,r:rsvp.getAttribute('aria-pressed'),c:copy.getAttribute('aria-pressed'),u:rush.getAttribute('aria-pressed')};cur=2}
+  else if(!O[i].corp&&O[oc].corp){cur=was.prev??1;if(cur!==2){rsvp.setAttribute('aria-pressed',was.r||'false');copy.setAttribute('aria-pressed',was.c||'false');rush.setAttribute('aria-pressed',was.u||'false')}}
+  oc=i;T.forEach((t,k)=>t.price=O[i].p[k]);
+  document.dispatchEvent(new CustomEvent('hy:occasion',{detail:{index:i,name:O[i].name,prices:O[i].p.slice()}}));
+  render()}
 let was={};
 tabs.forEach((b,i)=>b.addEventListener('click',()=>{
   if(i===2&&cur!==2)was={r:rsvp.getAttribute('aria-pressed'),c:copy.getAttribute('aria-pressed'),u:rush.getAttribute('aria-pressed')};
   if(cur===2&&i!==2){rsvp.setAttribute('aria-pressed',was.r||'false');copy.setAttribute('aria-pressed',was.c||'false');rush.setAttribute('aria-pressed',was.u||'false')}
   cur=i;render()}));
+occs.forEach((b,i)=>b.addEventListener('click',()=>{if(i!==oc)setOcc(i)}));
 [rsvp,copy,rush].forEach(b=>b.addEventListener('click',()=>{if(b.disabled)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');render()}));
 render();
 </script>
