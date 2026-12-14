@@ -45,7 +45,7 @@ button{font:inherit;font-weight:700;font-size:18px;padding:6px 26px 9px;border:1
 const SB='https://bussybewfaxvkqxiiljp.supabase.co',SK='sb_publishable_8AWpY-J9vFhKI5ZSlIrDOg_h1qE0sgp';
 const $=id=>document.getElementById(id),key=decodeURIComponent(location.hash.slice(1));
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-let M=false;const H=36e5,now=Date.now(),DEMO={ok:true,role:'host',yes:3,no:1,guests:8,rows:[
+let M=false,W=false;const H=36e5,now=Date.now(),DEMO={ok:true,role:'host',yes:3,no:1,guests:8,rows:[
  {name:'أم سعيد',attending:true,guests:3,at:now-2*H,message:'ألف مبروك يا فجر، الله يتمم عليكم بخير'},
  {name:'مريم علي',attending:true,guests:2,at:now-5*H,message:''},
  {name:'شما خالد',attending:false,guests:0,at:now-9*H,message:'سامحيني ما بقدر أحضر، مبروك من القلب'},
@@ -59,19 +59,22 @@ async function load(){
     if(!key){$('demo').hidden=false;d=DEMO;
       // sample page only: ?t= sets the event line, ?m=1 words it for men, so the home page can show it for any occasion
       const q=new URLSearchParams(location.search);if(q.get('t')){$('sub').textContent=q.get('t').slice(0,60);d={...DEMO,rows:DEMO.rows.map((r,i)=>({...r,message:['ألف مبروك، فرحتكم فرحتنا','','سامحوني ما بقدر أحضر، مبروك من القلب','متحمسين نشوفكم'][i]}))}}
+      // ?w=1: a birth announcement gets wishes, not attendance
+      if(q.get('w')){W=true;$('ttl').dataset.t='دفتر التهاني';$('l-yes').textContent='تهنئة وصلتكم';document.querySelectorAll('.tiles>div').forEach((x,i)=>x.hidden=i>0);document.querySelector('.tiles').style.gridTemplateColumns='1fr';
+        d={...DEMO,yes:12,rows:[['أم سالم','الله يحفظه ويجعله قرة عين لكم، ويتربى في عزكم',1],['خالد وعائلته','مبروك ما ياكم، والحمد لله على سلامة الوالدة',3],['نورة','يتربى في عزكم يا رب، وعساه من مواليد السعادة',7],['بو سعيد','ألف مبروك، الله يجعله ذخر لكم',20]].map(([name,message,h])=>({name,message,attending:true,guests:0,at:now-h*H}))}}
       if(q.get('m')){M=true;$('l-yes').textContent='مؤكدين';$('l-no').textContent='معتذرين';$('l-g').textContent='مجموع الحضور';
         d={...DEMO,rows:DEMO.rows.map((r,i)=>({...r,name:['بو سعيد','محمد علي','خالد الكعبي','سالم'][i],message:['مبروك، وبالتوفيق دايماً','','ما بقدر أحضر، وبالتوفيق','حاضرين إن شاء الله'][i]}))}}}
     else{const r=await fetch(SB+'/rest/v1/rpc/wedding_view',{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json'},body:JSON.stringify({p_key:key})});
     if(!r.ok)throw new Error(r.status);
     d=await r.json();
     if(!d.ok){st.textContent='الرابط غير صحيح.';return}}
-    $('ttl').textContent=d.role==='bride'?'ردود الضيفات ورسايل العروس':'متابعة تأكيد الحضور';
+    $('ttl').textContent=$('ttl').dataset.t||(d.role==='bride'?'ردود الضيفات ورسايل العروس':'متابعة تأكيد الحضور');
     $('yes').textContent=d.yes;$('no').textContent=d.no;$('guests').textContent=d.guests;
     ul.textContent='';
     st.textContent=d.rows.length?'':'ما وصلت ردود للحين.';
     for(const x of d.rows){
       const li=el('li'),top=el('div','top');
-      top.append(el('b','',x.name),el('span','chip'+(x.attending?' y':''),x.attending?(M?'حاضر · ':'حاضرة · ')+x.guests:(M?'معتذر':'معتذرة')));
+      top.append(el('b','',x.name));if(!W)top.append(el('span','chip'+(x.attending?' y':''),x.attending?(M?'حاضر · ':'حاضرة · ')+x.guests:(M?'معتذر':'معتذرة')));
       li.append(top,el('div','when',new Date(x.at).toLocaleString('en-GB',{timeZone:'Asia/Dubai',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})));
       if(x.message)li.append(el('p','msg',x.message));
       ul.append(li)}
