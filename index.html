@@ -56,7 +56,10 @@ h2{font-family:var(--f-b);font-weight:700;font-size:29px;line-height:1.45;text-w
   <div class="wrap">
     <span class="mark" aria-hidden="true"></span>
     <h1 class="brand">حيّا<span>كم</span></h1>
-    <p class="tagline">دعوات رقمية تنفتح بلمسة، للأعراس وكل المناسبات</p>
+    <p class="tagline">دعوات رقمية لكل مناسباتكم، تنفتح بلمسة</p>
+    <div class="occpick"><p>شو مناسبتكم؟</p><div class="occ2" id="occ" role="tablist" aria-label="المناسبة">
+      <button type="button" role="tab" data-o="wed" aria-selected="true">زفاف وملكة</button><button type="button" role="tab" data-o="baby" aria-selected="false">عقيقة ومواليد</button><button type="button" role="tab" data-o="grad" aria-selected="false">تخرج</button><button type="button" role="tab" data-o="ramadan" aria-selected="false">رمضان والعزايم</button><button type="button" role="tab" data-o="birthday" aria-selected="false">عيد ميلاد</button><button type="button" role="tab" data-o="corp" aria-selected="false">شركات</button>
+    </div></div>
     <nav class="jump"><a href="#tour">شوفوا الباقات</a><a href="#pick">احسبوا السعر</a></nav>
     <div class="arch" aria-hidden="true">
       <div class="phone">
@@ -81,13 +84,20 @@ h2{font-family:var(--f-b);font-weight:700;font-size:29px;line-height:1.45;text-w
   <h2>دعوتكم في رابط واحد</h2>
   <ul class="three">
     <li class="rise"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3.500 7.500l8.500 6 8.500-6"/></svg><div><b>توصل على الواتساب</b><span>رابط تطرشونه لكل ضيوفكم، بدون طباعة ولا توصيل.</span></div></li>
-    <li class="rise"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.500 2.500"/></svg><div><b>تنفتح مثل الدعوة الحقيقية</b><span>ظرف وختم باللمس، وأسماؤكم، وأغنيتكم.</span></div></li>
-    <li class="rise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.500-5.800 6.500-10.800A6.500 6.500 0 0 0 5.500 10.200C5.500 15.200 12 21 12 21z"/><circle cx="12" cy="10" r="2.300"/></svg><div><b>كل التفاصيل داخلها</b><span>التاريخ، برنامج الحفل، وموقع القاعة على الخريطة.</span></div></li>
+    <li class="rise"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.500 2.500"/></svg><div><b>تنفتح مثل الدعوة الحقيقية</b><span>حركة فتح تخص مناسبتكم، وبياناتكم، وأغنيتكم.</span></div></li>
+    <li class="rise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.500-5.800 6.500-10.800A6.500 6.500 0 0 0 5.500 10.200C5.500 15.200 12 21 12 21z"/><circle cx="12" cy="10" r="2.300"/></svg><div><b>كل التفاصيل داخلها</b><span>التاريخ، والبرنامج، والموقع على الخريطة.</span></div></li>
   </ul>
 </section>
 
 <style>
 /* Explainers: one phone that plays each package, then each service as a picture, then the difference in one table. Prices are read from T (the calculator) so they change in one place. */
+[hidden]{display:none!important}
+.occpick{margin-top:18px}
+.occpick p{font-size:15px;font-weight:600;color:#cfe0d8;margin-bottom:8px}
+.occ2{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.occ2 button{border:1px solid rgba(201,164,92,.55);background:rgba(255,255,255,.06);color:#f4f1e8;border-radius:999px;padding:5px 13px 7px;font-family:var(--f-b);font-weight:600;font-size:15px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .3s,color .3s}
+.occ2 button[aria-selected=true]{background:#f4f1e8;color:var(--em);border-color:#f4f1e8}
+.eg{position:absolute;inset:8px auto auto 8px;background:rgba(15,61,51,.85);color:#f6e7bf;font-size:11px;font-weight:600;border-radius:8px;padding:1px 8px 3px}
 .jump{display:flex;gap:10px;justify-content:center;margin-top:18px}
 .jump a{border:1px solid rgba(201,164,92,.7);color:#f6e7bf;border-radius:999px;padding:6px 16px 8px;font-size:15px;font-weight:600;text-decoration:none}
 .jump a:first-child{background:var(--brass);color:#1c2a22;border-color:var(--brass)}
@@ -172,14 +182,14 @@ h2{font-family:var(--f-b);font-weight:700;font-size:29px;line-height:1.45;text-w
   <h2>شوفوا كل باقة وهي تنفتح</h2>
   <p class="lead">فيديو قصير من النماذج نفسها، وتقدرون تفتحون النموذج وتجربونه بيدكم.</p>
   <div class="tour">
-    <div class="seg" role="tablist" aria-label="فيديو الباقات">
+    <div class="seg" role="tablist" aria-label="فيديو الباقات" id="vseg">
       <i id="vpill" aria-hidden="true"></i>
       <button type="button" role="tab" id="v0" aria-selected="true">الجاهزة</button>
       <button type="button" role="tab" id="v1" aria-selected="false">المخصصة</button>
       <button type="button" role="tab" id="v2" aria-selected="false">الملكية</button>
     </div>
     <div class="stage">
-      <div class="vphone"><video id="vid" muted playsinline loop preload="metadata" poster="about/ready.jpg" aria-label="فيديو نموذج الباقة"></video><span class="live">نموذج للعرض</span></div>
+      <div class="vphone"><video id="vid" muted playsinline loop preload="metadata" poster="about/ready.jpg" aria-label="فيديو نموذج الباقة"></video><span class="live" id="vlive">نموذج للعرض</span></div>
       <div class="pk">
         <h3 id="pk-n">الجاهزة</h3>
         <p class="pp"><span id="pk-p"></span> <small>درهم</small></p>
@@ -197,19 +207,19 @@ h2{font-family:var(--f-b);font-weight:700;font-size:29px;line-height:1.45;text-w
   <h2>كل خدمة بصورة</h2>
   <p class="lead">اسحبوا يمين ويسار. تحت كل صورة مكتوب أي باقة فيها.</p>
   <div class="rail" id="rail">
-    <div class="fc"><div class="pic"><img src="about/env.webp" alt="ظرف دعوة بختم ذهبي" loading="lazy"></div><div class="tx"><b>ظرف وختم ينفتح باللمس</b><span>الضيف يلمس الختم، والظرف ينفتح وتشتغل أغنيتكم.</span><p class="in" data-in="0"></p></div></div>
-    <div class="fc"><div class="pic"><img src="about/card.webp" alt="بطاقة فيها أسماء العائلتين والعروسين" loading="lazy"></div><div class="tx"><b>أسماؤكم وأسماء العائلتين</b><span>نص الدعوة بخط عربي فخم، مثل البطاقة المطبوعة.</span><p class="in" data-in="0"></p></div></div>
-    <div class="fc"><div class="pic"><img src="about/date.webp" alt="تقويم الشهر وعد تنازلي" loading="lazy"></div><div class="tx"><b>تقويم وعد تنازلي</b><span>يوم الحفل معلّم في التقويم، والأيام تنحسب لين الموعد.</span><p class="in" data-in="0"></p></div></div>
-    <div class="fc"><div class="pic"><img src="about/program.webp" alt="ساعة برنامج الحفل" loading="lazy"></div><div class="tx"><b>ساعة برنامج الحفل</b><span>استقبال الضيوف ودخول العروس والمعرس، كل وقت في مكانه.</span><p class="in" data-in="0"></p></div></div>
-    <div class="fc"><div class="pic"><img src="about/place.webp" alt="بطاقة موقع القاعة" loading="lazy"></div><div class="tx"><b>موقع القاعة</b><span>بطاقة القاعة تنقلب وفيها زر يفتح الخرائط على طول.</span><p class="in" data-in="0"></p></div></div>
-    <div class="fc"><div class="pic"><div class="cols"><a href="n/royal/"><img src="about/c-royal.webp" alt="" loading="lazy"><span>الذهبي</span></a><a href="n/olive/"><img src="about/c-olive.webp" alt="" loading="lazy"><span>الزيتوني</span></a><a href="n/rose/"><img src="about/c-rose.webp" alt="" loading="lazy"><span>الوردي</span></a><a href="n/sky/"><img src="about/c-sky.webp" alt="" loading="lazy"><span>السماوي</span></a><a href="n/night/"><img src="about/c-night.webp" alt="" loading="lazy"><span>الليلي</span></a></div></div><div class="tx"><b>خمس ألوان جاهزة</b><span>في الجاهزة تختارون واحد منها. المسوا أي لون وشوفوا نموذجه.</span><p class="in" data-in="0"></p></div></div>
-    <div class="fc"><div class="pic"><img src="about/seal.webp" alt="ختم عليه حرفين مرسومين" loading="lazy" style="object-position:center"></div><div class="tx"><b>ألوان على ذوقكم وحرفينكم على الختم</b><span>نلون الدعوة بالألوان اللي تبونها، ونرسم أول حرف من اسم كل واحد منكم على الختم.</span><p class="in" data-in="1"></p></div></div>
-    <div class="fc"><div class="pic"><div class="url"><div>hayyakum.net/<em>sultan-mariam</em></div><p>رابط الجاهزة</p><div><em>sultan-mariam</em>.hayyakum.net</div><p>رابط باسمكم (المخصصة والملكية)</p></div></div><div class="tx"><b>رابط باسمكم</b><span>أسماؤكم في أول الرابط، شكله أرتب وأسهل ينحفظ.</span><p class="in" data-in="1"></p></div></div>
-    <div class="fc"><div class="pic"><img src="about/guest.webp" alt="اسم الضيف على غلاف الدعوة" loading="lazy"></div><div class="tx"><b>دعوة باسم كل ضيف</b><span>كل ضيف يوصله رابط خاص، ويشوف اسمه على الغلاف أول ما يفتح.</span><p class="in" data-in="2"></p></div></div>
-    <div class="fc"><div class="pic"><img src="about/rsvp.webp" alt="نموذج تأكيد الحضور" loading="lazy"></div><div class="tx"><b>تأكيد الحضور</b><span>الضيف يكتب اسمه، ويختار يحضر أو يعتذر، وكم شخص، ويقدر يكتب رسالة لكم.</span><p class="in" data-in="2" data-add="a-rsvp"></p></div></div>
-    <div class="fc"><div class="pic"><img src="about/follow.webp" alt="صفحة متابعة الردود" loading="lazy"></div><div class="tx"><b>صفحة متابعة الردود</b><span>رابط سري لكم بس: كم أكد، كم اعتذر، ومجموع الحضور، والرسايل كلها.</span><p class="in" data-in="2" data-add="a-rsvp"></p></div></div>
-    <div class="fc"><div class="pic"><div class="two"><div><b>نسخة الحريم</b>بأوقات وقاعة الحريم</div><div><b>نسخة الرياييل</b>بأوقات وقاعة الرياييل</div></div></div><div class="tx"><b>نسخة ثانية (رياييل / حريم)</b><span>لو الحفل في قاعتين أو بوقتين، كل جهة توصلها دعوتها.</span><p class="in" data-in="2" data-add="a-copy"></p></div></div>
-    <div class="fc"><div class="pic"><div class="url scene"><b>مشهدكم</b><p>صورة غلاف تنرسم لكم من الصفر: مكان، ألوان، وتفاصيل تعني لكم</p></div></div><div class="tx"><b>مشهد غلاف خاص فيكم</b><span>نصمم لكم صورة غلاف يديدة من الصفر على ذوقكم، ما تتكرر عند أحد.</span><p class="in" data-in="2"></p></div></div>
+    <div class="fc" data-k="open"><div class="pic"><img src="about/env.webp" alt="" loading="lazy"><span class="eg"></span></div><div class="tx"><b></b><span></span><p class="in" data-in="0"></p></div></div>
+    <div class="fc" data-k="card"><div class="pic"><img src="about/card.webp" alt="" loading="lazy"><span class="eg"></span></div><div class="tx"><b></b><span></span><p class="in" data-in="0"></p></div></div>
+    <div class="fc" data-k="sig"><div class="pic"><img src="about/program.webp" alt="" loading="lazy"><span class="eg"></span></div><div class="tx"><b></b><span></span><p class="in" data-in="0"></p></div></div>
+    <div class="fc" data-k="date"><div class="pic"><img src="about/date.webp" alt="" loading="lazy"><span class="eg"></span></div><div class="tx"><b></b><span></span><p class="in" data-in="0"></p></div></div>
+    <div class="fc" data-k="place"><div class="pic"><img src="about/place.webp" alt="" loading="lazy"><span class="eg"></span></div><div class="tx"><b></b><span></span><p class="in" data-in="0"></p></div></div>
+    <div class="fc" data-k="colors"><div class="pic"><div class="cols"><a href="n/royal/"><img src="about/c-royal.webp" alt="" loading="lazy"><span>الذهبي</span></a><a href="n/olive/"><img src="about/c-olive.webp" alt="" loading="lazy"><span>الزيتوني</span></a><a href="n/rose/"><img src="about/c-rose.webp" alt="" loading="lazy"><span>الوردي</span></a><a href="n/sky/"><img src="about/c-sky.webp" alt="" loading="lazy"><span>السماوي</span></a><a href="n/night/"><img src="about/c-night.webp" alt="" loading="lazy"><span>الليلي</span></a></div></div><div class="tx"><b>خمس ألوان جاهزة</b><span>في الجاهزة تختارون واحد منها. المسوا أي لون وشوفوا نموذجه.</span><p class="in" data-in="0"></p></div></div>
+    <div class="fc" data-k="seal"><div class="pic"><img src="about/seal.webp" alt="ختم عليه حرفين مرسومين" loading="lazy" style="object-position:center"><span class="eg"></span></div><div class="tx"><b></b><span></span><p class="in" data-in="1"></p></div></div>
+    <div class="fc" data-k="url"><div class="pic"><div class="url"><div>hayyakum.net/<em class="slug">sultan-mariam</em></div><p>رابط الجاهزة</p><div><em class="slug">sultan-mariam</em>.hayyakum.net</div><p>رابط باسمكم (المخصصة والملكية)</p></div></div><div class="tx"><b>رابط باسمكم</b><span>أسماؤكم في أول الرابط، شكله أرتب وأسهل ينحفظ.</span><p class="in" data-in="1"></p></div></div>
+    <div class="fc" data-k="guest"><div class="pic"><img src="about/guest.webp" alt="اسم الضيف على غلاف الدعوة" loading="lazy"><span class="eg"></span></div><div class="tx"><b>دعوة باسم كل ضيف</b><span>كل ضيف يوصله رابط خاص، ويشوف اسمه على الغلاف أول ما يفتح.</span><p class="in" data-in="2"></p></div></div>
+    <div class="fc" data-k="rsvp"><div class="pic"><img src="about/rsvp.webp" alt="نموذج تأكيد الحضور" loading="lazy"><span class="eg"></span></div><div class="tx"><b>تأكيد الحضور</b><span>الضيف يكتب اسمه، ويختار يحضر أو يعتذر، وكم شخص، ويقدر يكتب رسالة لكم.</span><p class="in" data-in="2" data-add="a-rsvp"></p></div></div>
+    <div class="fc" data-k="follow"><div class="pic"><img src="about/follow.webp" alt="صفحة متابعة الردود" loading="lazy"><span class="eg"></span></div><div class="tx"><b>صفحة متابعة الردود</b><span>رابط سري لكم بس: كم أكد، كم اعتذر، ومجموع الحضور، والرسايل كلها.</span><p class="in" data-in="2" data-add="a-rsvp"></p></div></div>
+    <div class="fc" data-k="copy"><div class="pic"><div class="two"><div><b>نسخة الحريم</b>بوقتها ومكانها</div><div><b>نسخة الرياييل</b>بوقتها ومكانها</div></div></div><div class="tx"><b>نسخة ثانية (رياييل / حريم)</b><span>لو المناسبة في مكانين أو بوقتين، كل جهة توصلها دعوتها.</span><p class="in" data-in="2" data-add="a-copy"></p></div></div>
+    <div class="fc" data-k="scene"><div class="pic"><div class="url scene"><b>مشهدكم</b><p>صورة غلاف تنرسم لكم من الصفر: مكان، ألوان، وتفاصيل تعني لكم</p></div></div><div class="tx"><b>مشهد غلاف خاص فيكم</b><span>نصمم لكم صورة غلاف يديدة على ذوقكم، ما تتكرر عند أحد.</span><p class="in" data-in="2"></p></div></div>
   </div>
   <div class="dots" id="dots" aria-hidden="true"></div>
 </section>
@@ -342,12 +352,12 @@ footer p{color:#cfe0d8;font-size:16px}
   <p class="kick" style="text-align:center">Questions</p>
   <h2>أسئلة توصلنا وايد</h2>
   <details><summary>كيف توصل الدعوة للضيوف؟</summary><p>تستلمون رابط، وتطرشونه على الواتساب أو أي برنامج. الضيف يفتحه من تلفونه بدون ما ينزل أي برنامج.</p></details>
-  <details><summary>شو الفرق بين الجاهزة والمخصصة باختصار؟</summary><p>الجاهزة تختارون فيها لون من خمس ألوان جاهزة ونحط بياناتكم. المخصصة نلونها على ذوقكم، ونرسم حرفينكم على الختم، والرابط يكون باسمكم.</p></details>
+  <details><summary>شو الفرق بين الجاهزة والمخصصة باختصار؟</summary><p>الجاهزة تصميم من تصاميمنا ونحط فيه بياناتكم. المخصصة نلونها على ذوقكم، ونرسم حروفكم أو رسمة تخصكم، والرابط يكون باسمكم.</p></details>
   <details><summary>متى نحتاج الملكية؟</summary><p>لو تبون كل ضيف يشوف اسمه على الدعوة، وتعرفون منو بيحضر وكم عددهم من صفحة متابعة، بدون ما تتصلون بأحد.</p></details>
   <details><summary>كيف الدفع؟</summary><p>نص المبلغ مقدم، والباجي قبل ما تستلمون الرابط النهائي.</p></details>
   <details><summary>نقدر نعدل بعد ما نشوف التصميم؟</summary><p>المخصصة فيها جولتين تعديل والملكية ثلاث. تطرشون ملاحظاتكم مرة وحدة مع بعض وتنحسب جولة. التعديل بعد الاعتماد بسعر بسيط للتعديل الواحد.</p></details>
-  <details><summary>الأغنية منو يختارها؟</summary><p>أنتوا تطرشونها لنا، وتشتغل أول ما الضيف يفتح الظرف بصوت هادي.</p></details>
-  <details><summary>إلى متى يتم الرابط شغال؟</summary><p>يتم شغال ثلاث شهور عقب الحفل.</p></details>
+  <details><summary>الأغنية منو يختارها؟</summary><p>أنتوا تطرشونها لنا، وتشتغل أول ما الضيف يفتح الدعوة بصوت هادي.</p></details>
+  <details><summary>إلى متى يتم الرابط شغال؟</summary><p>يتم شغال ثلاث شهور عقب المناسبة.</p></details>
 </section>
 
 <footer>
@@ -412,58 +422,115 @@ occs.forEach((b,i)=>b.addEventListener('click',()=>{if(i!==oc)setOcc(i)}));
 render();
 </script>
 <script>
-// Package explainer: one entry per package, same order as T. Prices come from T so the calculator stays the only place to change them.
+// Explainers. The visitor picks an occasion at the top and every section below follows it.
+// Prices come from the calculator (T and the add-on buttons), so the calculator stays the only place to change them.
 (function(){
-const PK=[
- {v:'ready',a:'n/royal/',fit:'للي يبي دعوة أنيقة توصل بسرعة وبأقل تكلفة.',meta:['التسليم خلال يوم','5 ألوان'],h:'شو فيها:',
-  l:[['ظرف وختم ينفتح باللمس','وتشتغل أغنيتكم مع الفتح'],['أسماؤكم وأسماء العائلتين',''],['تقويم وعد تنازلي وساعة البرنامج',''],['موقع القاعة وزر الخرائط',''],['تختارون لون من خمس ألوان جاهزة','']]},
- {v:'custom',a:'n/custom/',fit:'للي يبي الدعوة على ذوقه وبحرفينه.',meta:['التسليم خلال 3 أيام','تعديلين'],h:'كل اللي في الجاهزة، وزيادة:',
-  l:[['ألوان ومشهد على ذوقكم','مب لازم تختارون من الخمسة'],['حرفينكم مرسومة على الختم','وعلى أول صفحة'],['رابط باسمكم','sultan-mariam.hayyakum.net'],['جولتين تعديل','']]},
- {v:'royal',a:'n/guest/',fit:'للي يبي الدعوة تستقبل ضيوفه وتحسبهم عنه.',meta:['التسليم خلال أسبوع','3 جولات تعديل'],h:'كل اللي في المخصصة، وزيادة:',
-  l:[['دعوة باسم كل ضيف','اسمه يطلع على الغلاف'],['تأكيد حضور ورسايل لكم','الضيف يرد من الدعوة نفسها'],['صفحة متابعة','كم أكد، كم اعتذر، ومجموع الحضور'],['مشهد غلاف خاص فيكم',''],['نسخة ثانية رياييل / حريم','']]}];
-const $=id=>document.getElementById(id),vid=$('vid'),tabs=[$('v0'),$('v1'),$('v2')],num=n=>Number(n).toLocaleString('en-US');
-let cur=0;
-let from=false;// companies: one starting price, shown as «من»
+const $=id=>document.getElementById(id),num=n=>Number(n).toLocaleString('en-US');
+// calc = index in the calculator's occasion tabs (0 weddings, 1 other occasions, 2 companies)
+const OCC={
+ wed:{calc:0,hero:['حفل زفاف','سلطان','مريم'],vids:['ready','custom','royal'],links:['n/royal/','n/custom/','n/guest/'],slug:'sultan-mariam',mono:'حرفينكم مرسومة على الختم',
+  open:['ظرف وختم ينفتح باللمس','الضيف يلمس الختم، والظرف ينفتح وتشتغل أغنيتكم.'],sig:['ساعة برنامج الحفل','استقبال الضيوف ودخول العروس والمعرس، كل وقت في مكانه.'],img:{open:'env',card:'card',sig:'program',date:'date',place:'place',rsvp:'rsvp'}},
+ baby:{calc:1,hero:['رزقنا الله بـ','حمد'],v:'baby',slug:'hamad',
+  open:['بطاقة كشط تكشف اسم المولود','الضيف يمسح البطاقة بإصبعه، ويطلع له اسم المولود مع احتفال.'],sig:['بطاقة المولود','مثل سوار المستشفى: الاسم، والوزن، والطول، وساعة الولادة.']},
+ grad:{calc:1,hero:['حفل تخرج','مريم'],v:'grad',slug:'mariam',
+  open:['رمي قبعة التخرج','الضيف يلمس القبعة ويرميها، وتطير معها قبعات وورق ذهبي.'],sig:['شهادة تنفتح مثل اللفافة','اسم الخريج وتخصصه وختم الدفعة، مثل الشهادة الحقيقية.']},
+ ramadan:{calc:1,hero:['عزيمة إفطار','حيّاكم الله'],v:'ramadan',slug:'iftar',
+  open:['فانوس ينور باللمس','الضيف يلمس الفانوس، وينور وتنفتح الدعوة.'],sig:['موعد أذان المغرب','وقت المغرب يوم العزيمة محسوب لإمارتكم، مع عد تنازلي للإفطار.']},
+ birthday:{calc:1,hero:['عيد ميلاد','شما'],v:'birthday',slug:'shamma',
+  open:['شمعة تنطفي باللمس أو بالنفخ','الضيف يطفي الشمعة بإصبعه، أو ينفخ صدق على مايك التلفون.'],sig:['بالونات تتفرقع','تفاصيل الحفلة مخبية في بالونات، والضيف يفرقعها ويكشفها.']},
+ corp:{calc:2,hero:['دعوة خاصة','افتتاح'],vids:['royal','royal','royal'],links:['n/guest/','n/guest/','n/guest/'],slug:'company',corp:true,mono:'شعار شركتكم على الختم'}};
+const LINK={baby:'n/baby/',grad:'n/grad/',ramadan:'n/ramadan/',birthday:'n/birthday/'};
+let occ='wed';
+const o=()=>OCC[occ],wed=()=>occ==='wed';
+const vidOf=i=>o().vids?o().vids[i]:o().v,linkOf=i=>o().links?o().links[i]:LINK[occ];
+const monoOf=()=>o().mono||'حروف أو رسمة خاصة فيكم على الختم';
+
+// what each package gives, worded for the chosen occasion
+function PK(){const w=wed();
+ if(o().corp)return [{fit:'دعوة لفعاليات شركتكم بهويتها، وكل ضيف يوصله رابط باسمه.',meta:['السعر حسب عدد الضيوف'],h:'شو فيها:',
+  l:[['دعوة باسم كل ضيف','اسمه يطلع على الغلاف'],['شعار شركتكم وألوانها',''],['تأكيد حضور وصفحة متابعة','تعرفون منو جاي قبل الفعالية'],['برنامج الفعالية وموقعها','']]}];
+ return [
+ {fit:'للي يبي دعوة حلوة توصل بسرعة وبأقل تكلفة.',meta:w?['التسليم خلال يوم','5 ألوان']:['التسليم خلال يوم'],h:'شو فيها:',
+  l:[[o().open[0],o().open[1]],[w?'أسماؤكم وأسماء العائلتين':'بياناتكم وأغنيتكم',''],[o().sig[0],''],['تقويم وعد تنازلي',''],['الموقع وزر الخرائط','']].concat(w?[['تختارون لون من خمس ألوان جاهزة','']]:[])},
+ {fit:'للي يبي الدعوة على ذوقه وفيها لمسته.',meta:['التسليم خلال 3 أيام','تعديلين'],h:'كل اللي في الجاهزة، وزيادة:',
+  l:[['ألوان ومشهد على ذوقكم',w?'مب لازم تختارون من الخمسة':''],[monoOf(),''],['رابط باسمكم',o().slug+'.hayyakum.net'],['جولتين تعديل','']]},
+ {fit:'للي يبي الدعوة تستقبل ضيوفه وتحسبهم عنه.',meta:['التسليم خلال أسبوع','3 جولات تعديل'],h:'كل اللي في المخصصة، وزيادة:',
+  l:[['دعوة باسم كل ضيف','اسمه يطلع على الغلاف'],['تأكيد حضور ورسايل لكم','الضيف يرد من الدعوة نفسها'],['صفحة متابعة','كم أكد، كم اعتذر، ومجموع الحضور'],['مشهد غلاف خاص فيكم',''],[w?'نسخة ثانية رياييل / حريم':'نسخة ثانية (مثلاً رياييل / حريم)','']]}]}
+
+const vid=$('vid'),tabs=[$('v0'),$('v1'),$('v2')];let cur=0,from=false;
 function price(i){return (typeof T!=='undefined'&&T[i])?T[i].price:null}
 function ptxt(i){const p=price(i);return p==null?'':(from?'من ':'')+num(p)}
-function show(i,play){cur=i;const p=PK[i];
+function show(i,play){const pk=PK();if(i>=pk.length)i=0;cur=i;const p=pk[i];
+  $('vseg').hidden=pk.length<2;
   tabs.forEach((b,k)=>b.setAttribute('aria-selected',k===i));$('vpill').style.transform='translateX('+(-100*i)+'%)';
-  $('pk-n').textContent=['الجاهزة','المخصصة','الملكية'][i];$('pk-p').textContent=ptxt(i);
+  $('pk-n').textContent=o().corp?'دعوات الشركات':['الجاهزة','المخصصة','الملكية'][i];$('pk-p').textContent=ptxt(i);
   $('pk-fit').textContent=p.fit;$('pk-meta').innerHTML=p.meta.map(m=>'<span>'+m+'</span>').join('');
   $('pk-h').textContent=p.h;const ul=$('pk-l');ul.textContent='';
   p.l.forEach(([t,s])=>{const li=document.createElement('li'),d=document.createElement('div');d.textContent=t;if(s){const sm=document.createElement('small');sm.textContent=s;if(/hayyakum/.test(s))sm.style.direction='ltr',sm.style.textAlign='right';d.append(sm)}li.append(d);ul.append(li)});
-  $('pk-a').href=p.a;
-  if(vid.dataset.v!==p.v){vid.dataset.v=p.v;vid.poster='about/'+p.v+'.jpg';vid.src='about/'+p.v+'.mp4'}
-  if(play)vid.play().catch(()=>{})}
+  $('pk-a').href=linkOf(i);$('vlive').textContent=o().corp?'مثال، ويتصمم بهوية شركتكم':'نموذج للعرض';
+  const v=vidOf(i);if(vid.dataset.v!==v){vid.dataset.v=v;vid.poster='about/'+v+'.jpg';vid.src='about/'+v+'.mp4';if(play||seen)vid.play().catch(()=>{})}
+  else if(play)vid.play().catch(()=>{})}
 tabs.forEach((b,i)=>b.addEventListener('click',()=>show(i,true)));
-show(0,false);
-// play only while the phone is on screen
-if('IntersectionObserver'in window)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)vid.play().catch(()=>{});else vid.pause()}),{threshold:.4}).observe(vid);
+let seen=false;
+if('IntersectionObserver'in window)new IntersectionObserver(es=>es.forEach(e=>{seen=e.isIntersecting;if(seen)vid.play().catch(()=>{});else vid.pause()}),{threshold:.4}).observe(vid);
 
-// which package has each service
+// a picture for each service
 const NAMES=['الجاهزة','المخصصة','الملكية'];
 function addPrice(id){const b=$(id);return b&&b.dataset.add?num(b.dataset.add):null}
-function badges(){document.querySelectorAll('#rail .in').forEach(p=>{const from=+p.dataset.in;let h='';
-  NAMES.forEach((n,i)=>{if(i>=from)h+='<i>'+n+'</i>';else if(p.dataset.add&&addPrice(p.dataset.add))h+='<i class="x">'+n+' +'+addPrice(p.dataset.add)+'</i>'});p.innerHTML=h})}
+const TXT={card:[()=>wed()?'أسماؤكم وأسماء العائلتين':'بياناتكم بخط عربي فخم',()=>'نص الدعوة مثل البطاقة المطبوعة، بالأسماء اللي تبونها.'],
+ date:[()=>'تقويم وعد تنازلي',()=>'يوم المناسبة معلّم في التقويم، والأيام تنحسب لين الموعد.'],
+ place:[()=>'الموقع',()=>'بطاقة المكان تنقلب وفيها زر يفتح الخرائط على طول.'],
+ seal:[()=>monoOf(),()=>'نرسم لكم حروفكم أو رسمة تخصكم، وتطلع على الختم وفي أول الدعوة.']};
+function cards(){const c=o(),w=wed();
+  document.querySelectorAll('#rail .fc').forEach(f=>{const k=f.dataset.k,img=f.querySelector('.pic>img'),b=f.querySelector('.tx b'),s=f.querySelector('.tx>span'),eg=f.querySelector('.eg');
+    f.hidden=(k==='colors'&&!w)||(c.corp&&['open','sig','colors'].includes(k));
+    if(k==='open'||k==='sig'){if(c[k]){b.textContent=c[k][0];s.textContent=c[k][1]}}
+    else if(TXT[k]){b.textContent=TXT[k][0]();s.textContent=TXT[k][1]()}
+    // own pictures for each occasion where we have them; otherwise the wedding sample, marked as an example
+    const own=c.v&&['open','card','sig','date','place','rsvp'].includes(k);
+    if(img){const src='about/'+(own?c.v+'-'+({open:'cover'}[k]||k):(OCC.wed.img[k]||img.getAttribute('src').replace(/^about\/|\.webp$/g,'')))+'.webp';if(img.getAttribute('src')!==src)img.src=src;img.alt=b.textContent}
+    if(eg){eg.textContent=!w&&!own?'مثال من دعوة زفاف':'';eg.hidden=w||own}});
+  document.querySelectorAll('#rail .slug').forEach(e=>e.textContent=c.slug);
+  document.querySelectorAll('#rail .in').forEach(p=>{const fr=c.corp?0:+p.dataset.in;let h='';
+    if(c.corp){p.innerHTML='<i>الشركات</i>';return}
+    NAMES.forEach((n,i)=>{if(i>=fr)h+='<i>'+n+'</i>';else if(p.dataset.add&&addPrice(p.dataset.add))h+='<i class="x">'+n+' +'+addPrice(p.dataset.add)+'</i>'});p.innerHTML=h});
+  rail.scrollLeft=0;dot()}
 
-// comparison table: [service, ready, custom, royal]; true = included, false = no, 'add:<button id>' = paid extra, text = shown as is
-const ROWS=[['ظرف وختم ينفتح باللمس',1,1,1],['أسماؤكم وأغنيتكم',1,1,1],['تقويم وساعة البرنامج وموقع القاعة',1,1,1],['الألوان','5 جاهزة','على ذوقكم','على ذوقكم'],['حرفينكم على الختم',0,1,1],['رابط باسمكم',0,1,1],['دعوة باسم كل ضيف',0,0,1],['تأكيد حضور وصفحة متابعة','add:a-rsvp','add:a-rsvp',1],['مشهد غلاف خاص',0,0,1],['نسخة ثانية (رياييل / حريم)','add:a-copy','add:a-copy',1],['جولات التعديل','–','2','3'],['التسليم','يوم','3 أيام','أسبوع']];
-function table(){
+// comparison table: [service, ready, custom, royal]; 1 = included, 0 = no, 'add:<button id>' = paid extra, text = shown as is
+function rows(){const w=wed();return [[w?'ظرف وختم ينفتح باللمس':o().open[0],1,1,1],[w?'أسماؤكم وأغنيتكم':'بياناتكم وأغنيتكم',1,1,1],['تقويم وبرنامج وموقع على الخريطة',1,1,1],
+ ['التصميم',w?'5 ألوان':'جاهز','على ذوقكم','على ذوقكم'],[w?'حرفينكم على الختم':'حروف أو رسمة خاصة',0,1,1],['رابط باسمكم',0,1,1],['دعوة باسم كل ضيف',0,0,1],
+ ['تأكيد حضور وصفحة متابعة','add:a-rsvp','add:a-rsvp',1],['مشهد غلاف خاص',0,0,1],['نسخة ثانية (رياييل / حريم)','add:a-copy','add:a-copy',1],['جولات التعديل','–','2','3'],['التسليم','يوم','3 أيام','أسبوع']]}
+function table(){$('cmp').hidden=!!o().corp;if(o().corp)return;
   document.querySelectorAll('#cmp [data-p]').forEach(s=>{s.textContent=ptxt(+s.dataset.p)});
-  $('cmp-b').innerHTML=ROWS.map(r=>'<tr><th scope="row">'+r[0]+'</th>'+r.slice(1).map(c=>{
+  $('cmp-b').innerHTML=rows().map(r=>'<tr><th scope="row">'+r[0]+'</th>'+r.slice(1).map(c=>{
     if(c===1)return '<td><span class="y" role="img" aria-label="موجود"></span></td>';
     if(c===0)return '<td><span class="n" aria-label="غير موجود">–</span></td>';
     if(/^add:/.test(c)){const p=addPrice(c.slice(4));return '<td><span class="a">'+(p?'+'+p:'إضافة')+'</span></td>'}
     return '<td class="t">'+c+'</td>'}).join('')+'</tr>').join('')}
-function all(){show(cur,false);badges();table()}
-all();
-// the calculator can switch occasion and change prices
-document.addEventListener('hy:occasion',e=>{const d=e.detail||{};from=/شركات/.test(d.name||'');requestAnimationFrame(all)});
+
+function hero(){const h=o().hero,el=document.querySelector('#hero .in');if(!el)return;
+  el.innerHTML='<small></small><b></b>'+(h[2]?'<em>&amp;</em><b></b>':'')+'<span class="tag">نموذج للعرض</span>';
+  el.querySelector('small').textContent=h[0];const bs=el.querySelectorAll('b');bs[0].textContent=h[1];if(h[2])bs[1].textContent=h[2]}
+function chips(){document.querySelectorAll('#occ button').forEach(b=>b.setAttribute('aria-selected',b.dataset.o===occ))}
+function all(){from=!!o().corp;chips();hero();show(cur,false);cards();table()}
+
+// the picker at the top drives the calculator's occasion too
+function pick(k,push){if(!OCC[k])return;occ=k;
+  const cb=$('o'+o().calc);if(cb&&cb.getAttribute('aria-selected')!=='true')cb.click();// fires hy:occasion, which re-renders
+  all();if(push)try{history.replaceState(null,'',k==='wed'?location.pathname:'?o='+k)}catch(_){}}
+document.querySelectorAll('#occ button').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.o,true)));
+document.addEventListener('hy:occasion',e=>{const i=(e.detail||{}).index;
+  if(i!==o().calc)occ=i===0?'wed':i===2?'corp':(OCC[occ].calc===1?occ:'baby');
+  requestAnimationFrame(all)});
 
 // carousel dots
-const rail=$('rail'),dots=$('dots'),n=rail.children.length;dots.innerHTML='<i></i>'.repeat(n);
-function dot(){const w=rail.children[0].getBoundingClientRect().width+12,k=Math.round(Math.abs(rail.scrollLeft)/w);[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===Math.min(k,n-1)))}
-rail.addEventListener('scroll',dot,{passive:true});dot();
+const rail=$('rail'),dots=$('dots');
+function dot(){const vis=[...rail.children].filter(c=>!c.hidden),n=vis.length;if(dots.children.length!==n)dots.innerHTML='<i></i>'.repeat(n);
+  const w=(vis[0]?vis[0].getBoundingClientRect().width:1)+12,k=Math.round(Math.abs(rail.scrollLeft)/w);[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===Math.min(k,n-1)))}
+rail.addEventListener('scroll',dot,{passive:true});
+
+let start='wed';try{start=new URLSearchParams(location.search).get('o')||'wed'}catch(_){}
+pick(OCC[start]?start:'wed',false);
 })();
 </script>
 </body>
