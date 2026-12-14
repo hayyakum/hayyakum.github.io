@@ -41,8 +41,9 @@ h2{font-family:var(--f-b);font-weight:700;font-size:29px;line-height:1.45;text-w
 .arch::before{content:"";position:absolute;inset:7px 7px 0;border:1px solid rgba(201,164,92,.4);border-bottom:0;border-radius:124px 124px 0 0}
 .phone{aspect-ratio:9/15;border-radius:108px 108px 0 0;background:#0a2a23;position:relative;overflow:hidden}
 .phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.06);transition:opacity .9s,transform 3.2s ease-out}
-.phone img.on{opacity:1;transform:none}
-.phone .cap{position:absolute;inset:auto 0 12px;margin:auto;width:max-content;background:rgba(15,61,51,.85);color:#f6e7bf;font-size:13px;font-weight:700;border-radius:999px;padding:2px 14px 4px;transition:opacity .4s}
+.phone img.on,.phone .hm.on{opacity:1;transform:none}
+.phone .hm{opacity:0;transform:scale(1.06);transition:opacity .9s,transform 3.2s ease-out;padding-bottom:40px}
+.phone .cap{position:absolute;inset:auto 0 12px;margin:auto;width:max-content;background:rgba(15,61,51,.85);border:1px solid rgba(201,164,92,.6);color:#f6e7bf;font-size:13px;font-weight:700;border-radius:999px;padding:2px 14px 4px;transition:opacity .4s}
 </style>
 <header id="hero">
   <div class="wrap">
@@ -60,6 +61,7 @@ h2{font-family:var(--f-b);font-weight:700;font-size:29px;line-height:1.45;text-w
         <img data-o="grad" src="about/grad-cover.webp" alt="" class="on">
         <img data-o="ramadan" src="about/ramadan-cover.webp" alt="">
         <img data-o="birthday" src="about/birthday-cover.webp" alt="">
+        <div class="cmock hm" data-o="corp"><i>LOGO</i><small>يسرّنا دعوتكم</small><b>بو خالد</b><span>لحضور افتتاح فرعنا الجديد</span></div>
         <span class="cap" id="hcap">تخرج</span>
       </div>
     </div>
@@ -101,8 +103,11 @@ h2{font-family:var(--f-b);font-weight:700;font-size:29px;line-height:1.45;text-w
 .gmock small{display:block;font-size:12px;font-weight:600;color:#6a5530}
 .cmock{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 0,#1d5a4c,#0f3d33 70%);color:#f4f1e8;display:grid;align-content:center;justify-items:center;gap:4px;padding:10px;text-align:center}
 .cmock i{font-style:normal;font-family:var(--f-n);font-weight:600;font-size:13px;letter-spacing:.2em;width:58px;height:58px;border-radius:50%;border:1.5px solid var(--brass);display:grid;place-items:center;color:#f6e7bf;margin-bottom:10px}
-.cmock small{font-size:12px;color:#cfe0d8}.cmock b{font-family:var(--f-d);font-size:24px;color:#f6e7bf;line-height:1.4}
+.cmock small{font-size:12px;color:#cfe0d8}.cmock b{font-family:"Aref Ruqaa",var(--f-d);font-size:24px;color:#f6e7bf;line-height:1.4}
 .cmock span{font-size:12px;line-height:1.6}.cmock em{font-style:normal;font-size:11px;color:#c9a45c;margin-top:8px}
+.occin{margin-top:16px}
+.occin button{background:#fff;color:var(--em);border-color:#d9d3c1}
+.occin button[aria-selected=true]{background:var(--em);color:var(--ivory);border-color:var(--em)}
 .eg{position:absolute;inset:8px auto auto 8px;background:rgba(15,61,51,.85);color:#f6e7bf;font-size:11px;font-weight:600;border-radius:8px;padding:1px 8px 3px}
 .jump{display:flex;gap:10px;justify-content:center;margin-top:18px}
 .jump a{border:1px solid rgba(201,164,92,.7);color:#f6e7bf;border-radius:999px;padding:6px 16px 8px;font-size:15px;font-weight:600;text-decoration:none}
@@ -187,6 +192,7 @@ h2{font-family:var(--f-b);font-weight:700;font-size:29px;line-height:1.45;text-w
   <p class="kick">See it</p>
   <h2>شوفوا كل باقة وهي تنفتح</h2>
   <p class="lead">فيديو قصير من النماذج نفسها، وتقدرون تفتحون النموذج وتجربونه بيدكم.</p>
+  <div class="occ2 occin" role="tablist" aria-label="المناسبة"><button type="button" role="tab" data-o="wed" aria-selected="false">زفاف وملكة</button><button type="button" role="tab" data-o="baby" aria-selected="false">عقيقة ومواليد</button><button type="button" role="tab" data-o="grad" aria-selected="false">تخرج</button><button type="button" role="tab" data-o="ramadan" aria-selected="false">رمضان والعزايم</button><button type="button" role="tab" data-o="birthday" aria-selected="false">عيد ميلاد</button><button type="button" role="tab" data-o="corp" aria-selected="false">شركات</button></div>
   <div class="tour">
     <div class="seg" role="tablist" aria-label="فيديو الباقات" id="vseg">
       <i id="vpill" aria-hidden="true"></i>
@@ -521,17 +527,18 @@ function table(){$('cmp').hidden=!!o().corp;if(o().corp)return;
 
 const CAP={wed:'زفاف وملكة',baby:'عقيقة ومواليد',grad:'تخرج',ramadan:'رمضان والعزايم',birthday:'عيد ميلاد',corp:'شركات'};
 let chosen=false,hk=0,htimer=null;const HO=['grad','birthday','ramadan','baby','wed'];// starts on a non-wedding occasion on purpose
-function heroShow(k){document.querySelectorAll('#hph img').forEach(i=>i.classList.toggle('on',i.dataset.o===k));const c=$('hcap');c.style.opacity=0;setTimeout(()=>{c.textContent=CAP[k];c.style.opacity=1},400)}
-function hero(){if(!chosen||o().corp){if(!htimer){heroShow(HO[hk]);htimer=setInterval(()=>{hk=(hk+1)%HO.length;heroShow(HO[hk])},2600)}return}
+function heroShow(k){document.querySelectorAll('#hph [data-o]').forEach(i=>i.classList.toggle('on',i.dataset.o===k));const c=$('hcap');c.style.opacity=0;setTimeout(()=>{c.textContent=CAP[k];c.style.opacity=1},400)}
+function hero(){if(!chosen){if(!htimer){heroShow(HO[hk]);htimer=setInterval(()=>{hk=(hk+1)%HO.length;heroShow(HO[hk])},2600)}return}
   clearInterval(htimer);htimer=null;heroShow(occ)}
-function chips(){document.querySelectorAll('#occ button').forEach(b=>b.setAttribute('aria-selected',chosen&&b.dataset.o===occ))}
+// the top row lights up only once the visitor picks; the row above the examples always shows which occasion they are about
+function chips(){document.querySelectorAll('.occ2 button').forEach(b=>b.setAttribute('aria-selected',(chosen||b.closest('.occin')!==null)&&b.dataset.o===occ))}
 function all(){from=!!o().corp;chips();hero();show(cur,false);cards();table()}
 
 // the picker at the top drives the calculator's occasion too
 function pick(k,push){if(!OCC[k])return;occ=k;window.hyOcc=CAP[k];
   const cb=$('o'+o().calc);if(cb&&cb.getAttribute('aria-selected')!=='true')cb.click();// fires hy:occasion, which re-renders
-  if(typeof render==='function')render();all();if(push)try{history.replaceState(null,'',k==='wed'?location.pathname:'?o='+k)}catch(_){}}
-document.querySelectorAll('#occ button').forEach(b=>b.addEventListener('click',()=>{chosen=true;pick(b.dataset.o,true)}));
+  if(typeof render==='function')render();all();if(push)try{history.replaceState(null,'','?o='+k)}catch(_){}}
+document.querySelectorAll('.occ2 button').forEach(b=>b.addEventListener('click',()=>{chosen=true;pick(b.dataset.o,true)}));
 document.addEventListener('hy:occasion',e=>{const i=(e.detail||{}).index;
   if(i!==o().calc){occ=i===0?'wed':i===2?'corp':(OCC[occ].calc===1?occ:'baby');window.hyOcc=i===1?null:CAP[occ]}
   requestAnimationFrame(all)});
@@ -542,8 +549,8 @@ function dot(){const vis=[...rail.children].filter(c=>!c.hidden),n=vis.length;if
   const w=(vis[0]?vis[0].getBoundingClientRect().width:1)+12,k=Math.round(Math.abs(rail.scrollLeft)/w);[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===Math.min(k,n-1)))}
 rail.addEventListener('scroll',dot,{passive:true});
 
-let start='wed';try{start=new URLSearchParams(location.search).get('o')||'wed'}catch(_){}
-chosen=start!=='wed'&&!!OCC[start];pick(OCC[start]?start:'wed',false);
+let start='';try{start=new URLSearchParams(location.search).get('o')||''}catch(_){}
+chosen=!!(start&&OCC[start]);pick(OCC[start]?start:'wed',false);
 })();
 </script>
 </body>
