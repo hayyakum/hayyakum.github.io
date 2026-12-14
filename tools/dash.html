@@ -45,7 +45,7 @@ const $=id=>document.getElementById(id),key=decodeURIComponent(location.hash.sli
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 async function load(){
   const st=$('state'),ul=$('list');
-  if(!key){st.textContent='الرابط ناقص. افتحي الرابط الكامل اللي وصلج.';return}
+  if(!key){st.textContent='الرابط ناقص. افتح الرابط الكامل اللي وصلك.';return}
   st.textContent='جاري التحميل…';
   try{
     const r=await fetch(SB+'/rest/v1/rpc/wedding_view',{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json'},body:JSON.stringify({p_key:key})});
@@ -62,7 +62,7 @@ async function load(){
       li.append(top,el('div','when',new Date(x.at).toLocaleString('en-GB',{timeZone:'Asia/Dubai',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})));
       if(x.message)li.append(el('p','msg',x.message));
       ul.append(li)}
-  }catch(_){st.textContent='ما قدرنا نحمل الردود. تأكدي من الإنترنت واضغطي تحديث.'}
+  }catch(_){st.textContent='ما قدرنا نحمل الردود. تأكد من الإنترنت واضغط تحديث.'}
 }
 $('re').addEventListener('click',load);load();
 </script>
