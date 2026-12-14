@@ -2,7 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<style>html{touch-action:manipulation}</style><script>document.addEventListener("gesturestart",e=>e.preventDefault());document.addEventListener("touchmove",e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});</script>
 <title>دعوة إفطار رمضاني — نموذج</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="دعوة إفطار رمضاني رقمية: فانوس ينور باللمس ووقت المغرب حسب الإمارة.">
@@ -96,9 +97,6 @@ h2{font-family:var(--f-name);font-size:36px;line-height:1.5;margin:4px 0 22px}
 .adhan{margin-top:18px;line-height:1.3}
 .adhan small{display:block;font-size:18px;color:#efe2c0}
 .adhan b{display:block;font-family:var(--f-lat);font-weight:700;font-size:80px;color:var(--gold-l);direction:ltr;font-variant-numeric:tabular-nums;line-height:1.1}
-.emi{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:20px}
-.emi button{border:1px solid rgba(217,180,100,.5);background:transparent;border-radius:30px;padding:3px 2px 6px;font-size:15px;font-weight:700;cursor:pointer;line-height:1.5;color:#efe2c0}
-.emi button[aria-pressed=true]{background:var(--gold);color:#1a1405;border-color:var(--gold)}
 .cdr{display:flex;justify-content:center;gap:16px;margin-top:22px;direction:rtl}
 .cdr span{display:grid;line-height:1.2;min-width:52px}
 .cdr b{font-family:var(--f-lat);font-weight:600;font-size:34px;color:#fff6dc;font-variant-numeric:tabular-nums}
@@ -219,11 +217,9 @@ footer .w{font-size:18px;color:#efe2c0}
 <g fill="#1b1430"><path d="M70 150v-30h4v-6l2-6 2 6v6h4v30z"/><path d="M96 150v-16a22 22 0 0 1 44 0v16z"/><path d="M118 112v-6m0 0a3 3 0 1 0 0 .1" stroke="#1b1430" stroke-width="2"/><rect x="90" y="140" width="56" height="12"/><path d="M152 150v-24h3v-5l1.5-5 1.5 5v5h3v24z"/></g>
 <path d="M0 156c80-8 160-2 240 2s90-2 120-6v18H0z" fill="#2a1d2e"/>
 </svg>
-  <p class="adhan"><small>أذان المغرب يوم العزيمة في <span id="emn">أبوظبي</span></small><b id="mt">–:–</b><small>مساءً</small></p>
-  <div class="emi" id="emi" role="group" aria-label="اختر الإمارة"></div>
+  <p class="adhan"><small>أذان المغرب يوم الدعوة في <span id="emn">أبوظبي</span></small><b id="mt">–:–</b><small>مساءً</small></p>
   <div class="cdr"><span><b id="cdd">0</b><i>يوم</i></span><span><b id="ch">0</b><i>ساعة</i></span><span><b id="cm">0</b><i>دقيقة</i></span><span><b id="cs">0</b><i>ثانية</i></span></div>
-  <p class="cdl">باقي على أذان المغرب في موقع العزيمة</p>
-  <p class="note">الأوقات حسب موقع كل إمارة، وقد تختلف دقيقة أو دقيقتين عن تقويم الأوقاف</p>
+  <p class="cdl">باقي على أذان المغرب يوم الدعوة</p>
 </section>
 <div class="sep" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg></div>
 <section class="arch" id="venue">
@@ -248,7 +244,7 @@ footer .w{font-size:18px;color:#efe2c0}
   <p class="place foil">مجلس المنصوري</p>
   <p class="lead">البطين، أبوظبي</p>
   <p class="greg">الحضور قبل أذان المغرب بربع ساعة</p>
-  <div class="acts"><a class="act solid" href="https://www.google.com/maps/search/?api=1&amp;query=24.4539%2C54.3773"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>الموقع</a><a class="act" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D8%B9%D8%B2%D9%8A%D9%85%D8%A9%20%D9%81%D8%B7%D9%88%D8%B1%20%D8%B1%D9%85%D8%B6%D8%A7%D9%86&amp;dates=20270219T140000Z/20270219T170000Z"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 9.5h16M8 3v4M16 3v4"/></svg>أضفه للتقويم</a></div>
+  <div class="acts"><a class="act solid" href="https://www.google.com/maps/search/?api=1&amp;query=24.4539%2C54.3773"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>افتح الموقع</a><a class="act" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D8%B9%D8%B2%D9%8A%D9%85%D8%A9%20%D9%81%D8%B7%D9%88%D8%B1%20%D8%B1%D9%85%D8%B6%D8%A7%D9%86&amp;dates=20270219T140000Z/20270219T170000Z"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 9.5h16M8 3v4M16 3v4"/></svg>أضفه للتقويم</a></div>
 </section>
 <div class="sep" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg></div>
 <section class="arch" id="rsvp">
@@ -275,7 +271,7 @@ footer .w{font-size:18px;color:#efe2c0}
     <label>الاسم<input name="nm" autocomplete="name"></label>
     <div class="seg" role="group" aria-label="الحضور"><label><input type="radio" name="att" value="yes" checked>سأحضر بإذن الله</label><label><input type="radio" name="att" value="no">أعتذر عن الحضور</label></div>
     <label>عدد الحضور<select name="cnt"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
-    <label>دعوة أو رسالة للمعزب<textarea name="msg"></textarea></label>
+    <label>رسالة لأصحاب الدعوة<textarea name="msg"></textarea></label>
     <button class="sub" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>إرسال</button>
     <p class="done" role="status"></p>
   </form>
@@ -324,10 +320,9 @@ function maghrib(lat,lng,add){const [y,m,d]=EV,N=Math.round((Date.UTC(y,m-1,d)-D
   const ha=Math.acos(Math.cos(90.833*r)/(Math.cos(lat*r)*Math.cos(de))-Math.tan(lat*r)*Math.tan(de))/r;
   return Math.round(720-4*(lng-ha)-eq+240+(add||4))}
 const fmt=t=>(Math.floor(t/60)-12)+':'+String(t%60).padStart(2,'0');
-function setEm(i){const e=EM[i],t=maghrib(e[1],e[2],e[3]);$('mt').textContent=fmt(t);$('emn').textContent=e[0];
-  [...$('emi').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i))}
-$('emi').innerHTML=EM.map((e,i)=>'<button type="button" aria-pressed="false">'+e[0]+'</button>').join('');
-[...$('emi').children].forEach((b,i)=>b.addEventListener('click',()=>setEm(i)));setEm(VENUE);
+function setEm(i){const e=EM[i],t=maghrib(e[1],e[2],e[3]);$('mt').textContent=fmt(t);$('emn').textContent=e[0];}
+
+setEm(VENUE);
 // countdown runs to maghrib at the venue
 
 

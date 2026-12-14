@@ -2,7 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<style>html{touch-action:manipulation}</style><script>document.addEventListener("gesturestart",e=>e.preventDefault());document.addEventListener("touchmove",e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});</script>
 <title>دعوة حفل تخرج — نموذج</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="دعوة حفل تخرج رقمية: قبعة التخرج تنرمى عشان تنفتح الدعوة.">
@@ -90,8 +91,7 @@ h2{font-weight:800;font-size:30px;line-height:1.5;margin-bottom:28px}
 .seal{display:block;width:96px;margin:14px auto 0}
 .js .scroll .seal{opacity:0;transform:scale(2) rotate(-20deg);transition:opacity .4s 1.6s,transform .6s 1.6s cubic-bezier(.2,1.5,.4,1)}
 .js .scroll.seen .seal{opacity:1;transform:none}
-.sign{display:flex;justify-content:space-between;margin-top:10px;font-size:13px;color:#4c5770}
-.sign span{border-top:1px solid rgba(176,141,66,.6);padding-top:4px;min-width:38%}
+.fam{margin-top:12px;padding-top:8px;border-top:1px solid rgba(176,141,66,.5);font-size:15px;color:#6b5117}
 /* date poster */
 .poster{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 18px;max-width:400px;margin:0 auto;direction:ltr;text-align:left}
 .poster .dd{grid-row:span 2;font-family:var(--f-lat);font-weight:700;font-size:150px;line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--gold-l)}
@@ -124,7 +124,7 @@ mask:radial-gradient(circle 13px at 0 68%,#0000 97%,#000) left/51% 100% no-repea
 .route small,.grid small{display:block;font-size:11px;color:#6c7590;letter-spacing:.04em}
 .route b{font-weight:800;font-size:19px;line-height:1.4}
 .route .to{text-align:left}
-.route svg{width:34px;height:34px;stroke:#b08d42;fill:none;stroke-width:1.5}
+.route svg{transform:scaleX(-1);width:34px;height:34px;stroke:#b08d42;fill:none;stroke-width:1.5}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:8px 20px 16px}
 .grid b{font-weight:600;font-size:15px}
 .tear{border-top:2px dashed rgba(22,34,62,.25);margin:0 22px}
@@ -198,14 +198,14 @@ footer .d{font-family:var(--f-lat);font-weight:600;letter-spacing:.4em;font-size
       <p>نشهد بكل فخر أن</p>
       <p class="n">مريم سالم الظاهري</p>
       <p>أتمت بتفوق متطلبات</p>
-      <p class="dg">بكالوريوس الهندسة المعمارية</p>
+      <p class="dg">درجة البكالوريوس في الهندسة المعمارية</p>
       <svg class="seal" viewBox="0 0 120 150" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dc9a"/><stop offset=".5" stop-color="#b08d42"/><stop offset="1" stop-color="#6b5117"/></linearGradient></defs>
 <path d="M40 80 26 146 44 134 56 148 64 86zM80 80l14 66-18-12-12 14-8-62z" fill="#16264a"/>
 <polygon id="star" fill="url(#sg)" points=""/>
 <circle cx="60" cy="60" r="36" fill="none" stroke="#fff3cf" stroke-width="1.2"/><circle cx="60" cy="60" r="31" fill="none" stroke="#6b5117" stroke-width=".6"/>
 <text x="60" y="56" text-anchor="middle" font-family="Cormorant Garamond,serif" font-weight="700" font-size="11" letter-spacing="2" fill="#3a2a08">CLASS OF</text>
 <text x="60" y="76" text-anchor="middle" font-family="Cormorant Garamond,serif" font-weight="700" font-size="20" fill="#3a2a08">2027</text></svg>
-      <div class="sign"><span>الأهل</span><span>الأحبة</span></div>
+      <p class="fam">بكل فخر · عائلة الظاهري</p>
     </div></div></div>
   <i class="rod"></i></div>
 </section>
@@ -233,12 +233,12 @@ footer .d{font-family:var(--f-lat);font-weight:600;letter-spacing:.4em;font-size
   <h2>تذكرة الحفل</h2>
   <div class="pass">
     <div class="ph"><b>CLASS OF 2027</b><span>بطاقة دخول</span></div>
-    <div class="route"><div><small>من</small><b>بيتكم</b></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20M16 6l6 6-6 6"/></svg><div class="to"><small>إلى</small><b>قاعة الاحتفالات</b></div></div>
+    <div class="route"><div><small>الخريجة</small><b>مريم الظاهري</b></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20M16 6l6 6-6 6"/></svg><div class="to"><small>الحفل في</small><b>قاعة الاحتفالات</b></div></div>
     <div class="grid"><div><small>التاريخ</small><b>6 مايو</b></div><div><small>الوقت</small><b>7:00 م</b></div><div><small>المكان</small><b>مدينة خليفة</b></div></div>
     <div class="tear"></div>
     <div class="bar"><span class="code" aria-hidden="true"></span><span>MARYAM 27</span></div>
   </div>
-  <div class="acts"><a class="act solid" href="https://www.google.com/maps/search/?api=1&amp;query=24.4210%2C54.5780"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>الموقع</a><a class="act" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D8%AD%D9%81%D9%84%20%D8%AA%D8%AE%D8%B1%D8%AC%20%D9%85%D8%B1%D9%8A%D9%85&amp;dates=20270506T150000Z/20270506T190000Z"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 9.5h16M8 3v4M16 3v4"/></svg>أضفه للتقويم</a></div>
+  <div class="acts"><a class="act solid" href="https://www.google.com/maps/search/?api=1&amp;query=24.4210%2C54.5780"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>افتح الموقع</a><a class="act" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D8%AD%D9%81%D9%84%20%D8%AA%D8%AE%D8%B1%D8%AC%20%D9%85%D8%B1%D9%8A%D9%85&amp;dates=20270506T150000Z/20270506T190000Z"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 9.5h16M8 3v4M16 3v4"/></svg>أضفه للتقويم</a></div>
 </section>
 
 <section class="sec">
