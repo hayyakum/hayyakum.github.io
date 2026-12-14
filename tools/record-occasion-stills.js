@@ -29,6 +29,6 @@ async function shot(p,name,sel,at){const y=await band(p,sel,at);if(y==null){cons
   if(P.pre)await P.pre(p);
   for(const [k,sel,at] of P.shots)await shot(p,o+'-'+k,sel,at)}
  // the follow-up page as each occasion's host would see it; a birth announcement gets wishes instead of replies
- const F={baby:['بشارة حمد · 10 ديسمبر 2026','&w=1'],grad:['تخرج مريم · 6 مايو 2027',''],ramadan:['عزيمة إفطار · 12 رمضان 1448','&m=1'],birthday:['عيد ميلاد شما · 13 مارس 2027',''],corp:['افتتاح الفرع الجديد · 2027','&m=1']};
+ const F={baby:['بشارة حمد · 10 ديسمبر 2026','&w=1'],grad:['تخرج مريم · 6 مايو 2027',''],ramadan:['دعوة إفطار · 12 رمضان 1448','&m=1'],birthday:['عيد ميلاد شما · 13 مارس 2027',''],corp:['افتتاح الفرع الجديد · 2027','&m=1']};
  for(const [o,[t,q]] of Object.entries(F).filter(([o])=>!process.argv[2]||o===process.argv[2])){await p.goto(B+'n/royal-full/follow.html?t='+encodeURIComponent(t)+q);await p.waitForTimeout(1800);await p.screenshot({path:`${OUT}/${o}-follow.png`,clip:{x:0,y:0,width:390,height:700}})}
  await b.close()})();
