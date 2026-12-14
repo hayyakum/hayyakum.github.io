@@ -18,6 +18,8 @@ const jobs={
    await to(p,'#mg',2600,20);await p.waitForTimeout(2200);await to(p,'#venue',2600,20);await p.waitForTimeout(1200)},
  corp:async p=>{await p.goto(B+'n/corp/?g='+encodeURIComponent('بو خالد'));await p.waitForTimeout(2200);await p.click('#cover');await p.waitForTimeout(3600);
    await to(p,'main section:nth-of-type(3)',2600,60);await p.waitForTimeout(1800);await to(p,'main section:nth-of-type(4)',2400,60);await p.waitForTimeout(1400)},
+ 'corp-basic':async p=>{await p.goto(B+'n/corp/');await p.waitForTimeout(2200);await p.click('#cover');await p.waitForTimeout(3600);
+   await to(p,'main section:nth-of-type(3)',2600,60);await p.waitForTimeout(1800);await to(p,'main section:nth-of-type(4)',2400,60);await p.waitForTimeout(1400)},
  birthday:async p=>{await p.goto(B+'n/birthday/');await p.waitForTimeout(2200);await p.click('#cake');await p.waitForTimeout(3800);
    await to(p,'#party',2400,120);await p.waitForTimeout(700);
    for(const b of await p.$$('#party .pb')){await b.click({force:true});await p.waitForTimeout(800)}
