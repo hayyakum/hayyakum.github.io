@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>حيّاكم | دعوات رقمية للأعراس وكل المناسبات</title>
-<meta name="claude:search" content="صفحة تعريفية لخدمة «حيّاكم» لتصميم دعوات الزفاف الرقمية، بهوية خضراء زمردية وعاجية ونحاسية. فيها نموذج دعوة داخل هاتف تحت قوس، ثم حاسبة باقات: يختار الزائر بين الجاهزة والمخصصة والملكية فيتغير السعر بالدرهم وتتلون البنود المشمولة، ويضيف الإضافات فيُحسب المجموع، ثم يطلب عبر واتساب برسالة فيها اختياراته. Wedding e-invitation studio profile, package picker and price calculator.">
+<meta name="claude:search" content="صفحة «حيّاكم» لدعوات رقمية لكل المناسبات: زفاف، عقيقة، تخرج، عزايم رمضان، عيد ميلاد، وشركات. الزائر يختار مناسبته فتتغير الصفحة كلها: فيديو لكل باقة، صورة لكل خدمة، جدول فرق الباقات، وحاسبة سعر ترسل الطلب على الواتساب. هوية خضراء زمردية وعاجية ونحاسية. Digital invitations for every occasion, package explainer and price calculator.">
 <meta name="description" content="حيّاكم · دعوات رقمية للأعراس وكل المناسبات · اختاروا باقتكم واحسبوا سعرها">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -549,7 +549,7 @@ function dot(){const vis=[...rail.children].filter(c=>!c.hidden),n=vis.length;if
   const w=(vis[0]?vis[0].getBoundingClientRect().width:1)+12,k=Math.round(Math.abs(rail.scrollLeft)/w);[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===Math.min(k,n-1)))}
 rail.addEventListener('scroll',dot,{passive:true});
 
-let start='';try{start=new URLSearchParams(location.search).get('o')||''}catch(_){}
+let start='';try{start=new URLSearchParams(location.search).get('o')||location.hash.slice(1)}catch(_){}
 chosen=!!(start&&OCC[start]);pick(OCC[start]?start:'wed',false);
 })();
 </script>
