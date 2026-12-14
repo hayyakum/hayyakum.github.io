@@ -63,7 +63,7 @@ a,button,summary,input,label{touch-action:manipulation}
         <img data-o="grad" src="about/grad-cover.webp" alt="" class="on">
         <img data-o="ramadan" src="about/ramadan-cover.webp" alt="">
         <img data-o="birthday" src="about/birthday-cover.webp" alt="">
-        <div class="cmock hm" data-o="corp"><i>LOGO</i><small>يسرّنا دعوتكم</small><b>بو خالد</b><span>لحضور افتتاح فرعنا الجديد</span></div>
+        <img data-o="corp" src="about/corp-cover.webp" alt="">
         <span class="cap" id="hcap">تخرج</span>
       </div>
     </div>
@@ -491,8 +491,8 @@ const OCC={
   open:['فانوس ينور باللمس','الضيف يلمس الفانوس، وينور وتنفتح الدعوة.'],sig:['موعد أذان المغرب','وقت أذان المغرب يوم العزيمة في مكانها، مع عد تنازلي للإفطار.']},
  birthday:{calc:1,mono:'الحرف الأول من اسم صاحب الحفلة أو شعار خاص',hero:['عيد ميلاد','شما'],v:'birthday',ltr:'ش',slug:'shamma',
   open:['شمعة تنطفي باللمس أو بالنفخ','الضيف يطفي الشمعة بإصبعه، أو ينفخ على مايك التلفون.'],sig:['بالونات تفقع','تفاصيل الحفلة مخبية في البالونات، والضيف يفقعها ويكشفها.']},
- corp:{calc:2,hero:['دعوة خاصة','افتتاح'],slug:'company',corp:true,mono:'شعار شركتكم في الدعوة'}};
-const LINK={baby:'n/baby/',grad:'n/grad/',ramadan:'n/ramadan/',birthday:'n/birthday/'};
+ corp:{calc:2,hero:['دعوة خاصة','افتتاح'],v:'corp',slug:'company',corp:true,mono:'شعار شركتكم في الدعوة'}};
+const LINK={corp:'n/corp/?g=%D8%A8%D9%88%20%D8%AE%D8%A7%D9%84%D8%AF',baby:'n/baby/',grad:'n/grad/',ramadan:'n/ramadan/',birthday:'n/birthday/'};
 let occ='wed';
 const o=()=>OCC[occ],wed=()=>occ==='wed',ann=()=>!!o().ann,N=()=>o().noun||'دعوة';
 const vidOf=i=>o().vids?o().vids[i]:o().v,linkOf=i=>o().links?o().links[i]:LINK[occ];
@@ -501,7 +501,7 @@ const monoOf=()=>o().mono||'حروفكم الأولى أو شعار خاص في�
 // what each package gives, worded for the chosen occasion
 function PK(){const w=wed(),a=ann(),n=N();
  if(o().corp)return [{fit:'دعوة لفعاليات شركتكم بهويتها، وكل ضيف يوصله رابط باسمه.',meta:['السعر حسب عدد الضيوف'],h:'شو فيها:',
-  l:[['دعوة باسم كل ضيف','اسمه يطلع على الغلاف'],['شعار شركتكم وألوانها',''],['تأكيد حضور وصفحة متابعة','تعرفون منو جاي قبل الفعالية'],['برنامج الفعالية وموقعها','']]}];
+  l:[['بطاقة دخول باسم كل ضيف','تنقلب ويطلع فيها رمز دخول (QR)'],['شعار شركتكم وألوانها',''],['برنامج الفعالية وموقعها',''],['تسجيل الحضور وصفحة متابعة','تعرفون منو جاي قبل الفعالية'],['بالعربي والإنجليزي','']]}];
  return [
  {fit:'للي يبي '+n+' أنيقة توصل بسرعة وبأقل تكلفة.',meta:w?['التسليم خلال يوم','5 ألوان']:['التسليم خلال يوم'],h:'شو فيها:',
   l:[[o().open[0],o().open[1]],[w?'أسماؤكم وأسماء العائلتين':'بياناتكم وأغنيتكم',''],[o().sig[0],'']].concat(a?[['معنى اسم المولود',''],['مكان استقبال المهنئين وزر الخرائط','']]:[[w?'تقويم وعد تنازلي':'الموعد وعد تنازلي',''],['الموقع وزر الخرائط','']]).concat(w?[['تختارون لون من 5 ألوان جاهزة','']]:[])},
@@ -521,9 +521,9 @@ function show(i,play){const pk=PK();if(i>=pk.length)i=0;cur=i;const p=pk[i];
   $('pk-h').textContent=p.h;const ul=$('pk-l');ul.textContent='';
   p.l.forEach(([t,s])=>{const li=document.createElement('li'),d=document.createElement('div');d.textContent=t;if(s){const sm=document.createElement('small');sm.textContent=s;if(/hayyakum/.test(s))sm.style.direction='ltr',sm.style.textAlign='right';d.append(sm)}li.append(d);ul.append(li)});
   $('pk-a').href=linkOf(i);$('vlive').textContent=o().corp?'مثال، ويتصمم بهوية شركتكم':'نموذج للعرض';
-  $('cmock').hidden=!o().corp;vid.hidden=!!o().corp;if(o().corp){demo(-1);vid.pause();$('vlive').textContent='شكل تقريبي، ويتصمم بهوية شركتكم';$('pk-a').href='#pick';$('pk-a').firstElementChild.textContent='احسبوا السعر واطلبوا';return}
+  $('cmock').hidden=true;if(o().corp){demo(-1);$('vlive').textContent='نموذج للعرض، ويتصمم بهوية شركتكم'}
   $('pk-a').firstElementChild.textContent='افتحوا النموذج وجربوه';
-  demo(i);if(i>0){vid.pause();vid.hidden=true;$('vlive').textContent='توضيح للفرق';return}vid.hidden=false;
+  if(!o().corp)demo(i);if(i>0){vid.pause();vid.hidden=true;$('vlive').textContent='توضيح للفرق';return}vid.hidden=false;
   const v=vidOf(i);if(vid.dataset.v!==v){vid.dataset.v=v;vid.poster='about/'+v+'.jpg';vid.src='about/'+v+'.mp4';if(play||seen)vid.play().catch(()=>{})}
   else if(play)vid.play().catch(()=>{})}
 tabs.forEach((b,i)=>b.addEventListener('click',()=>show(i,true)));
