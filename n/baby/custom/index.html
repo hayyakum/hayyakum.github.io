@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<style>html{touch-action:manipulation}</style><script>document.addEventListener("gesturestart",e=>e.preventDefault());document.addEventListener("touchmove",e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});</script>
+<title>بشارة مولود — نموذج</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="بشارة مولود رقمية: بطاقة كشط يطلع منها اسم المولود.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@200;300;400;600&family=Aref+Ruqaa:wght@700&family=Amiri:wght@400;700&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{text-align:center;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+.js body:not(.unlocked)>main,.js body:not(.unlocked)>footer{display:none}
+.js body:not(.unlocked){overflow:hidden;height:100dvh}
+body.unlocked #cover{display:none}
+#demo{position:fixed;z-index:30;inset:10px auto auto 10px;margin:0;padding:1px 12px 4px;font:700 14px/1.5 "Amiri",serif;color:#333333;background:rgba(255,255,255,.85);border:1px solid rgba(0,0,0,.15);border-radius:20px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#bloom{position:fixed;inset:0;opacity:0;pointer-events:none;transition:opacity .7s;z-index:25}
+#bloom.on{opacity:1}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:26}
+html.js:not(.ready) #cover>*{opacity:0}
+#cover>*{transition:opacity .5s}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#bloom{background:radial-gradient(circle,#fffdf8,#e3dcf0)}
+
+:root{--cream:#fbf7f0;--sage:#ded6ec;--sage-d:#554473;--blush:#f6e1db;--gold:#b0915a;--gold-d:#7a6232;--ink:#322a3f;--muted:#655979;color-scheme:light}
+body{background:var(--cream);color:var(--ink);font-family:"Readex Pro",sans-serif;font-weight:300;font-size:18px;line-height:1.9}
+.ruq{font-family:"Aref Ruqaa",serif;font-weight:700}
+.gold{background:linear-gradient(100deg,#6b5424,#c4a466 32%,#7a6232 55%,#d7bb7d 78%,#6b5424);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s linear infinite}
+@keyframes sheen{to{background-position:-220% 0}}
+.lat{font-family:"Readex Pro",sans-serif;font-weight:400;letter-spacing:.35em;font-size:12px;text-transform:uppercase;color:var(--gold-d)}
+/* cover: scratch card */
+#cover{position:relative;width:100%;max-width:560px;height:100vh;height:100dvh;min-height:600px;margin-inline:auto;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;padding:8vh 20px 5vh;background:radial-gradient(120% 70% at 50% 0,#fffdf8,#e4ddf1 62%,#d5cbe6)}
+#cover::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,#b0915a 1.1px,transparent 1.6px),radial-gradient(circle,#ffffff 1.2px,transparent 1.8px);background-size:46px 46px,31px 31px;background-position:0 0,15px 22px;opacity:.35;animation:drift 40s linear infinite}
+@keyframes drift{to{background-position:0 -460px,15px -288px}}
+.cv-top{position:relative;display:grid;gap:2px}
+.cv-t{font-size:clamp(50px,15vw,68px);line-height:1.35}
+.cv-s{font-size:17px;color:var(--muted)}
+.stage{position:relative;align-self:center}
+.tk-wrap{filter:drop-shadow(0 26px 26px rgba(57,42,84,.33));animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-.6deg)}}
+.ticket{position:relative;width:min(310px,80vw,44vh);aspect-ratio:1/.92;background:linear-gradient(180deg,#fffefb,#f6f1e4);border-radius:26px;
+-webkit-mask:radial-gradient(circle 15px at 0 58%,#0000 97%,#000000) left/51% 100% no-repeat,radial-gradient(circle 15px at 100% 58%,#0000 97%,#000000) right/51% 100% no-repeat;
+mask:radial-gradient(circle 15px at 0 58%,#0000 97%,#000000) left/51% 100% no-repeat,radial-gradient(circle 15px at 100% 58%,#0000 97%,#000000) right/51% 100% no-repeat}
+.ticket::before{content:"";position:absolute;inset:10px;border:1.5px dashed rgba(160,134,82,.6);border-radius:18px}
+.under{position:absolute;inset:22px;display:grid;align-content:center;justify-items:center;line-height:1.4}
+.under small{font-size:16px;color:var(--muted)}
+.under b{font-size:clamp(66px,20vw,92px);line-height:1.4}
+#scratch{position:absolute;inset:22px;width:calc(100% - 44px);height:calc(100% - 44px);border-radius:16px;touch-action:none;cursor:grab;transition:opacity .9s}
+#scratch.gone{opacity:0;pointer-events:none}
+.ticket.won{animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{40%{transform:scale(1.05)}}
+.bottom{position:relative;display:grid;justify-items:center;gap:10px;min-height:118px;align-content:end}
+.hint{font-size:16px;line-height:1.6;color:var(--muted);transition:opacity .5s}
+.finger{display:block;width:32px;height:32px;margin:0 auto 2px;animation:swipe 2.2s ease-in-out infinite}
+@keyframes swipe{0%,100%{transform:translateX(18px) rotate(8deg)}50%{transform:translateX(-18px) rotate(-8deg)}}
+.go{font-size:18px;font-weight:400;padding:9px 34px 11px;border:0;border-radius:40px;background:linear-gradient(135deg,#655287,#937fb5);color:#ffffff;box-shadow:0 14px 24px -12px rgba(57,42,84,.7);cursor:pointer;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .6s,transform .6s}
+.go.show{opacity:1;transform:none;pointer-events:auto;animation:pulse 2s 1s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(115,96,149,.18),0 14px 24px -12px rgba(57,42,84,.7)}}
+.skip{background:none;border:0;border-bottom:1px solid currentColor;padding:0;font-size:14px;color:var(--muted);cursor:pointer;line-height:1.6}
+/* page: soft full-width bands, no boxes */
+main{max-width:560px;margin-inline:auto;overflow:hidden}
+.band{position:relative;padding:70px 26px}
+.wave{display:block;width:100%;height:46px;margin-top:-1px}
+.hero{min-height:88vh;min-height:88svh;display:grid;align-content:center;justify-items:center;padding-top:60px;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(30px);opacity:.75;animation:morph 14s ease-in-out infinite alternate}
+.b1{width:300px;height:300px;background:#ded6ec;top:12%;right:-90px}
+.b2{width:260px;height:260px;background:#f6e1db;bottom:6%;left:-80px;animation-delay:-5s}
+.b3{width:180px;height:180px;background:#efe3c4;top:46%;left:40%;animation-delay:-9s;opacity:.5}
+@keyframes morph{to{transform:translate(-30px,40px) scale(1.15)}}
+.hero>*:not(.blob){position:relative}
+.kick{font-family:"Amiri",serif;font-size:21px;color:var(--gold-d)}
+.ann{font-size:20px;margin-top:22px}
+.nm{font-size:clamp(120px,40vw,190px);line-height:1.25;margin:4px 0 0}
+.par{font-size:19px;color:var(--muted)}
+.par b{display:block;font-weight:600;font-size:22px;color:var(--ink)}
+.moon{width:74px;margin:30px auto 0;opacity:.9}
+.js body:not(.opened) .hero>*:not(.blob){opacity:0;transform:translateY(16px)}
+.hero>*:not(.blob){transition:opacity 1.2s,transform 1.2s}
+.hero>:nth-child(5){transition-delay:.2s}.hero>:nth-child(6){transition-delay:.5s}.hero>:nth-child(7){transition-delay:.9s}.hero>:nth-child(8){transition-delay:1.2s}.hero>:nth-child(9){transition-delay:1.5s}
+.sage{background:var(--sage)}
+.blushb{background:var(--blush)}
+h2{font-family:"Aref Ruqaa",serif;font-weight:700;font-size:40px;line-height:1.5;margin:6px 0 26px}
+.stats{display:grid;grid-template-columns:1fr 1fr;max-width:420px;margin:0 auto}
+.stats div{padding:20px 6px 18px;border-color:rgba(85,68,115,.28);border-style:solid;border-width:0}
+.stats div:nth-child(odd){border-left-width:1px}
+.stats div:nth-child(-n+2){border-bottom-width:1px}
+.stats dt{font-size:14px;color:var(--muted);letter-spacing:.02em}
+.stats dd{margin:0;font-weight:200;font-size:44px;line-height:1.3;color:var(--sage-d);direction:ltr;font-variant-numeric:tabular-nums}
+.stats dd small{font-size:17px;font-weight:300;margin-inline-start:4px}
+.js .stats div{opacity:0;transform:scale(.92);transition:opacity .7s,transform .7s}
+.stats.seen div{opacity:1;transform:none}
+.stats.seen div:nth-child(2){transition-delay:.15s}.stats.seen div:nth-child(3){transition-delay:.3s}.stats.seen div:nth-child(4){transition-delay:.45s}
+.age{margin-top:40px}
+.age p{font-size:16px;color:var(--muted)}
+.ageb{display:flex;justify-content:center;gap:10px;margin-top:10px;direction:rtl}
+.ageb span{display:grid;min-width:84px;padding:10px 8px 8px;border-radius:999px;background:#fffdf8;box-shadow:0 10px 18px -12px rgba(57,42,84,.5)}
+.ageb b{font-weight:400;font-size:30px;line-height:1.2;color:var(--sage-d);font-variant-numeric:tabular-nums}
+.ageb i{font-style:normal;font-size:14px;color:var(--muted)}
+.quote{max-width:400px;margin:0 auto}
+.quote .q{font-family:"Amiri",serif;font-size:90px;line-height:.6;color:var(--gold);display:block;height:40px}
+.quote .w{font-size:74px;line-height:1.4}
+.quote p{font-family:"Amiri",serif;font-size:25px;line-height:1.8}
+.quote small{display:block;margin-top:10px;font-size:15px;color:var(--muted)}
+.wishes{display:grid;gap:12px;max-width:420px;margin:0 auto 28px;text-align:start}
+.wishes p{position:relative;background:#fffdf8;border-radius:22px 22px 22px 6px;padding:12px 16px 14px;font-size:16px;line-height:1.8;box-shadow:0 10px 20px -16px rgba(120,80,60,.6)}
+.wishes p:nth-child(2){border-radius:22px 22px 6px 22px;margin-inline-start:40px;background:#fff7f3}
+.wishes b{display:block;font-weight:600;font-size:14px;color:var(--gold-d)}
+.js .wishes p{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.wishes.seen p{opacity:1;transform:none}.wishes.seen p:nth-child(2){transition-delay:.35s}
+.wa{display:inline-flex;align-items:center;gap:10px;margin-bottom:30px;padding:12px 26px 14px;border-radius:40px;background:#4b3277;color:#ffffff;text-decoration:none;font-size:18px;font-weight:400;box-shadow:0 14px 24px -14px rgba(49,31,79,.8)}
+.wanote{max-width:300px;margin:-16px auto 28px;font-size:14px;line-height:1.7;color:#6b5a3a}
+.wanote[hidden]{display:none}
+.wa svg,.pill svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+form{display:grid;gap:12px;max-width:420px;margin:0 auto;text-align:start}
+input,textarea{font:inherit;font-size:17px;color:var(--ink);background:#fffdf8;border:1px solid rgba(160,134,82,.4);border-radius:18px;padding:11px 16px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.send{justify-self:center;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--gold);background:none;border-radius:40px;padding:8px 26px 10px;font-size:17px;cursor:pointer;color:var(--gold-d)}
+.send svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
+.done{font-size:15px;color:var(--muted);text-align:center;min-height:1.8em}
+.visit p{font-size:18px}
+.visit .t{font-weight:600;font-size:24px;margin:6px 0}
+.pill{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:9px 24px 11px;border-radius:40px;border:1px solid var(--sage-d);color:var(--sage-d);text-decoration:none;font-size:16px}
+footer{padding:60px 24px 80px;background:var(--sage)}
+footer p{font-family:"Amiri",serif;font-size:22px;line-height:1.9}
+footer .ruq{font-size:44px;margin-top:10px}
+</style>
+<style>.tmono{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 10px;border-radius:50%;border:1.5px solid #b0915a;box-shadow:inset 0 0 0 4px transparent,inset 0 0 0 5px #b0915a;color:#b0915a;font:700 30px/1 "Aref Ruqaa",serif;padding-bottom:6px}.tframe{position:absolute;inset:12px;border:1px solid #b0915a;border-radius:22px;pointer-events:none;opacity:.55;z-index:1}.tframe::after{content:"";position:absolute;inset:5px;border:1px solid #b0915a;border-radius:17px;opacity:.6}.tslug{margin-top:14px;font:500 13px/1.4 system-ui,sans-serif;letter-spacing:.08em;direction:ltr;color:#b0915a;opacity:.9}.tgst{display:inline-block;margin:0 auto 10px;padding:3px 16px 6px;border:1px solid #b0915a;border-radius:30px;color:#554473;font-size:16px;font-weight:500}.tfol{display:block;margin:22px auto 0;max-width:340px;padding:14px 18px;border:1px dashed #b0915a;border-radius:16px;text-align:center;font-size:14px;line-height:1.7;color:inherit}.tfol a{display:inline-block;margin-top:6px;color:#b0915a;font-weight:700}</style></head>
+<body>
+
+<div id="cover"><span class="tframe" aria-hidden="true"></span>
+  <div class="cv-top"><span class="tmono" aria-hidden="true">ح</span>
+    <span class="lat">Good News</span>
+    <span class="cv-t ruq gold">بشارة</span>
+    <span class="cv-s">امسح البطاقة وتعرّف على ضيفنا الجديد</span>
+  </div>
+  <div class="stage"><div class="tk-wrap"><div class="ticket" id="ticket">
+    <div class="under" aria-live="polite"><small>رزقنا الله بـ</small><b class="ruq gold">حمد</b><span class="lat">It's a boy</span></div>
+    <canvas id="scratch" role="img" aria-label="بطاقة كشط، امسحها لكشف اسم المولود"></canvas>
+  </div></div></div>
+  <div class="bottom">
+    <p class="hint" id="hint"><svg class="finger" viewBox="0 0 24 24" fill="none" stroke="#7a6232" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.9-2.6L4.4 15.2a1.5 1.5 0 0 1 2.4-1.8L9 15"/></svg>امسح البطاقة بإصبعك</p>
+    <button class="go" id="go" type="button" tabindex="-1">شوف البشارة</button>
+    <button class="skip" id="skip" type="button">اكشف الاسم مباشرة</button>
+  </div>
+</div>
+
+<main>
+<section class="band hero" id="hero">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+  <p class="kick">﴿ يَا زَكَرِيَّا إِنَّا نُبَشِّرُكَ بِغُلَامٍ ﴾</p>
+  <p class="ann">بكل الحب والفرح، نزفّ لكم بشرى قدوم</p>
+  <h1 class="nm ruq gold">حمد</h1>
+  <p class="par">قرّة عين والده<b>سالم محمد الكعبي</b></p>
+  <svg class="moon" viewBox="0 0 80 50" aria-hidden="true"><path d="M44 8a20 20 0 1 0 14 34A17 17 0 0 1 44 8z" fill="#d7bb7d"/><g fill="#b0915a"><path d="M66 10l1.5 4 4 1.5-4 1.5L66 21l-1.5-4-4-1.5 4-1.5z"/><circle cx="14" cy="16" r="2"/><circle cx="72" cy="34" r="1.6"/></g></svg>
+</section>
+<svg class="wave" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true" style="background:var(--cream)"><path d="M0 22C60 4 120 4 200 22s140 18 200 0v24H0z" fill="#ded6ec"/></svg>
+<section class="band sage">
+  <p class="lat">Welcome Home</p>
+  <h2>نوّر دنيانا</h2>
+  <dl class="stats" id="stats">
+    <div><dt>تاريخ الميلاد</dt><dd>10<small>ديسمبر</small></dd></div>
+    <div><dt>الساعة</dt><dd>4:20<small>ص</small></dd></div>
+    <div><dt>الوزن</dt><dd>3.4<small>كغ</small></dd></div>
+    <div><dt>الطول</dt><dd>50<small>سم</small></dd></div>
+  </dl>
+  <div class="age"><p>عمره اليوم</p><div class="ageb"><span><b id="ad">0</b><i id="adl">يوم</i></span><span><b id="ah">0</b><i id="ahl">ساعة</i></span><span><b id="am">0</b><i id="aml">دقيقة</i></span></div></div>
+</section>
+<svg class="wave" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true" style="background:#ded6ec"><path d="M0 22C60 4 120 4 200 22s140 18 200 0v24H0z" fill="var(--cream)"/></svg>
+<section class="band">
+  <div class="quote"><span class="q" aria-hidden="true">“</span>
+    <p class="lat" style="margin-top:10px">The name</p>
+    <p class="w ruq gold">حمد</p>
+    <p>الثناء والشكر لله</p>
+    <small>على اسم جدّه، الله يطوّل بعمره</small></div>
+</section>
+<svg class="wave" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true" style="background:var(--cream)"><path d="M0 22C60 4 120 4 200 22s140 18 200 0v24H0z" fill="#f6e1db"/></svg>
+<section class="band blushb">
+  <p class="lat">Congratulations</p>
+  <h2>باركوا لنا</h2>
+  <a class="wa" id="wa" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg>أرسل المباركة لبو حمد</a>
+  <p class="wanote" id="wanote" role="status" hidden>هذا نموذج للعرض. في بشارتكم، هالزر يطرش المباركة على واتساب الأب مباشرة.</p>
+  
+</section>
+<svg class="wave" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true" style="background:#f6e1db"><path d="M0 22C60 4 120 4 200 22s140 18 200 0v24H0z" fill="var(--cream)"/></svg>
+<section class="band visit">
+  <p class="lat">Visiting</p>
+  <h2>استقبال المهنئين</h2>
+  <p>في البيت طوال أسبوع الولادة، حيّاكم الله</p>
+  <p class="t">من 7:00 إلى 10:00 مساءً</p>
+  <p>الشامخة، أبوظبي</p>
+  <a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=24.3721885%2C54.6672211"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>موقع البيت</a>
+</section>
+</main>
+<footer>
+  <p>اللهم اجعله من مواليد السعادة<br>وأنبته نباتاً حسناً، واجعله بارّاً بوالديه</p>
+  <p class="ruq gold">حمد</p>
+<p class="tslug">hayyakum.net/hamad</p></footer>
+
+<div id="bloom" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<p id="demo">نموذج · المخصصة</p>
+<script>
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function(){const go=()=>document.documentElement.classList.add('ready');const f=document.fonts;
+  if(f&&f.load){Promise.all([f.load('700 50px "Aref Ruqaa"','بشارة حمد'),f.load('300 17px "Readex Pro"','امسح البطاقة وتعرّف على ضيفنا الجديد')]).then(go,go)}else go();setTimeout(go,4000)})();
+function once(el,fn,th){new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){fn();o.disconnect()}},{threshold:th||.4}).observe(el)}
+function seen(sel,th){document.querySelectorAll(sel).forEach(el=>once(el,()=>el.classList.add('seen'),th))}
+function unlock(){document.body.classList.add('unlocked');window.scrollTo(0,0);setTimeout(()=>document.body.classList.add('opened'),250)}
+function openWithBloom(delay){if(reduce){unlock();return}
+  setTimeout(()=>$('bloom').classList.add('on'),delay);setTimeout(()=>{unlock();$('bloom').classList.remove('on')},delay+750)}
+const p2=n=>String(n).padStart(2,'0');
+// countdown: calls back with days, hours, minutes, seconds
+function countdown(T,cb){const t=()=>{const s=Math.max(0,Math.floor((T()-Date.now())/1000));cb(Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60)};t();setInterval(t,1000)}
+// sample only: replies are not saved anywhere
+function sampleForm(id,okText){const f=$(id);if(!f)return;f.addEventListener('submit',e=>{e.preventDefault();const n=f.querySelector('[name=nm]'),d=f.querySelector('.done');
+  if(n&&!n.value.trim()){n.focus();d.textContent='اكتب الاسم لو سمحت';return}
+  d.textContent=okText+' (نموذج للعرض، ما ينحفظ)';f.reset();confetti(innerWidth/2,innerHeight*.8,60)})}
+const FX=$('fx'),fx=FX.getContext('2d');let parts=[],fxOn=false;const COLS=['#b0915a','#e6cf94','#9a88b9','#f4d6d0','#ffffff','#736095'];
+function fxSize(){const d=Math.min(devicePixelRatio||1,2);FX.width=innerWidth*d;FX.height=innerHeight*d;fx.setTransform(d,0,0,d,0,0)}
+fxSize();addEventListener('resize',fxSize);
+function confetti(x,y,n,spread){if(reduce)return;spread=spread||1;
+  for(let i=0;i<n;i++){const a=-Math.PI/2+(Math.random()-.5)*2.2*spread,v=6+Math.random()*9;
+    parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,w:5+Math.random()*7,h:3+Math.random()*5,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:COLS[i%COLS.length],l:0,round:Math.random()<.3})}
+  if(!fxOn){fxOn=true;requestAnimationFrame(fxLoop)}}
+function fxLoop(){fx.clearRect(0,0,innerWidth,innerHeight);parts=parts.filter(p=>p.y<innerHeight+30&&p.l<260);
+  for(const p of parts){p.l++;p.vy+=.22;p.vx*=.985;p.vy*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+    fx.save();fx.translate(p.x,p.y);fx.rotate(p.r);fx.fillStyle=p.c;
+    if(p.round){fx.beginPath();fx.arc(0,0,p.w/2.4,0,6.28);fx.fill()}else{fx.scale(1,Math.cos(p.l/6));fx.fillRect(-p.w/2,-p.h/2,p.w,p.h)}fx.restore()}
+  if(parts.length)requestAnimationFrame(fxLoop);else{fxOn=false;fx.clearRect(0,0,innerWidth,innerHeight)}}
+
+seen('.stats',.5);seen('.wishes',.5);sampleForm('f','وصلت مباركتك، الله يبارك فيك');
+// WhatsApp congratulations: FATHER_WA = father's number, international digits only (e.g. 9715XXXXXXXX).
+// Empty in the sample, so the button never opens WhatsApp and only explains what it does.
+const FATHER_WA='';
+const WATEXT='?text=%D9%85%D8%A8%D8%B1%D9%88%D9%83%20%D9%85%D8%A7%20%D9%8A%D8%A7%D9%83%D9%85%D8%8C%20%D8%A8%D8%A7%D8%B1%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%84%D9%83%D9%85%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D9%88%D9%87%D9%88%D8%A8%20%D9%88%D8%B4%D9%83%D8%B1%D8%AA%D9%85%20%D8%A7%D9%84%D9%88%D8%A7%D9%87%D8%A8%D8%8C%20%D9%88%D9%8A%D8%AA%D8%B1%D8%A8%D9%91%D9%89%20%D9%81%D9%8A%20%D8%B9%D8%B2%D9%91%D9%83%D9%85';
+(function(){const a=document.getElementById('wa'),n=document.getElementById('wanote');
+  if(FATHER_WA){a.href='https://wa.me/'+FATHER_WA+WATEXT;a.target='_blank';a.rel='noopener';return}
+  a.addEventListener('click',e=>{e.preventDefault();n.hidden=false})})();
+// live age since birth (Abu Dhabi time)
+const BORN=Date.parse('2026-12-10T04:20:00+04:00');
+const pl=(n,a)=>n===1?a[0]:n===2?a[1]:n>=3&&n<=10?a[2]:a[0];
+function age(){const s=Math.max(0,Math.floor((Date.now()-BORN)/60000)),d=Math.floor(s/1440),h=Math.floor(s%1440/60),m=s%60;
+  $('ad').textContent=d;$('ah').textContent=h;$('am').textContent=m;
+  $('adl').textContent=pl(d,['يوم','يومين','أيام']);$('ahl').textContent=pl(h,['ساعة','ساعتين','ساعات']);$('aml').textContent=pl(m,['دقيقة','دقيقتين','دقائق'])}
+age();setInterval(age,20000);
+// scratch card: gold foil over the baby's name
+const sc=$('scratch'),sx=sc.getContext('2d'),tk=$('ticket'),go=$('go');let done=false,down=false,last=null,moves=0;
+function foil(){const r=sc.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),w=r.width,h=r.height;
+  sc.width=w*d;sc.height=h*d;sx.setTransform(d,0,0,d,0,0);sx.globalCompositeOperation='source-over';
+  const g=sx.createLinearGradient(0,0,w,h);g.addColorStop(0,'#a8884a');g.addColorStop(.35,'#ead39a');g.addColorStop(.55,'#b39352');g.addColorStop(.8,'#f1dfae');g.addColorStop(1,'#9c7c3e');
+  sx.fillStyle=g;sx.fillRect(0,0,w,h);
+  for(let i=0;i<w*h/90;i++){sx.fillStyle='rgba(255,255,255,'+Math.random()*.35+')';sx.fillRect(Math.random()*w,Math.random()*h,1.2,1.2)}
+  sx.strokeStyle='rgba(255,248,225,.45)';sx.lineWidth=1;for(let x=-h;x<w;x+=14){sx.beginPath();sx.moveTo(x,h);sx.lineTo(x+h,0);sx.stroke()}
+  sx.fillStyle='rgba(84,62,20,.78)';sx.textAlign='center';sx.textBaseline='middle';
+  sx.font='700 '+Math.round(w/7.5)+'px "Aref Ruqaa", serif';sx.fillText('امسح هنا',w/2,h/2)}
+(document.fonts?document.fonts.ready:Promise.resolve()).then(foil);foil();
+let lastW=sc.getBoundingClientRect().width;
+addEventListener('resize',()=>{const w=sc.getBoundingClientRect().width;if(!done&&Math.abs(w-lastW)>1){lastW=w;foil()}});
+const pt=e=>{const r=sc.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+function cut(a,b){sx.globalCompositeOperation='destination-out';sx.lineWidth=46;sx.lineCap='round';sx.lineJoin='round';sx.beginPath();sx.moveTo(a.x,a.y);sx.lineTo(b.x+.1,b.y);sx.stroke()}
+function cleared(){const d=sx.getImageData(0,0,sc.width,sc.height).data;let c=0,t=0;for(let i=3;i<d.length;i+=4*37){t++;if(d[i]<60)c++}return c/t}
+sc.addEventListener('pointerdown',e=>{if(done)return;down=true;last=pt(e);cut(last,last);try{sc.setPointerCapture(e.pointerId)}catch(_){}$('hint').style.opacity=0});
+sc.addEventListener('pointermove',e=>{if(!down||done)return;const p=pt(e);cut(last,p);last=p;if(++moves%10===0&&cleared()>.5)win()});
+addEventListener('pointerup',()=>{if(down&&!done&&cleared()>.5)win();down=false});
+function win(){if(done)return;done=true;sc.classList.add('gone');tk.classList.add('won');
+  const r=tk.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2,110,1.4);setTimeout(()=>confetti(r.left+r.width/2,r.top+r.height/2,70,1),350);
+  $('hint').style.opacity=0;$('skip').style.visibility='hidden';setTimeout(()=>{go.classList.add('show');go.tabIndex=0;go.focus({preventScroll:true})},900)}
+$('skip').addEventListener('click',win);
+go.addEventListener('click',()=>openWithBloom(0));
+</script>
+</body>
+</html>

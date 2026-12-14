@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<style>html{touch-action:manipulation}</style><script>document.addEventListener("gesturestart",e=>e.preventDefault());document.addEventListener("touchmove",e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});</script>
+<title>دعوة إفطار رمضاني — نموذج</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="دعوة إفطار رمضاني رقمية: فانوس ينور باللمس ووقت المغرب حسب الإمارة.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=Cormorant+Garamond:wght@500;600;700&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{text-align:center;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+.js body:not(.unlocked)>main,.js body:not(.unlocked)>footer{display:none}
+.js body:not(.unlocked){overflow:hidden;height:100dvh}
+body.unlocked #cover{display:none}
+#demo{position:fixed;z-index:30;inset:10px auto auto 10px;margin:0;padding:1px 12px 4px;font:700 14px/1.5 "Amiri",serif;color:#333333;background:rgba(255,255,255,.85);border:1px solid rgba(0,0,0,.15);border-radius:20px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#bloom{position:fixed;inset:0;opacity:0;pointer-events:none;transition:opacity .7s;z-index:25}
+#bloom.on{opacity:1}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:26}
+html.js:not(.ready) #cover>*{opacity:0}
+#cover>*{transition:opacity .5s}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#bloom{background:radial-gradient(circle,#fff6dc,#f0d48c)}
+
+:root{--gold:#d9b464;--gold-l:#f3e3b5;--cream:#f4ead2;--night:#2c0e14;--f-name:"Aref Ruqaa",serif;--f-lat:"Cormorant Garamond",serif;color-scheme:dark}
+body{background:var(--night);color:var(--cream);font-family:"Amiri",serif;font-size:20px;line-height:1.9}
+.foil{background:linear-gradient(100deg,#c99d48,#fff0c2 30%,#d9b464 52%,#fff7dc 76%,#c99d48);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s linear infinite}
+@keyframes sheen{to{background-position:-220% 0}}
+.eyebrow{font-family:var(--f-lat);font-weight:600;letter-spacing:.4em;font-size:13px;text-transform:uppercase;color:var(--gold)}
+@keyframes ring{from{transform:scale(.9);opacity:.9}to{transform:scale(1.5);opacity:0}}
+.lightfoil{background-image:linear-gradient(100deg,#c99d48,#fff0c2 30%,#d9b464 52%,#fff7dc 76%,#c99d48)!important}
+#cover{position:relative;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;width:100%;max-width:540px;height:100vh;height:100dvh;min-height:600px;margin-inline:auto;padding:0 20px 6vh;border:0;overflow:hidden;cursor:pointer;color:#f3e3b5;
+background:linear-gradient(180deg,#1f0a0e,#3f161e 55%,#4f212a)}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.moon{position:absolute;top:9%;left:9%;width:64px;height:64px;border-radius:50%;box-shadow:-14px 8px 0 2px #f3e3b5;transform:rotate(-20deg);filter:drop-shadow(0 0 10px rgba(243,227,181,.5))}
+.pattern{position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23f3d58a' stroke-width='1'%3E%3Cpath d='M30 6l7 17 17 7-17 7-7 17-7-17-17-7 17-7z'/%3E%3Crect x='19' y='19' width='22' height='22' transform='rotate(45 30 30)'/%3E%3C/g%3E%3C/svg%3E");transition:opacity 1.4s}
+#cover.lit .pattern{opacity:.22}
+.halo{position:absolute;left:50%;top:47%;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;background:radial-gradient(circle,rgba(255,206,110,.55),rgba(255,160,60,.18) 38%,transparent 66%);opacity:0;transform:scale(.4);transition:opacity 1.2s,transform 1.6s cubic-bezier(.2,.8,.3,1);pointer-events:none}
+#cover.lit .halo{opacity:1;transform:none}
+.hang{position:relative;justify-self:center;display:grid;justify-items:center;transform-origin:50% 0;animation:sway 5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(2.2deg)}50%{transform:rotate(-2.2deg)}}
+.chain{width:2px;height:12vh;background:repeating-linear-gradient(180deg,#d9b464 0 6px,#7d5f22 6px 8px)}
+#lan{width:min(200px,50vw);overflow:visible;filter:drop-shadow(0 24px 22px rgba(0,0,0,.5))}
+#lan .glass{transition:fill 1s}
+#lan .flame{opacity:0;transform-origin:85px 150px;transition:opacity .6s}
+#cover.lit #lan .flame{opacity:1;animation:fl 1.2s ease-in-out infinite alternate}
+@keyframes fl{to{transform:scale(.9,1.08) translateX(.6px)}}
+#cover.lit #lan{filter:drop-shadow(0 0 30px rgba(255,190,90,.75)) drop-shadow(0 24px 22px rgba(0,0,0,.5))}
+.cv-top{position:relative;align-self:end;display:grid;gap:4px;margin-top:2vh;transition:opacity .5s}
+.cv-top .eyebrow{color:#e3c77f}
+.cv-t{font-family:var(--f-name);font-weight:700;font-size:clamp(48px,14vw,64px);line-height:1.3}
+.cv-s{font-size:20px;color:#efe2c0}
+.hint{position:relative;font-size:18px;line-height:1.6;color:#e7d6a8;transition:opacity .5s}
+.hint b{display:block;font-family:var(--f-lat);font-weight:500;letter-spacing:.4em;font-size:11px}
+#cover.lit .hint{opacity:0}
+html.js:not(.ready) #cover>*:not(#sky){opacity:0}
+.stack{display:grid;justify-items:center;align-content:start}
+
+#night{position:fixed;inset:0;z-index:-1;background:radial-gradient(90% 50% at 50% 0,#54222c,transparent 70%),linear-gradient(180deg,#1f0a0e,#3f161e)}
+#night::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.2px 1.2px at 20px 30px,#fff7df,transparent),radial-gradient(1px 1px at 90px 120px,#fff7df,transparent),radial-gradient(1.4px 1.4px at 160px 60px,#fff7df,transparent),radial-gradient(1px 1px at 230px 170px,#fff7df,transparent),radial-gradient(1.2px 1.2px at 60px 200px,#fff7df,transparent);background-size:260px 240px;opacity:.7}
+#night::after{content:"";position:absolute;inset:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23f3d58a' stroke-width='1'%3E%3Cpath d='M30 6l7 17 17 7-17 7-7 17-7-17-17-7 17-7z'/%3E%3Crect x='19' y='19' width='22' height='22' transform='rotate(45 30 30)'/%3E%3C/g%3E%3C/svg%3E")}
+main{max-width:520px;margin-inline:auto;padding:30px 18px 10px;display:grid;gap:0}
+.arch{position:relative;padding:136px 22px 46px;border:1px solid rgba(217,180,100,.7);border-radius:999px 999px 16px 16px/260px 260px 16px 16px;background:linear-gradient(180deg,rgba(255,236,190,.07),rgba(255,236,190,.02));box-shadow:inset 0 0 60px rgba(217,180,100,.06)}
+.arch::before{content:"";position:absolute;inset:8px;border:1px solid rgba(217,180,100,.28);border-radius:inherit;pointer-events:none}
+.mini{position:absolute;top:0;left:50%;width:54px;margin-left:-27px;display:grid;justify-items:center;transform-origin:50% 0;animation:sway 5s ease-in-out infinite}
+.mini i{display:block;width:1.5px;height:34px;background:repeating-linear-gradient(180deg,#d9b464 0 5px,#7d5f22 5px 7px)}
+.mini svg{width:54px;overflow:visible;transition:filter 1s}
+.mini .glass{transition:fill 1s}
+.mini .flame{opacity:0;transition:opacity .8s}
+.arch.seen .mini .glass{fill:url(#mgl)}
+.arch.seen .mini .flame{opacity:1}
+.arch.seen .mini svg{filter:drop-shadow(0 0 14px rgba(255,190,90,.8))}
+.arch.seen{border-color:rgba(242,210,140,.95);box-shadow:inset 0 0 70px rgba(255,190,90,.1),0 0 40px -10px rgba(255,190,90,.25)}
+.arch{transition:border-color 1s,box-shadow 1.2s}
+.sep{display:flex;justify-content:center;padding:22px 0}
+.sep svg{width:26px;fill:var(--gold);opacity:.8}
+.lead{font-size:21px;color:#efe2c0}
+.host{font-weight:700;font-size:26px;line-height:1.6}
+.host span{display:block;font-weight:400;font-size:19px}
+.big{font-family:var(--f-name);font-size:clamp(58px,18vw,84px);line-height:1.4;margin:14px 0 4px}
+.hijri{font-weight:700;font-size:28px;line-height:1.5;color:var(--gold-l)}
+.greg{font-size:18px;color:#cfc3a3}
+h2{font-family:var(--f-name);font-size:36px;line-height:1.5;margin:4px 0 22px}
+.js body:not(.opened) #invite>*:not(.mini){opacity:0;transform:translateY(14px)}
+#invite>*{transition:opacity 1s,transform 1s}
+#invite>:nth-child(3){transition-delay:.15s}#invite>:nth-child(4){transition-delay:.3s}#invite>:nth-child(5){transition-delay:.45s}#invite>:nth-child(6){transition-delay:.7s}#invite>:nth-child(7){transition-delay:.9s}#invite>:nth-child(8){transition-delay:1s}
+.sunset{display:block;width:100%;max-width:340px;margin:0 auto;border-radius:170px 170px 10px 10px/120px 120px 10px 10px;overflow:hidden;border:1px solid rgba(217,180,100,.6)}
+.sun{transition:transform 3s cubic-bezier(.4,0,.2,1)}
+.js .arch:not(.seen) .sun{transform:translateY(-58px)}
+.adhan{margin-top:18px;line-height:1.3}
+.adhan small{display:block;font-size:18px;color:#efe2c0}
+.adhan b{display:block;font-family:var(--f-lat);font-weight:700;font-size:80px;color:var(--gold-l);direction:ltr;font-variant-numeric:tabular-nums;line-height:1.1}
+.cdr{display:flex;justify-content:center;gap:16px;margin-top:22px;direction:rtl}
+.cdr span{display:grid;line-height:1.2;min-width:52px}
+.cdr b{font-family:var(--f-lat);font-weight:600;font-size:34px;color:#fff6dc;font-variant-numeric:tabular-nums}
+.cdr i{font-style:normal;font-size:14px;color:var(--gold)}
+.cdl{font-size:16px;color:#cfc3a3;margin-top:4px}
+.note{font-size:14px;color:#a99f86;margin-top:14px}
+.place{font-family:var(--f-name);font-size:34px;line-height:1.5}
+.acts{display:flex;gap:10px;justify-content:center;margin-top:22px}
+.act{display:inline-flex;align-items:center;gap:8px;padding:7px 18px 10px;border:1px solid var(--gold);border-radius:30px;color:var(--gold-l);text-decoration:none;font-size:17px;font-weight:700}
+.act svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.6}
+.act.solid{background:var(--gold);color:#1a1405}
+form{display:grid;gap:14px;text-align:start}
+label{font-size:17px;font-weight:700;color:var(--gold);display:grid;gap:4px}
+input,textarea,select{font:inherit;font-weight:400;font-size:19px;color:#fff6dc;background:rgba(255,236,190,.06);border:1px solid rgba(217,180,100,.45);border-radius:12px;padding:8px 12px;width:100%}
+select option{color:#111111}
+textarea{min-height:100px;resize:vertical}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{display:block;text-align:center;border:1px solid rgba(217,180,100,.6);border-radius:30px;padding:6px 4px 8px;color:#efe2c0;font-size:17px;cursor:pointer}
+.seg input{position:absolute;opacity:0;width:0}
+.seg label:has(input:checked){background:var(--gold);color:#1a1405}
+.sub{justify-self:center;display:inline-flex;align-items:center;gap:8px;padding:7px 30px 10px;border:0;border-radius:30px;background:var(--gold);color:#1a1405;font-weight:700;font-size:18px;cursor:pointer}
+.sub svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
+.done{font-size:15px;color:#cfc3a3;text-align:center;min-height:1.8em}
+footer{padding:40px 24px 70px}
+footer .n{font-family:var(--f-name);font-size:40px;line-height:1.5}
+footer .w{font-size:18px;color:#efe2c0}
+</style>
+<style>.tmono{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 10px;border-radius:50%;border:1.5px solid #d9b464;box-shadow:inset 0 0 0 4px transparent,inset 0 0 0 5px #d9b464;color:#d9b464;font:700 30px/1 "Aref Ruqaa",serif;padding-bottom:6px}.tframe{position:absolute;inset:12px;border:1px solid #d9b464;border-radius:22px;pointer-events:none;opacity:.55;z-index:1}.tframe::after{content:"";position:absolute;inset:5px;border:1px solid #d9b464;border-radius:17px;opacity:.6}.tslug{margin-top:14px;font:500 13px/1.4 system-ui,sans-serif;letter-spacing:.08em;direction:ltr;color:#d9b464;opacity:.9}.tgst{display:inline-block;margin:0 auto 10px;padding:3px 16px 6px;border:1px solid #d9b464;border-radius:30px;color:#f3e3b5;font-size:16px;font-weight:500}.tfol{display:block;margin:22px auto 0;max-width:340px;padding:14px 18px;border:1px dashed #d9b464;border-radius:16px;text-align:center;font-size:14px;line-height:1.7;color:inherit}.tfol a{display:inline-block;margin-top:6px;color:#d9b464;font-weight:700}</style></head>
+<body>
+
+<button id="cover" type="button" aria-label="المس الفانوس لفتح الدعوة"><span class="tframe" aria-hidden="true"></span>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <span class="pattern" aria-hidden="true"></span>
+  <span class="moon" aria-hidden="true"></span>
+  <span class="halo" aria-hidden="true"></span>
+  <span class="stack"><span class="hang"><span class="chain"></span><svg id="lan" viewBox="0 0 170 300" aria-hidden="true">
+<defs><linearGradient id="lmt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d5f22"/><stop offset=".45" stop-color="#f3dc9a"/><stop offset="1" stop-color="#7d5f22"/></linearGradient>
+<radialGradient id="gl" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#ffc35c"/><stop offset="1" stop-color="#e07a22"/></radialGradient>
+<radialGradient id="fl" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#ffe9a0"/><stop offset="1" stop-color="#ff9c2e"/></radialGradient></defs>
+<circle cx="85" cy="8" r="7" fill="none" stroke="url(#lmt)" stroke-width="3"/>
+<path d="M85 15c-6 10-6 18 0 24 6-6 6-14 0-24z" fill="url(#lmt)"/>
+<path d="M40 74c4-22 22-36 45-36s41 14 45 36z" fill="url(#lmt)"/>
+<path d="M58 66c3-10 14-18 27-18s24 8 27 18" fill="none" stroke="#5c4310" stroke-width="1"/>
+<rect x="34" y="72" width="102" height="9" rx="2" fill="url(#lmt)"/>
+<path id="glassP" class="glass" d="M42 81h86l12 46-12 96H42l-12-96z" fill="#421e26"/>
+<g class="flame"><ellipse cx="85" cy="166" rx="40" ry="56" fill="rgba(255,220,140,.35)"/><path d="M85 128c10 14 14 24 14 32a14 14 0 0 1-28 0c0-8 4-18 14-32z" fill="url(#fl)"/></g>
+<g fill="none" stroke="url(#lmt)" stroke-width="3"><path d="M42 81h86l12 46-12 96H42l-12-96z"/><path d="M64 81l-6 46 6 96M106 81l6 46-6 96M30 127h110M85 81v142"/></g>
+<g fill="none" stroke="#e8c978" stroke-width="1.2" opacity=".9"><path d="M46 104l7-10 7 10-7 10zM110 104l7-10 7 10-7 10zM46 172l7-10 7 10-7 10zM110 172l7-10 7 10-7 10z"/><circle cx="85" cy="104" r="7"/><circle cx="85" cy="190" r="9"/></g>
+<rect x="36" y="222" width="98" height="10" rx="2" fill="url(#lmt)"/>
+<path d="M50 232h70l-12 20H62z" fill="url(#lmt)"/>
+<path d="M78 252h14l-3 18h-8z" fill="url(#lmt)"/><circle cx="85" cy="276" r="6" fill="url(#lmt)"/>
+</svg></span></span>
+  <span class="cv-top"><span class="tmono" aria-hidden="true">خ</span>
+    <span class="eyebrow">Ramadan Kareem</span>
+    <span class="cv-t foil lightfoil">رمضان كريم</span>
+    <span class="cv-s">دعوة إفطار</span>
+  </span>
+  <span class="hint">المس الفانوس عشان ينوّر<b>TAP THE LANTERN</b></span>
+</button>
+
+
+<div id="night" aria-hidden="true"></div>
+<main>
+<section class="arch" id="invite">
+  <span class="mini" aria-hidden="true"><i></i><svg viewBox="0 0 170 300" >
+<defs><linearGradient id="mlmt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d5f22"/><stop offset=".45" stop-color="#f3dc9a"/><stop offset="1" stop-color="#7d5f22"/></linearGradient>
+<radialGradient id="mgl" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#ffc35c"/><stop offset="1" stop-color="#e07a22"/></radialGradient>
+<radialGradient id="mfl" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#ffe9a0"/><stop offset="1" stop-color="#ff9c2e"/></radialGradient></defs>
+<circle cx="85" cy="8" r="7" fill="none" stroke="url(#mlmt)" stroke-width="3"/>
+<path d="M85 15c-6 10-6 18 0 24 6-6 6-14 0-24z" fill="url(#mlmt)"/>
+<path d="M40 74c4-22 22-36 45-36s41 14 45 36z" fill="url(#mlmt)"/>
+<path d="M58 66c3-10 14-18 27-18s24 8 27 18" fill="none" stroke="#5c4310" stroke-width="1"/>
+<rect x="34" y="72" width="102" height="9" rx="2" fill="url(#mlmt)"/>
+<path class="glass" d="M42 81h86l12 46-12 96H42l-12-96z" fill="#421e26"/>
+<g class="flame"><ellipse cx="85" cy="166" rx="40" ry="56" fill="rgba(255,220,140,.35)"/><path d="M85 128c10 14 14 24 14 32a14 14 0 0 1-28 0c0-8 4-18 14-32z" fill="url(#mfl)"/></g>
+<g fill="none" stroke="url(#mlmt)" stroke-width="3"><path d="M42 81h86l12 46-12 96H42l-12-96z"/><path d="M64 81l-6 46 6 96M106 81l6 46-6 96M30 127h110M85 81v142"/></g>
+<g fill="none" stroke="#e8c978" stroke-width="1.2" opacity=".9"><path d="M46 104l7-10 7 10-7 10zM110 104l7-10 7 10-7 10zM46 172l7-10 7 10-7 10zM110 172l7-10 7 10-7 10z"/><circle cx="85" cy="104" r="7"/><circle cx="85" cy="190" r="9"/></g>
+<rect x="36" y="222" width="98" height="10" rx="2" fill="url(#mlmt)"/>
+<path d="M50 232h70l-12 20H62z" fill="url(#mlmt)"/>
+<path d="M78 252h14l-3 18h-8z" fill="url(#mlmt)"/><circle cx="85" cy="276" r="6" fill="url(#mlmt)"/>
+</svg></span>
+  <p class="eyebrow">Iftar Invitation</p>
+  <p class="lead">بمناسبة شهر رمضان المبارك</p>
+  <p class="host"><span>يتشرف</span>خليفة أحمد المنصوري</p>
+  <p class="lead">بدعوتكم لتناول طعام الإفطار</p>
+  <p class="big"><span class="foil">حيّاكم الله</span></p>
+  <p class="hijri">الجمعة 12 رمضان 1448</p>
+  <p class="greg">19 فبراير 2027 · مع أذان المغرب</p>
+</section>
+<div class="sep" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg></div>
+<section class="arch" id="mg">
+  <span class="mini" aria-hidden="true"><i></i><svg viewBox="0 0 170 300" >
+<defs><linearGradient id="mlmt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d5f22"/><stop offset=".45" stop-color="#f3dc9a"/><stop offset="1" stop-color="#7d5f22"/></linearGradient>
+<radialGradient id="mgl" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#ffc35c"/><stop offset="1" stop-color="#e07a22"/></radialGradient>
+<radialGradient id="mfl" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#ffe9a0"/><stop offset="1" stop-color="#ff9c2e"/></radialGradient></defs>
+<circle cx="85" cy="8" r="7" fill="none" stroke="url(#mlmt)" stroke-width="3"/>
+<path d="M85 15c-6 10-6 18 0 24 6-6 6-14 0-24z" fill="url(#mlmt)"/>
+<path d="M40 74c4-22 22-36 45-36s41 14 45 36z" fill="url(#mlmt)"/>
+<path d="M58 66c3-10 14-18 27-18s24 8 27 18" fill="none" stroke="#5c4310" stroke-width="1"/>
+<rect x="34" y="72" width="102" height="9" rx="2" fill="url(#mlmt)"/>
+<path class="glass" d="M42 81h86l12 46-12 96H42l-12-96z" fill="#421e26"/>
+<g class="flame"><ellipse cx="85" cy="166" rx="40" ry="56" fill="rgba(255,220,140,.35)"/><path d="M85 128c10 14 14 24 14 32a14 14 0 0 1-28 0c0-8 4-18 14-32z" fill="url(#mfl)"/></g>
+<g fill="none" stroke="url(#mlmt)" stroke-width="3"><path d="M42 81h86l12 46-12 96H42l-12-96z"/><path d="M64 81l-6 46 6 96M106 81l6 46-6 96M30 127h110M85 81v142"/></g>
+<g fill="none" stroke="#e8c978" stroke-width="1.2" opacity=".9"><path d="M46 104l7-10 7 10-7 10zM110 104l7-10 7 10-7 10zM46 172l7-10 7 10-7 10zM110 172l7-10 7 10-7 10z"/><circle cx="85" cy="104" r="7"/><circle cx="85" cy="190" r="9"/></g>
+<rect x="36" y="222" width="98" height="10" rx="2" fill="url(#mlmt)"/>
+<path d="M50 232h70l-12 20H62z" fill="url(#mlmt)"/>
+<path d="M78 252h14l-3 18h-8z" fill="url(#mlmt)"/><circle cx="85" cy="276" r="6" fill="url(#mlmt)"/>
+</svg></span>
+  <p class="eyebrow">Iftar Time</p>
+  <h2 class="foil">موعد الأذان</h2>
+  <svg class="sunset" viewBox="0 0 360 170" aria-hidden="true">
+<defs><linearGradient id="sk2" class="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d323e"/><stop offset=".55" stop-color="#d9735a"/><stop offset="1" stop-color="#f7c66b"/></linearGradient>
+<radialGradient id="sn"><stop offset="0" stop-color="#fffbe8"/><stop offset=".6" stop-color="#ffd36b"/><stop offset="1" stop-color="#ff9e45" stop-opacity="0"/></radialGradient></defs>
+<rect width="360" height="170" fill="url(#sk2)"/>
+<g fill="#fff6d6"><circle cx="40" cy="22" r="1.2"/><circle cx="90" cy="40" r="1"/><circle cx="300" cy="26" r="1.3"/><circle cx="250" cy="50" r=".9"/><circle cx="180" cy="16" r="1"/></g>
+<circle class="sun" cx="250" cy="150" r="30" fill="url(#sn)"/>
+<path d="M0 142c50-10 90-6 140 2s110 6 220-8v34H0z" fill="#3c2c2f"/>
+<g fill="#2d171b"><path d="M70 150v-30h4v-6l2-6 2 6v6h4v30z"/><path d="M96 150v-16a22 22 0 0 1 44 0v16z"/><path d="M118 112v-6m0 0a3 3 0 1 0 0 .1" stroke="#2d171b" stroke-width="2"/><rect x="90" y="140" width="56" height="12"/><path d="M152 150v-24h3v-5l1.5-5 1.5 5v5h3v24z"/></g>
+<path d="M0 156c80-8 160-2 240 2s90-2 120-6v18H0z" fill="#2c1f21"/>
+</svg>
+  <p class="adhan"><small>أذان المغرب يوم الدعوة في <span id="emn">أبوظبي</span></small><b id="mt">–:–</b><small>مساءً</small></p>
+  <div class="cdr"><span><b id="cdd">0</b><i>يوم</i></span><span><b id="ch">0</b><i>ساعة</i></span><span><b id="cm">0</b><i>دقيقة</i></span><span><b id="cs">0</b><i>ثانية</i></span></div>
+  <p class="cdl">باقي على أذان المغرب يوم الدعوة</p>
+</section>
+<div class="sep" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg></div>
+<section class="arch" id="venue">
+  <span class="mini" aria-hidden="true"><i></i><svg viewBox="0 0 170 300" >
+<defs><linearGradient id="mlmt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d5f22"/><stop offset=".45" stop-color="#f3dc9a"/><stop offset="1" stop-color="#7d5f22"/></linearGradient>
+<radialGradient id="mgl" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#ffc35c"/><stop offset="1" stop-color="#e07a22"/></radialGradient>
+<radialGradient id="mfl" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#ffe9a0"/><stop offset="1" stop-color="#ff9c2e"/></radialGradient></defs>
+<circle cx="85" cy="8" r="7" fill="none" stroke="url(#mlmt)" stroke-width="3"/>
+<path d="M85 15c-6 10-6 18 0 24 6-6 6-14 0-24z" fill="url(#mlmt)"/>
+<path d="M40 74c4-22 22-36 45-36s41 14 45 36z" fill="url(#mlmt)"/>
+<path d="M58 66c3-10 14-18 27-18s24 8 27 18" fill="none" stroke="#5c4310" stroke-width="1"/>
+<rect x="34" y="72" width="102" height="9" rx="2" fill="url(#mlmt)"/>
+<path class="glass" d="M42 81h86l12 46-12 96H42l-12-96z" fill="#421e26"/>
+<g class="flame"><ellipse cx="85" cy="166" rx="40" ry="56" fill="rgba(255,220,140,.35)"/><path d="M85 128c10 14 14 24 14 32a14 14 0 0 1-28 0c0-8 4-18 14-32z" fill="url(#mfl)"/></g>
+<g fill="none" stroke="url(#mlmt)" stroke-width="3"><path d="M42 81h86l12 46-12 96H42l-12-96z"/><path d="M64 81l-6 46 6 96M106 81l6 46-6 96M30 127h110M85 81v142"/></g>
+<g fill="none" stroke="#e8c978" stroke-width="1.2" opacity=".9"><path d="M46 104l7-10 7 10-7 10zM110 104l7-10 7 10-7 10zM46 172l7-10 7 10-7 10zM110 172l7-10 7 10-7 10z"/><circle cx="85" cy="104" r="7"/><circle cx="85" cy="190" r="9"/></g>
+<rect x="36" y="222" width="98" height="10" rx="2" fill="url(#mlmt)"/>
+<path d="M50 232h70l-12 20H62z" fill="url(#mlmt)"/>
+<path d="M78 252h14l-3 18h-8z" fill="url(#mlmt)"/><circle cx="85" cy="276" r="6" fill="url(#mlmt)"/>
+</svg></span>
+  <p class="eyebrow">Venue</p>
+  <p class="place foil">مجلس المنصوري</p>
+  <p class="lead">البطين، أبوظبي</p>
+  <p class="greg">الحضور قبل أذان المغرب بربع ساعة</p>
+  <div class="acts"><a class="act solid" href="https://www.google.com/maps/search/?api=1&amp;query=24.4539%2C54.3773"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>افتح الموقع</a><a class="act" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D8%B9%D8%B2%D9%8A%D9%85%D8%A9%20%D9%81%D8%B7%D9%88%D8%B1%20%D8%B1%D9%85%D8%B6%D8%A7%D9%86&amp;dates=20270219T140000Z/20270219T170000Z"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 9.5h16M8 3v4M16 3v4"/></svg>أضفه للتقويم</a></div>
+</section>
+<div class="sep" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg></div>
+</main>
+<footer><p class="n foil">مبارك عليكم الشهر</p><p class="w">تقبّل الله صيامكم وقيامكم</p><p class="tslug">hayyakum.net/iftar</p></footer>
+
+<div id="bloom" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<p id="demo">نموذج · المخصصة</p>
+<script>
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function(){const go=()=>document.documentElement.classList.add('ready');const f=document.fonts;
+  if(f&&f.load){Promise.all([f.load('700 48px "Aref Ruqaa"','رمضان كريم'),f.load('400 18px "Amiri"','المس الفانوس عشان ينوّر')]).then(go,go)}else go();setTimeout(go,4000)})();
+function once(el,fn,th){new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){fn();o.disconnect()}},{threshold:th||.4}).observe(el)}
+function seen(sel,th){document.querySelectorAll(sel).forEach(el=>once(el,()=>el.classList.add('seen'),th))}
+function unlock(){document.body.classList.add('unlocked');window.scrollTo(0,0);setTimeout(()=>document.body.classList.add('opened'),250)}
+function openWithBloom(delay){if(reduce){unlock();return}
+  setTimeout(()=>$('bloom').classList.add('on'),delay);setTimeout(()=>{unlock();$('bloom').classList.remove('on')},delay+750)}
+const p2=n=>String(n).padStart(2,'0');
+// countdown: calls back with days, hours, minutes, seconds
+function countdown(T,cb){const t=()=>{const s=Math.max(0,Math.floor((T()-Date.now())/1000));cb(Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60)};t();setInterval(t,1000)}
+// sample only: replies are not saved anywhere
+function sampleForm(id,okText){const f=$(id);if(!f)return;f.addEventListener('submit',e=>{e.preventDefault();const n=f.querySelector('[name=nm]'),d=f.querySelector('.done');
+  if(n&&!n.value.trim()){n.focus();d.textContent='اكتب الاسم لو سمحت';return}
+  d.textContent=okText+' (نموذج للعرض، ما ينحفظ)';f.reset();confetti(innerWidth/2,innerHeight*.8,60)})}
+const FX=$('fx'),fx=FX.getContext('2d');let parts=[],fxOn=false;const COLS=['#f3dc9a','#ffc35c','#fff3c4','#cfa957'];
+function fxSize(){const d=Math.min(devicePixelRatio||1,2);FX.width=innerWidth*d;FX.height=innerHeight*d;fx.setTransform(d,0,0,d,0,0)}
+fxSize();addEventListener('resize',fxSize);
+function confetti(x,y,n,spread){if(reduce)return;spread=spread||1;
+  for(let i=0;i<n;i++){const a=-Math.PI/2+(Math.random()-.5)*2.2*spread,v=6+Math.random()*9;
+    parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,w:5+Math.random()*7,h:3+Math.random()*5,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:COLS[i%COLS.length],l:0,round:Math.random()<.3})}
+  if(!fxOn){fxOn=true;requestAnimationFrame(fxLoop)}}
+function fxLoop(){fx.clearRect(0,0,innerWidth,innerHeight);parts=parts.filter(p=>p.y<innerHeight+30&&p.l<260);
+  for(const p of parts){p.l++;p.vy+=.22;p.vx*=.985;p.vy*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+    fx.save();fx.translate(p.x,p.y);fx.rotate(p.r);fx.fillStyle=p.c;
+    if(p.round){fx.beginPath();fx.arc(0,0,p.w/2.4,0,6.28);fx.fill()}else{fx.scale(1,Math.cos(p.l/6));fx.fillRect(-p.w/2,-p.h/2,p.w,p.h)}fx.restore()}
+  if(parts.length)requestAnimationFrame(fxLoop);else{fxOn=false;fx.clearRect(0,0,innerWidth,innerHeight)}}
+// sunset (NOAA) + 4 min, matching the Awqaf tables (Abu Dhabi, Dubai, RAK checked), UAE time (UTC+4)
+const EM=[['أبوظبي',24.4539,54.3773],['دبي',25.2048,55.2708],['الشارقة',25.3463,55.4209],['عجمان',25.4052,55.5136],['أم القيوين',25.5647,55.5552],['رأس الخيمة',25.8007,55.9762],['الفجيرة',25.1288,56.3265],['العين',24.2075,55.7447]];
+const EV=[2027,2,19],VENUE=0;
+function maghrib(lat,lng,add){const [y,m,d]=EV,N=Math.round((Date.UTC(y,m-1,d)-Date.UTC(y,0,0))/864e5),g=2*Math.PI/365*(N-1+(18-4-12)/24),r=Math.PI/180;
+  const eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g));
+  const de=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g);
+  const ha=Math.acos(Math.cos(90.833*r)/(Math.cos(lat*r)*Math.cos(de))-Math.tan(lat*r)*Math.tan(de))/r;
+  return Math.round(720-4*(lng-ha)-eq+240+(add||4))}
+const fmt=t=>(Math.floor(t/60)-12)+':'+String(t%60).padStart(2,'0');
+function setEm(i){const e=EM[i],t=maghrib(e[1],e[2],e[3]);$('mt').textContent=fmt(t);$('emn').textContent=e[0];}
+
+setEm(VENUE);
+// countdown runs to maghrib at the venue
+
+
+
+// twinkling stars
+const S=$('sky'),sk=S.getContext('2d');let st=[],SW,SH;
+function ss(){const r=S.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);SW=r.width;SH=r.height;S.width=SW*d;S.height=SH*d;sk.setTransform(d,0,0,d,0,0);
+  st=Array.from({length:Math.round(SW*SH/3500)},()=>({x:Math.random()*SW,y:Math.random()*SH*.8,r:Math.random()*1.2+.3,p:Math.random()*6.28,s:Math.random()*.002+.0008}))}
+function sd(t){sk.clearRect(0,0,SW,SH);for(const s of st){sk.globalAlpha=.25+.75*Math.abs(Math.sin(t*s.s+s.p));sk.fillStyle='#fff7df';sk.beginPath();sk.arc(s.x,s.y,s.r,0,6.28);sk.fill()}
+  if(!reduce&&!document.body.classList.contains('unlocked'))requestAnimationFrame(sd)}
+ss();sd(0);addEventListener('resize',ss);
+
+// light the lantern
+const cover=$('cover');
+cover.addEventListener('click',()=>{if(cover.classList.contains('lit'))return;cover.classList.add('lit');$('glassP').setAttribute('fill','url(#gl)');
+  if(reduce){unlock();return}
+  const r=$('lan').getBoundingClientRect();setTimeout(()=>confetti(r.left+r.width/2,r.top+r.height*.5,50,.8),500);
+  openWithBloom(2100)});
+
+countdown(()=>{const t=maghrib(EM[VENUE][1],EM[VENUE][2],EM[VENUE][3]);return Date.UTC(EV[0],EV[1]-1,EV[2],0,t-240)},(d,h,m,s)=>{$('cdd').textContent=d;$('ch').textContent=p2(h);$('cm').textContent=p2(m);$('cs').textContent=p2(s)});
+seen('.arch',.35);sampleForm('f','وصل ردك، حيّاك الله');
+</script>
+</body>
+</html>
