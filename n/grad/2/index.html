@@ -152,7 +152,7 @@ footer{padding:50px 24px 70px;border-top:1px solid rgba(201,166,86,.25)}
 footer .n{font-family:var(--f-name);font-size:42px;line-height:1.5}
 footer .d{font-family:var(--f-lat);font-weight:600;letter-spacing:.4em;font-size:14px;color:var(--gold);direction:ltr}
 </style>
-</head>
+<style>#cover{min-height:0!important}.ticket .under .lat{white-space:nowrap}@media (max-height:720px){#cover{padding-top:max(3vh,46px)!important;padding-bottom:max(3vh,14px)!important}.tmono{width:44px!important;height:44px!important;font-size:23px!important;margin-bottom:6px!important}.tgst{margin-bottom:6px!important;font-size:14px!important}.cv-t{line-height:1.2!important}}@media (max-height:620px){#cover .cv-top .lat,#cover .cv-top .eyebrow,#cover .cv-top .yr{display:none!important}#cover .bottom{min-height:0!important;gap:6px!important}#cover .cv-s,#cover .hint{font-size:15px!important}}</style></head>
 <body>
 
 <button id="cover" type="button" aria-label="ارمِ القبعة لفتح الدعوة">
@@ -241,24 +241,12 @@ footer .d{font-family:var(--f-lat);font-weight:600;letter-spacing:.4em;font-size
   <div class="acts"><a class="act solid" href="https://www.google.com/maps/search/?api=1&amp;query=24.4210%2C54.5780"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>افتح الموقع</a><a class="act" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D8%AD%D9%81%D9%84%20%D8%AA%D8%AE%D8%B1%D8%AC%20%D9%85%D8%B1%D9%8A%D9%85&amp;dates=20270506T150000Z/20270506T190000Z"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 9.5h16M8 3v4M16 3v4"/></svg>أضفه للتقويم</a></div>
 </section>
 
-<section class="sec">
-  <span class="idx">05</span>
-  <h2>تأكيد الحضور</h2>
-  <form id="f" novalidate>
-    <label>الاسم<input name="nm" autocomplete="name"></label>
-    <div class="seg" role="group" aria-label="الحضور"><label><input type="radio" name="att" value="yes" checked>سأحضر بإذن الله</label><label><input type="radio" name="att" value="no">أعتذر عن الحضور</label></div>
-    <label>عدد الحضور<select name="cnt"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
-    <label>كلمة تهنئة للخريجة<textarea name="msg"></textarea></label>
-    <button class="sub" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>إرسال</button>
-    <p class="done" role="status"></p>
-  </form>
-</section>
 </main>
 <footer><p class="n foil">مريم</p><p class="d">06 · 05 · 2027</p></footer>
 
 <div id="bloom" aria-hidden="true"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
-<p id="demo">نموذج للعرض</p>
+<p id="demo">نموذج · الجاهزة</p>
 <script>
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -305,6 +293,6 @@ cover.addEventListener('click',()=>{if(cover.classList.contains('toss'))return;c
   setTimeout(()=>confetti(innerWidth/2,innerHeight*.35,90,1.6),700);
   openWithBloom(1500)});
 </script>
-<style>#demo{display:flex;align-items:center;gap:8px}#pal{display:inline-flex;gap:6px;margin-inline-start:2px;padding-inline-start:8px;border-inline-start:1px solid rgba(0,0,0,.18)}#pal a{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.25);display:block}#pal a[aria-current]{outline:2px solid #333;outline-offset:1px}</style><span id="pal" role="group" aria-label="الألوان الجاهزة: عنابي وذهبي"><a href="/n/grad/" title="كحلي وذهبي" aria-label="كحلي وذهبي" style="background:linear-gradient(135deg,#14244a 50%,#c9a656 50%)"></a><a href="/n/grad/2/" title="عنابي وذهبي" aria-label="عنابي وذهبي" aria-current="page" style="background:linear-gradient(135deg,#49151e 50%,#c9a656 50%)"></a><a href="/n/grad/3/" title="زمردي وذهبي" aria-label="زمردي وذهبي" style="background:linear-gradient(135deg,#174737 50%,#c9a656 50%)"></a></span><script>document.getElementById("demo").append(document.getElementById("pal"))</script>
+<script>(function(){const c=document.getElementById('cover'),a=c&&c.querySelector('#cap'),ch=c&&c.querySelector('.chain'),u=c&&c.querySelector('.ticket .under');if(!a)return;let w0=0,h0=0;function kids(){return [...c.children].filter(e=>{const p=getComputedStyle(e).position;return p!=='absolute'&&p!=='fixed'})}function bot(k){let m=0;[k,...k.querySelectorAll('*')].forEach(e=>{if(e.closest('svg')&&e.tagName.toLowerCase()!=='svg')return;const r=e.getBoundingClientRect();if(r.height)m=Math.max(m,r.bottom)});return m}function over(){const ks=kids(),b=c.getBoundingClientRect().bottom;let o=-1;ks.forEach((k,i)=>{const m=bot(k);o=Math.max(o,m-(b-4));const n=ks[i+1];if(n)o=Math.max(o,m-n.getBoundingClientRect().top+2)});return o}function run(){if(c.offsetParent===null&&getComputedStyle(c).display==='none')return;a.style.width='';if(ch)ch.style.height='';if(u)u.style.transform='';w0=a.getBoundingClientRect().width;h0=ch?ch.getBoundingClientRect().height:0;let k=1;while(over()>0&&k>0.55){k-=.05;a.style.width=(w0*k)+'px';if(ch)ch.style.height=(h0*k)+'px'}if(u&&k<1)u.style.transform='scale('+k+')'}let t;function go(){clearTimeout(t);t=setTimeout(()=>{const w=a.getBoundingClientRect().width;run();if(Math.abs(a.getBoundingClientRect().width-w)>1)dispatchEvent(new Event('resize'))},60)}run();addEventListener('load',go);if(document.fonts)document.fonts.ready.then(go);addEventListener('resize',e=>{if(e.isTrusted)go()})})()</script><style>#demo{display:flex;align-items:center;gap:8px}#pal{display:inline-flex;gap:6px;margin-inline-start:2px;padding-inline-start:8px;border-inline-start:1px solid rgba(0,0,0,.18)}#pal a{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.25);display:block}#pal a[aria-current]{outline:2px solid #333;outline-offset:1px}</style><span id="pal" role="group" aria-label="الألوان الجاهزة: عنابي وذهبي"><a href="/n/grad/" title="كحلي وذهبي" aria-label="كحلي وذهبي" style="background:linear-gradient(135deg,#14244a 50%,#c9a656 50%)"></a><a href="/n/grad/2/" title="عنابي وذهبي" aria-label="عنابي وذهبي" aria-current="page" style="background:linear-gradient(135deg,#49151e 50%,#c9a656 50%)"></a><a href="/n/grad/3/" title="زمردي وذهبي" aria-label="زمردي وذهبي" style="background:linear-gradient(135deg,#174737 50%,#c9a656 50%)"></a></span><script>document.getElementById("demo").append(document.getElementById("pal"))</script>
 </body>
 </html>

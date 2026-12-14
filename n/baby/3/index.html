@@ -131,7 +131,7 @@ footer{padding:60px 24px 80px;background:var(--sage)}
 footer p{font-family:"Amiri",serif;font-size:22px;line-height:1.9}
 footer .ruq{font-size:44px;margin-top:10px}
 </style>
-</head>
+<style>#cover{min-height:0!important}.ticket .under .lat{white-space:nowrap}@media (max-height:720px){#cover{padding-top:max(3vh,46px)!important;padding-bottom:max(3vh,14px)!important}.tmono{width:44px!important;height:44px!important;font-size:23px!important;margin-bottom:6px!important}.tgst{margin-bottom:6px!important;font-size:14px!important}.cv-t{line-height:1.2!important}}@media (max-height:620px){#cover .cv-top .lat,#cover .cv-top .eyebrow,#cover .cv-top .yr{display:none!important}#cover .bottom{min-height:0!important;gap:6px!important}#cover .cv-s,#cover .hint{font-size:15px!important}}</style></head>
 <body>
 
 <div id="cover">
@@ -186,16 +186,7 @@ footer .ruq{font-size:44px;margin-top:10px}
   <h2>باركوا لنا</h2>
   <a class="wa" id="wa" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg>أرسل المباركة لبو حمد</a>
   <p class="wanote" id="wanote" role="status" hidden>هذا نموذج للعرض. في بشارتكم، هالزر يطرش المباركة على واتساب الأب مباشرة.</p>
-  <div class="wishes" id="wishes">
-    <p><b>أم سالم</b>مبروك ما ياكم، الله يحفظه ويجعله قرّة عين لكم، ويتربّى في عزّكم</p>
-    <p><b>خالد وعائلته</b>بارك الله لكم في الموهوب، وشكرتم الواهب، وبلغ أشدّه، ورُزقتم برّه</p>
-  </div>
-  <form id="f" novalidate>
-    <input name="nm" placeholder="اسمك" aria-label="اسمك" autocomplete="name">
-    <textarea name="msg" placeholder="اكتب مباركتك في دفتر التهاني" aria-label="التهنئة"></textarea>
-    <button class="send" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>أضف مباركتك</button>
-    <p class="done" role="status"></p>
-  </form>
+  
 </section>
 <svg class="wave" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true" style="background:#f6e1db"><path d="M0 22C60 4 120 4 200 22s140 18 200 0v24H0z" fill="var(--cream)"/></svg>
 <section class="band visit">
@@ -214,7 +205,7 @@ footer .ruq{font-size:44px;margin-top:10px}
 
 <div id="bloom" aria-hidden="true"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
-<p id="demo">نموذج للعرض</p>
+<p id="demo">نموذج · الجاهزة</p>
 <script>
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -285,6 +276,6 @@ function win(){if(done)return;done=true;sc.classList.add('gone');tk.classList.ad
 $('skip').addEventListener('click',win);
 go.addEventListener('click',()=>openWithBloom(0));
 </script>
-<style>#demo{display:flex;align-items:center;gap:8px}#pal{display:inline-flex;gap:6px;margin-inline-start:2px;padding-inline-start:8px;border-inline-start:1px solid rgba(0,0,0,.18)}#pal a{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.25);display:block}#pal a[aria-current]{outline:2px solid #333;outline-offset:1px}</style><span id="pal" role="group" aria-label="الألوان الجاهزة: وردي"><a href="/n/baby/" title="زيتوني ناعم" aria-label="زيتوني ناعم" style="background:linear-gradient(135deg,#8fab89 50%,#f4d6d0 50%)"></a><a href="/n/baby/2/" title="سماوي" aria-label="سماوي" style="background:linear-gradient(135deg,#809cb3 50%,#d5e4ef 50%)"></a><a href="/n/baby/3/" title="وردي" aria-label="وردي" aria-current="page" style="background:linear-gradient(135deg,#b3818b 50%,#f4d6d0 50%)"></a></span><script>document.getElementById("demo").append(document.getElementById("pal"))</script>
+<script>(function(){const c=document.getElementById('cover'),a=c&&c.querySelector('.ticket'),ch=c&&c.querySelector('.chain'),u=c&&c.querySelector('.ticket .under');if(!a)return;let w0=0,h0=0;function kids(){return [...c.children].filter(e=>{const p=getComputedStyle(e).position;return p!=='absolute'&&p!=='fixed'})}function bot(k){let m=0;[k,...k.querySelectorAll('*')].forEach(e=>{if(e.closest('svg')&&e.tagName.toLowerCase()!=='svg')return;const r=e.getBoundingClientRect();if(r.height)m=Math.max(m,r.bottom)});return m}function over(){const ks=kids(),b=c.getBoundingClientRect().bottom;let o=-1;ks.forEach((k,i)=>{const m=bot(k);o=Math.max(o,m-(b-4));const n=ks[i+1];if(n)o=Math.max(o,m-n.getBoundingClientRect().top+2)});return o}function run(){if(c.offsetParent===null&&getComputedStyle(c).display==='none')return;a.style.width='';if(ch)ch.style.height='';if(u)u.style.transform='';w0=a.getBoundingClientRect().width;h0=ch?ch.getBoundingClientRect().height:0;let k=1;while(over()>0&&k>0.6){k-=.05;a.style.width=(w0*k)+'px';if(ch)ch.style.height=(h0*k)+'px'}if(u&&k<1)u.style.transform='scale('+k+')'}let t;function go(){clearTimeout(t);t=setTimeout(()=>{const w=a.getBoundingClientRect().width;run();if(Math.abs(a.getBoundingClientRect().width-w)>1)dispatchEvent(new Event('resize'))},60)}run();addEventListener('load',go);if(document.fonts)document.fonts.ready.then(go);addEventListener('resize',e=>{if(e.isTrusted)go()})})()</script><style>#demo{display:flex;align-items:center;gap:8px}#pal{display:inline-flex;gap:6px;margin-inline-start:2px;padding-inline-start:8px;border-inline-start:1px solid rgba(0,0,0,.18)}#pal a{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.25);display:block}#pal a[aria-current]{outline:2px solid #333;outline-offset:1px}</style><span id="pal" role="group" aria-label="الألوان الجاهزة: وردي"><a href="/n/baby/" title="زيتوني ناعم" aria-label="زيتوني ناعم" style="background:linear-gradient(135deg,#8fab89 50%,#f4d6d0 50%)"></a><a href="/n/baby/2/" title="سماوي" aria-label="سماوي" style="background:linear-gradient(135deg,#809cb3 50%,#d5e4ef 50%)"></a><a href="/n/baby/3/" title="وردي" aria-label="وردي" aria-current="page" style="background:linear-gradient(135deg,#b3818b 50%,#f4d6d0 50%)"></a></span><script>document.getElementById("demo").append(document.getElementById("pal"))</script>
 </body>
 </html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<style>html{touch-action:manipulation}</style><script>document.addEventListener("gesturestart",e=>e.preventDefault());document.addEventListener("touchmove",e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});</script>
+<title>دعوة شركة — نموذج</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="دعوة رسمية لشركة بالعربي والإنجليزي: بطاقة دخول باسم الضيف، البرنامج، والتسجيل.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{text-align:center;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+.js body:not(.unlocked)>main,.js body:not(.unlocked)>footer{display:none}
+.js body:not(.unlocked){overflow:hidden;height:100dvh}
+body.unlocked #cover{display:none}
+#demo{position:fixed;z-index:30;inset:10px auto auto 10px;margin:0;padding:1px 12px 4px;font:700 14px/1.5 "Amiri",serif;color:#333333;background:rgba(255,255,255,.85);border:1px solid rgba(0,0,0,.15);border-radius:20px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#bloom{position:fixed;inset:0;opacity:0;pointer-events:none;transition:opacity .7s;z-index:25}
+#bloom.on{opacity:1}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:26}
+html.js:not(.ready) #cover>*{opacity:0}
+#cover>*{transition:opacity .5s}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#bloom{background:radial-gradient(circle,#ffffff,#eee5e7)}
+
+:root{--ink:#171113;--muted:#5d646b;--line:#e3e5e7;--bg:#f8f4ec;--brand:#5d1326;--brand2:#831d36;--champ:#c9b48a;color-scheme:light}
+body{background:var(--bg);color:var(--ink);font-family:"El Messiri",sans-serif;font-weight:400;font-size:17px;line-height:1.8}
+html[lang=en] body{letter-spacing:.005em}
+.k{font-weight:500;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--brand)}
+html[lang=ar] .k{letter-spacing:.06em;font-size:13px}
+#lang{position:fixed;z-index:31;top:10px;right:10px;display:flex;border:1px solid rgba(0,0,0,.15);border-radius:20px;overflow:hidden;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#lang button{border:0;background:none;padding:3px 12px 5px;font:500 13px "El Messiri",sans-serif;cursor:pointer;color:var(--muted)}
+#lang button[aria-pressed=true]{background:var(--ink);color:#ffffff}
+/* cover: lanyard badge */
+#cover{position:relative;width:100%;max-width:560px;height:100vh;height:100dvh;min-height:600px;margin-inline:auto;overflow:hidden;display:grid;grid-template-rows:1fr auto;justify-items:center;padding:0 20px 6vh;border:0;cursor:pointer;color:#ffffff;
+background:radial-gradient(80% 50% at 50% 35%,#761e34,transparent 70%),linear-gradient(160deg,#4b101f,#300a14)}
+#cover::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:32px 32px;mask:radial-gradient(70% 60% at 50% 40%,#000000,transparent)}
+.swing{position:relative;display:grid;align-content:start;justify-items:center;transform-origin:50% 0;animation:sway 4.5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(2deg)}50%{transform:rotate(-2deg)}}
+.strap{width:26px;height:22vh;background:linear-gradient(90deg,#3b0e19,#831d36 50%,#3b0e19);position:relative}
+.strap::after{content:"UFUQ · UFUQ · UFUQ";position:absolute;left:50%;top:10px;transform:translateX(-50%) rotate(90deg);transform-origin:center;white-space:nowrap;font:600 8px/1 "El Messiri";letter-spacing:.3em;color:rgba(255,255,255,.5);width:0}
+.clip{width:34px;height:20px;border-radius:4px;background:linear-gradient(180deg,#efeaeb,#a99b9f);margin-top:-2px;box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.badge,.bin{display:block}
+.badge{width:min(250px,64vw);aspect-ratio:.68;perspective:1200px;margin-top:-4px}
+.bin{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.6,0,.2,1)}
+#cover.flip .bin{transform:rotateY(180deg)}
+.bf{position:absolute;inset:0;border-radius:16px;background:#ffffff;color:var(--ink);backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 30px 40px -18px rgba(0,0,0,.6);overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;text-align:center}
+.bf::before{content:"";position:absolute;top:12px;left:50%;width:44px;height:8px;margin-left:-22px;border-radius:6px;background:var(--bg);box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+.bh{background:var(--ink);color:#ffffff;padding:30px 14px 14px}
+.logo{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:17px;letter-spacing:.04em}
+.logo svg{width:26px;height:26px}
+.bb{display:grid;align-content:center;gap:2px;padding:10px 14px}
+.bb small{font-size:12px;color:var(--muted)}
+.bb b{font-weight:700;font-size:clamp(19px,5.6vw,23px);line-height:1.5}
+.bb .ev{font-size:13px;color:var(--brand);font-weight:500;margin-top:6px}
+.bfoot{border-top:1px dashed var(--line);padding:10px;font-size:12px;color:var(--muted);direction:ltr;letter-spacing:.12em}
+.back{transform:rotateY(180deg);grid-template-rows:auto 1fr auto}
+.back .qr{width:62%;margin:auto}
+.back .bw{display:block;font-size:14px;padding:0 12px 16px}
+.cv-b{position:relative;display:grid;gap:4px;justify-items:center;transition:opacity .5s}
+.cv-b .k{color:#e3c2ca}
+.cv-b .t{font-size:17px}
+.ring{position:absolute;left:50%;top:calc(22vh + 40%);width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;border:1px solid rgba(255,255,255,.6);animation:ring 2.4s ease-out infinite;pointer-events:none}
+@keyframes ring{from{transform:scale(.8);opacity:.9}to{transform:scale(1.6);opacity:0}}
+#cover.flip .cv-b,#cover.flip .ring{opacity:0;animation:none}
+/* page */
+main{max-width:560px;margin-inline:auto}
+.blk{padding:56px 24px;border-bottom:1px solid var(--line);text-align:start}
+.hero{background:#ffffff;padding-top:72px;text-align:start}
+.hero .logo{color:var(--ink);font-size:20px}
+.hero .logo svg{width:32px;height:32px}
+.hero .lead{margin-top:34px;font-size:18px;color:var(--muted)}
+.hero h1{font-weight:700;font-size:clamp(34px,10vw,48px);line-height:1.3;margin:6px 0 10px;letter-spacing:-.01em}
+.hero h1 span{color:var(--brand)}
+.hero .sub{font-size:17px;color:var(--muted)}
+.facts{display:grid;grid-template-columns:1fr 1fr;margin-top:34px;border-top:1px solid var(--line)}
+.facts div{padding:16px 0 14px;border-bottom:1px solid var(--line)}
+.facts div:nth-child(odd){padding-inline-end:12px;border-inline-end:1px solid var(--line)}
+.facts div:nth-child(even){padding-inline-start:16px}
+.facts small{display:block;font-size:12px;color:var(--muted)}
+.facts b{font-weight:500;font-size:17px}
+.js body:not(.opened) .hero>*{opacity:0;transform:translateY(14px)}
+.hero>*{transition:opacity .9s,transform .9s}
+.hero>:nth-child(2){transition-delay:.15s}.hero>:nth-child(3){transition-delay:.3s}.hero>:nth-child(4){transition-delay:.45s}.hero>:nth-child(5){transition-delay:.6s}
+h2{font-weight:700;font-size:26px;line-height:1.4;margin:4px 0 22px}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.cd div{background:#ffffff;padding:12px 4px 8px;text-align:center;line-height:1.3}
+.cd b{display:block;font-weight:300;font-size:36px;font-variant-numeric:tabular-nums}
+.cd span{font-size:12px;color:var(--muted)}
+.ag{list-style:none;padding:0;border-top:1px solid var(--line)}
+.ag li{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.ag time{font-weight:500;font-size:18px;color:var(--brand);direction:ltr;text-align:start;font-variant-numeric:tabular-nums}
+.ag b{font-weight:500}
+.ag small{display:block;font-size:14px;color:var(--muted)}
+.js .ag li{opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
+.ag.seen li{opacity:1;transform:none}
+.ag.seen li:nth-child(2){transition-delay:.15s}.ag.seen li:nth-child(3){transition-delay:.3s}.ag.seen li:nth-child(4){transition-delay:.45s}
+.map{position:relative;height:170px;border:1px solid var(--line);background:#f1eeef;overflow:hidden}
+.map::before{content:"";position:absolute;inset:0;background-image:linear-gradient(115deg,transparent 46%,#ffffff 46%,#ffffff 50%,transparent 50%),linear-gradient(25deg,transparent 60%,#ffffff 60%,#ffffff 63%,transparent 63%),linear-gradient(rgba(93,19,38,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(93,19,38,.06) 1px,transparent 1px);background-size:100% 100%,100% 100%,22px 22px,22px 22px}
+.map i{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 6px rgba(93,19,38,.2)}
+.map i::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--brand);animation:ring 2s ease-out infinite}
+.pl{margin-top:16px}
+.pl b{display:block;font-weight:700;font-size:20px}
+.pl span{color:var(--muted)}
+.acts{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 18px 10px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;background:none;cursor:pointer}
+.btn.solid{background:var(--ink);color:#ffffff}
+.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+form{display:grid;gap:14px}
+label{display:grid;gap:4px;font-size:13px;color:var(--muted);font-weight:500}
+input,select{font:inherit;font-size:17px;color:var(--ink);background:#ffffff;border:1px solid #cfd3d6;border-radius:0;padding:10px 12px;width:100%}
+input:focus,select:focus{outline:2px solid var(--brand);outline-offset:-1px;border-color:var(--brand)}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink)}
+.seg label{display:block;text-align:center;padding:9px 4px;font-size:15px;color:var(--ink);cursor:pointer}
+.seg input{position:absolute;opacity:0;width:0}
+.seg label:has(input:checked){background:var(--ink);color:#ffffff}
+form .btn{justify-self:start}
+.done{font-size:14px;color:var(--muted);min-height:1.6em}
+#pass{display:none;margin-top:18px;border:1px solid var(--line);background:#ffffff;padding:18px;grid-template-columns:96px 1fr;gap:16px;align-items:center}
+#pass.on{display:grid}
+#pass .qr{width:96px}
+#pass b{display:block;font-weight:700;font-size:18px}
+#pass small{color:var(--muted);font-size:13px}
+footer{padding:40px 24px 70px;text-align:center;color:var(--muted);font-size:14px}
+footer .logo{color:var(--ink)}
+</style>
+<style>.biglogo{display:grid;place-items:center;margin:auto;width:50%;color:var(--ink)}.biglogo svg{width:100%;height:auto}</style></head>
+<body>
+
+<div id="lang" role="group" aria-label="اللغة"><button type="button" data-l="ar" aria-pressed="true">عربي</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+<button id="cover" type="button" aria-label="افتح الدعوة">
+  <span class="swing"><span class="strap"></span><span class="clip"></span>
+    <span class="badge"><span class="bin">
+      <span class="bf"><span class="bh"><span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 22a11 11 0 0 1 22 0" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 22a6 6 0 0 1 12 0" fill="#8c2f45"/><path d="M2 22h28M6 26h20" stroke="currentColor" stroke-width="1.4"/></svg><span data-en="UFUQ DEVELOPMENT">أفق للتطوير</span></span></span>
+        <span class="bb"><small data-en="Guest">الضيف</small><b id="gname" data-en="Our valued guest">ضيفنا الكريم</b><span class="ev" data-en="New Headquarters Opening">افتتاح المقر الجديد</span></span>
+        <span class="bfoot">15 · 04 · 2027</span></span>
+      <span class="bf back"><span class="bh"><span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 22a11 11 0 0 1 22 0" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 22a6 6 0 0 1 12 0" fill="#8c2f45"/><path d="M2 22h28M6 26h20" stroke="currentColor" stroke-width="1.4"/></svg><span>UFUQ</span></span></span><span class="biglogo" aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 22a11 11 0 0 1 22 0" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 22a6 6 0 0 1 12 0" fill="#8c2f45"/><path d="M2 22h28M6 26h20" stroke="currentColor" stroke-width="1.4"/></svg></span><span class="bw" data-en="Welcome">أهلاً وسهلاً بك</span></span>
+    </span></span>
+  </span>
+  <span class="ring" aria-hidden="true"></span>
+  <span class="cv-b"><span class="k" data-en="Private invitation">دعوة خاصة</span><span class="t" data-en="Tap the badge to open">المس البطاقة لفتح الدعوة</span></span>
+</button>
+
+<main>
+<section class="blk hero" id="invite">
+  <span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 22a11 11 0 0 1 22 0" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 22a6 6 0 0 1 12 0" fill="#8c2f45"/><path d="M2 22h28M6 26h20" stroke="currentColor" stroke-width="1.4"/></svg><span data-en="UFUQ DEVELOPMENT">أفق للتطوير</span></span>
+  <p class="lead" data-en="Ufuq Development cordially invites you to the">تتشرف أفق للتطوير بدعوتكم لحضور</p>
+  <h1><span data-en="Opening of">افتتاح</span> <span data-en="our New Headquarters">المقر الجديد</span></h1>
+  <p class="sub" data-en="An evening with our partners to celebrate a new chapter.">أمسية نحتفل فيها مع شركائنا ببداية مرحلة جديدة.</p>
+  <div class="facts">
+    <div><small data-en="Date">التاريخ</small><b data-en="Thursday, 15 April 2027">الخميس 15 أبريل 2027</b></div>
+    <div><small data-en="Time">الوقت</small><b data-en="7:00 PM">7:00 مساءً</b></div>
+    <div><small data-en="Venue">المكان</small><b data-en="Al Reem Island, Abu Dhabi">جزيرة الريم، أبوظبي</b></div>
+    <div><small data-en="Dress code">اللباس</small><b data-en="Formal">رسمي</b></div>
+  </div>
+</section>
+
+<section class="blk">
+  <p class="k" data-en="Countdown">العد التنازلي</p>
+  <h2 data-en="Time until the event">باقي على الحفل</h2>
+  <div class="cd"><div><b id="cdd">0</b><span data-en="days">يوم</span></div><div><b id="ch">0</b><span data-en="hours">ساعة</span></div><div><b id="cm">0</b><span data-en="minutes">دقيقة</span></div><div><b id="cs">0</b><span data-en="seconds">ثانية</span></div></div>
+</section>
+
+<section class="blk">
+  <p class="k" data-en="Programme">البرنامج</p>
+  <h2 data-en="Evening programme">برنامج الأمسية</h2>
+  <ol class="ag" id="ag">
+    <li><time>7:00</time><div><b data-en="Arrival & registration">الاستقبال والتسجيل</b></div></li>
+    <li><time>7:30</time><div><b data-en="Welcome address by the CEO">كلمة الرئيس التنفيذي</b></div></li>
+    <li><time>8:00</time><div><b data-en="Tour of the new headquarters">جولة في المقر الجديد</b></div></li>
+    <li><time>8:45</time><div><b data-en="Dinner">العشاء</b></div></li>
+  </ol>
+</section>
+
+<section class="blk">
+  <p class="k" data-en="Location">الموقع</p>
+  <h2 data-en="Getting there">كيف توصل</h2>
+  <div class="map" aria-hidden="true"><i></i></div>
+  <p class="pl"><b data-en="Ufuq Development Headquarters">مقر أفق للتطوير</b><span data-en="Al Reem Island, Abu Dhabi · Guest parking at the main entrance">جزيرة الريم، أبوظبي · مواقف للضيوف عند المدخل الرئيسي</span></p>
+  <div class="acts"><a class="btn solid" href="https://www.google.com/maps/search/?api=1&amp;query=24.4990%2C54.4060"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-en="Open map">افتح الموقع</span></a><a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Ufuq%20Development%20-%20HQ%20Opening&amp;dates=20270415T150000Z/20270415T190000Z"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 9.5h16M8 3v4M16 3v4"/></svg><span data-en="Add to calendar">أضفه للتقويم</span></a></div>
+</section>
+
+</main>
+<footer><span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 22a11 11 0 0 1 22 0" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 22a6 6 0 0 1 12 0" fill="#8c2f45"/><path d="M2 22h28M6 26h20" stroke="currentColor" stroke-width="1.4"/></svg><span data-en="UFUQ DEVELOPMENT">أفق للتطوير</span></span><p style="margin-top:8px" data-en="Enquiries: Public Relations Office">للاستفسار: مكتب العلاقات العامة</p></footer>
+
+<div id="bloom" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<p id="demo">نموذج · المميزة</p>
+<script>
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function(){const go=()=>document.documentElement.classList.add('ready');const f=document.fonts;
+  if(f&&f.load){Promise.all([f.load('500 17px "El Messiri"','أفق للتطوير ضيفنا الكريم المس البطاقة لفتح الدعوة')]).then(go,go)}else go();setTimeout(go,4000)})();
+function once(el,fn,th){new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){fn();o.disconnect()}},{threshold:th||.4}).observe(el)}
+function seen(sel,th){document.querySelectorAll(sel).forEach(el=>once(el,()=>el.classList.add('seen'),th))}
+function unlock(){document.body.classList.add('unlocked');window.scrollTo(0,0);setTimeout(()=>document.body.classList.add('opened'),250)}
+function openWithBloom(delay){if(reduce){unlock();return}
+  setTimeout(()=>$('bloom').classList.add('on'),delay);setTimeout(()=>{unlock();$('bloom').classList.remove('on')},delay+750)}
+const p2=n=>String(n).padStart(2,'0');
+// countdown: calls back with days, hours, minutes, seconds
+function countdown(T,cb){const t=()=>{const s=Math.max(0,Math.floor((T()-Date.now())/1000));cb(Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60)};t();setInterval(t,1000)}
+// sample only: replies are not saved anywhere
+function sampleForm(id,okText){const f=$(id);if(!f)return;f.addEventListener('submit',e=>{e.preventDefault();const n=f.querySelector('[name=nm]'),d=f.querySelector('.done');
+  if(n&&!n.value.trim()){n.focus();d.textContent='اكتب الاسم لو سمحت';return}
+  d.textContent=okText+' (نموذج للعرض، ما ينحفظ)';f.reset();confetti(innerWidth/2,innerHeight*.8,60)})}
+const FX=$('fx'),fx=FX.getContext('2d');let parts=[],fxOn=false;const COLS=['#5d1326','#831d36','#c9b48a','#ffffff','#171113'];
+function fxSize(){const d=Math.min(devicePixelRatio||1,2);FX.width=innerWidth*d;FX.height=innerHeight*d;fx.setTransform(d,0,0,d,0,0)}
+fxSize();addEventListener('resize',fxSize);
+function confetti(x,y,n,spread){if(reduce)return;spread=spread||1;
+  for(let i=0;i<n;i++){const a=-Math.PI/2+(Math.random()-.5)*2.2*spread,v=6+Math.random()*9;
+    parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,w:5+Math.random()*7,h:3+Math.random()*5,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:COLS[i%COLS.length],l:0,round:Math.random()<.3})}
+  if(!fxOn){fxOn=true;requestAnimationFrame(fxLoop)}}
+function fxLoop(){fx.clearRect(0,0,innerWidth,innerHeight);parts=parts.filter(p=>p.y<innerHeight+30&&p.l<260);
+  for(const p of parts){p.l++;p.vy+=.22;p.vx*=.985;p.vy*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+    fx.save();fx.translate(p.x,p.y);fx.rotate(p.r);fx.fillStyle=p.c;
+    if(p.round){fx.beginPath();fx.arc(0,0,p.w/2.4,0,6.28);fx.fill()}else{fx.scale(1,Math.cos(p.l/6));fx.fillRect(-p.w/2,-p.h/2,p.w,p.h)}fx.restore()}
+  if(parts.length)requestAnimationFrame(fxLoop);else{fxOn=false;fx.clearRect(0,0,innerWidth,innerHeight)}}
+
+// language toggle: every [data-en] keeps its Arabic text in data-ar
+const tr=[...document.querySelectorAll('[data-en]')];tr.forEach(e=>e.dataset.ar=e.textContent);
+let guest='';try{guest=(new URLSearchParams(location.search).get('_')||'').trim().slice(0,60)}catch(_){}
+function setLang(l){document.documentElement.lang=l;document.documentElement.dir=l==='en'?'ltr':'rtl';
+  tr.forEach(e=>e.textContent=e.dataset[l]);if(guest)$('gname').textContent=guest;
+  document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l))}
+document.querySelectorAll('#lang button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();setLang(b.dataset.l)}));
+if(guest)$('gname').textContent=guest;
+// decorative QR pattern (sample)
+function qr(svg,seed){let s=seed,r=()=>(s=(s*9301+49297)%233280)/233280,h='<rect width="25" height="25" fill="#ffffff"/>';
+  const f=(x,y)=>h+=`<rect x="${x}" y="${y}" width="7" height="7" fill="#171113"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#ffffff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#171113"/>`;
+  for(let y=0;y<25;y++)for(let x=0;x<25;x++){if((x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16))continue;if(r()<.48)h+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#171113"/>`}
+  f(0,0);f(18,0);f(0,18);svg.innerHTML=h}
+document.querySelectorAll('.qr').forEach((q,i)=>qr(q,17+i*31));
+seen('.ag',.4);
+countdown(()=>Date.parse('2027-04-15T19:00:00+04:00'),(d,h,m,s)=>{$('cdd').textContent=d;$('ch').textContent=p2(h);$('cm').textContent=p2(m);$('cs').textContent=p2(s)});
+$('f')&&$('f').addEventListener('submit',e=>{e.preventDefault();const f=$('f'),n=f.querySelector('[name=nm]'),d=f.querySelector('.done'),en=document.documentElement.lang==='en';
+  if(!n.value.trim()){n.focus();d.textContent=en?'Please enter your name':'اكتب الاسم لو سمحت';return}
+  d.textContent=en?'Registered, thank you (sample only, nothing is saved)':'تم تسجيلك، شكراً لك (نموذج للعرض، ما ينحفظ)';
+  if(f.querySelector('[name=att]:checked').value==='yes')$('pass').classList.add('on');f.reset()});
+const cover=$('cover');
+cover.addEventListener('click',()=>{if(cover.classList.contains('flip'))return;cover.classList.add('flip');
+  if(reduce){unlock();return}setTimeout(()=>confetti(innerWidth/2,innerHeight*.5,70,1.2),700);openWithBloom(1700)});
+</script>
+</body>
+</html>
