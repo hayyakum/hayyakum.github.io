@@ -145,6 +145,10 @@ a,button,summary,input,label{touch-action:manipulation}
 .dm-new{margin:0;font-size:11px;font-weight:700;color:#fffaf0;background:#0f3d33;border-radius:8px;padding:5px;transform:scale(.6);opacity:0;transition:transform .5s .9s,opacity .5s .9s}
 .dm[data-s=follow] .dm-follow{opacity:1}.dm[data-s=follow] .dm-new{transform:none;opacity:1}
 .dm.ann .dm-mono{top:80%}
+.pal{margin-top:14px;padding-top:12px;border-top:1px dashed #d9cfb6}.pal p{margin:0 0 8px;font-size:14px;font-weight:700}
+.pal div{display:flex;gap:8px;flex-wrap:wrap}.pal a{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 8px;border:1px solid #ddd5c2;border-radius:99px;background:#fff;color:inherit;text-decoration:none;font-size:13px;font-weight:600}
+.pal a i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.dm.corp .dm-rsvp p.dm-f.dm-i,.dm.corp .dm-tiles p:nth-child(3){display:none}.dm.corp .dm-tiles.dm-i{grid-template-columns:1fr 1fr}
 .dm .dm-a,.dm.ann .dm-i{display:none}.dm.ann .dm-a{display:block}.dm.ann .dm-tiles.dm-a{display:grid}
 .dm-one{grid-template-columns:1fr!important}.dm-msg{text-align:right;line-height:1.5;min-height:3.2em}
 .dm-now{min-height:2.2em;margin-top:12px;text-align:center;font-weight:700;font-size:16px;color:var(--em)}
@@ -235,7 +239,7 @@ a,button,summary,input,label{touch-action:manipulation}
 <section id="tour" class="wrap">
   <p class="kick">See it</p>
   <h2>شوفوا الفرق بين الباقات</h2>
-  <p class="lead">الجاهزة تشوفونها وهي تنفتح، والمخصصة والملكية يبين لكم شو يزيد فيها خطوة بخطوة.</p>
+  <p class="lead" id="tour-l">الجاهزة تشوفونها وهي تنفتح، والمخصصة والملكية يبين لكم شو يزيد فيها خطوة بخطوة.</p>
   <div class="occ2 occin" role="tablist" aria-label="المناسبة"><button type="button" role="tab" data-o="wed" aria-selected="false">زفاف وملكة</button><button type="button" role="tab" data-o="baby" aria-selected="false">بشارة مولود</button><button type="button" role="tab" data-o="grad" aria-selected="false">تخرج</button><button type="button" role="tab" data-o="ramadan" aria-selected="false">رمضان والعزايم</button><button type="button" role="tab" data-o="birthday" aria-selected="false">عيد ميلاد</button><button type="button" role="tab" data-o="corp" aria-selected="false">شركات</button></div>
   <div class="tour">
     <div class="seg" role="tablist" aria-label="فيديو الباقات" id="vseg">
@@ -261,7 +265,7 @@ a,button,summary,input,label{touch-action:manipulation}
       </div>
     </div>
     <p class="dm-now" id="dm-now" aria-live="polite"></p>
-    <div class="plus"><p id="pk-h"></p><ul id="pk-l"></ul></div>
+    <div class="plus"><p id="pk-h"></p><ul id="pk-l"></ul><div class="pal" id="pk-pal" hidden><p>الألوان الجاهزة، المسوا اللون وشوفوه:</p><div id="pk-pal-l"></div></div></div>
     <a class="try" id="pk-a" href="n/royal/"><span>افتحوا النموذج وجربوه</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
   </div>
 </section>
@@ -273,7 +277,7 @@ a,button,summary,input,label{touch-action:manipulation}
     <thead><tr><th scope="col">الخدمة</th><th scope="col">الجاهزة<small data-p="0"></small></th><th scope="col">المخصصة<small data-p="1"></small></th><th scope="col">الملكية<small data-p="2"></small></th></tr></thead>
     <tbody id="cmp-b"></tbody>
   </table></div>
-  <p class="note">الأرقام اللي فيها <span class="a">+</span> إضافات تزيدونها على الباقة من الحاسبة تحت.</p>
+  <p class="note" id="cmp-note">الأرقام اللي فيها <span class="a">+</span> إضافات تزيدونها على الباقة من الحاسبة تحت.</p>
 </section>
 
 <style>
@@ -350,6 +354,14 @@ a,button,summary,input,label{touch-action:manipulation}
       <li data-t="2">غلاف مرسوم لكم خصيصاً</li>
       <li data-t="2" id="inc-copy">نسخة ثانية (رياييل / حريم)</li>
     </ul>
+    <ul class="inc" id="inc-c" hidden>
+      <li class="on" data-t="0">شعار شركتكم وألوانها</li>
+      <li class="on" data-t="0">برنامج الفعالية وموقعها</li>
+      <li class="on" data-t="0">بالعربي والإنجليزي</li>
+      <li data-t="1">تصميم كامل مبني على هوية شركتكم</li>
+      <li data-t="2">بطاقة دخول باسم كل ضيف فيها رمز (QR)</li>
+      <li data-t="2">تسجيل الحضور وصفحة متابعة الردود</li>
+    </ul>
 
     <p class="subh" id="addh">الإضافات</p>
     <div class="adds" id="adds">
@@ -363,7 +375,7 @@ a,button,summary,input,label{touch-action:manipulation}
       <p class="sum"><em id="sfrom" hidden>من</em><span id="sum">400</span><small>درهم</small></p>
       <a class="cta" id="cta" href="https://wa.me/971563877292"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.300-4.200A8 8 0 1 1 8.400 19z"/></svg><span>اطلبوا على الواتساب</span></a>
     </div>
-    <p class="fine">أي تعديل بعد الاعتماد بـ<span id="fee">50</span> درهم. والدومين الخاص، وفيديو الافتتاح، والدعوة بالعربي والإنجليزي، سعرها حسب الطلب.</p>
+    <p class="fine">أي تعديل بعد الاعتماد بـ<span id="fee">50</span> درهم. والدومين الخاص، وفيديو الافتتاح<span id="fine-bi">، والدعوة بالعربي والإنجليزي</span>، سعرها حسب الطلب.</p>
   </div>
 </section>
 
@@ -397,7 +409,7 @@ footer p{color:#cfe0d8;font-size:16px}
   <details><summary id="q-1">كيف أطرش الدعوة لضيوفي؟</summary><p id="q-1a">تستلمون رابط، وتطرشونه على الواتساب أو أي برنامج. الضيف يفتحه من تلفونه على طول، بدون ما ينزل أي برنامج.</p></details>
   <details><summary>شو الفرق بين الباقات الثلاث؟</summary><p id="q-2a">الجاهزة: تصميم من تصاميمنا ببياناتكم، ويوصلكم خلال يوم. المخصصة: الألوان والغلاف على ذوقكم، مع حروفكم الأولى ورابط باسمكم. الملكية: كل اللي في المخصصة، وكل ضيف يوصله رابط باسمه، ويأكد حضوره من الدعوة نفسها، وأنتوا تشوفون الردود كلها في صفحة خاصة فيكم.</p></details>
   <details><summary id="q-3">أبي أعرف منو بيحضر وكم عددهم، لازم آخذ الملكية؟</summary><p id="q-3a">لا، تقدرون تزيدون تأكيد الحضور على الجاهزة أو المخصصة كإضافة، وسعرها في الحاسبة. الملكية فيها تأكيد الحضور، وفوقه كل ضيف يشوف اسمه على الدعوة.</p></details>
-  <details><summary>أقدر أعدل بعد ما أشوف التصميم؟</summary><p>إيه. المخصصة فيها جولتين تعديل، والملكية ثلاث. تطرشون ملاحظاتكم كلها مرة وحدة، وتنحسب جولة. وأي تعديل بعد الاعتماد بسعر بسيط.</p></details>
+  <details><summary>أقدر أعدل بعد ما أشوف التصميم؟</summary><p id="q-4a">إيه. المخصصة فيها جولتين تعديل، والملكية ثلاث. تطرشون ملاحظاتكم كلها مرة وحدة، وتنحسب جولة. وأي تعديل بعد الاعتماد بسعر بسيط.</p></details>
   <details><summary>كيف الدفع؟</summary><p>نص المبلغ مقدم، والباجي قبل ما تستلمون الرابط النهائي.</p></details>
   <details><summary>الرابط إلى متى يتم شغال؟</summary><p>ثلاث شهور عقب المناسبة.</p></details>
 </section>
@@ -418,14 +430,18 @@ const $=id=>document.getElementById(id),tabs=[$('t0'),$('t1'),$('t2')],reduce=ma
 const O=[
  {name:'أعراس وملكة',note:'نفس السعر للزفاف والملكة والحنة',ask:'دعوة زفاف رقمية',p:[200,400,800],rsvp:100,copy:50,fee:50,mono:'الحروف الأولى للعروسين على الختم'},
  {name:'مناسبات ثانية',note:'نفس السعر لكل المناسبات الثانية: خطوبة، بيت يديد، عيد، عزايم، وغيرها',ask:'دعوة رقمية لمناسبة',p:[80,200,400],rsvp:50,copy:50,fee:30,mono:'حروفكم الأولى أو شعار خاص فيكم'},
- {name:'شركات',note:'مؤتمرات، افتتاحات، حفلات الموظفين',ask:'دعوة رقمية لفعالية شركة',p:[500,500,500],corp:true,fee:50,mono:'شعار الشركة في الدعوة'}];
+ {name:'شركات',note:'للمؤتمرات والافتتاحات وحفلات الموظفين، وكل باقة لين 300 ضيف',ask:'دعوة رقمية لفعالية شركة',p:[500,900,1500],corp:true,fee:50,mono:'شعار الشركة في الدعوة',
+  tiers:[{name:'الأساسية',line:'شعار شركتكم وألوانها على تصميم من تصاميمنا',chips:['لين 300 ضيف']},
+   {name:'المميزة',line:'تصميم كامل مبني على هوية شركتكم',chips:['لين 300 ضيف']},
+   {name:'التنفيذية',line:'كل ضيف يدخل ببطاقة باسمه، والردود توصلكم',chips:['لين 300 ضيف']}]}];
+const TN=['الجاهزة','المخصصة','الملكية'];
 const occs=[$('o0'),$('o1'),$('o2')];let oc=0;
 const rsvp=$('a-rsvp'),copy=$('a-copy'),rush=$('a-rush');
 let cur=1,shown={pnum:400,sum:400};
 function roll(id,to){const el=$(id),from=shown[id];shown[id]=to;
   if(reduce||from===to){el.textContent=to.toLocaleString('en-US');return}
   const t0=performance.now(),d=600;(function s(t){const k=Math.min(1,(t-t0)/d),v=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));el.textContent=v.toLocaleString('en-US');if(k<1)requestAnimationFrame(s)})(t0)}
-function total(){const t=T[cur],o=O[oc];let s=t.price;
+function total(){const t=T[cur],o=O[oc];let s=t.price;if(o.corp)return s;
   if(cur<2&&rsvp.getAttribute('aria-pressed')==='true')s+=o.rsvp;
   if(cur<2&&copy.getAttribute('aria-pressed')==='true')s+=o.copy;
   if(cur<2&&rush.getAttribute('aria-pressed')==='true')s=Math.round(s*1.3);
@@ -435,25 +451,24 @@ function render(){const t=T[cur],o=O[oc],h=window.hyTxt||{};
   $('inc-open').textContent=h.open||(oc===0?'ظرف بختم شمعي ينفتح بلمسة':'حركة فتح تخص المناسبة');$('inc-info').textContent=h.info||'تقويم وبرنامج وموقع المكان';
   $('inc-guest').textContent=h.guest||'دعوة باسم كل ضيف';$('inc-rsvp').textContent=h.rsvp||'تأكيد حضور وصفحة متابعة';$('a-rsvp-t').textContent=h.rsvp||'تأكيد الحضور وصفحة المتابعة';
   occs.forEach((b,i)=>b.setAttribute('aria-selected',i===oc));$('onote').textContent=o.note;
-  $('seg').hidden=$('adds').hidden=$('addh').hidden=$('inc-copy').hidden=!!o.corp;$('inc-mono').textContent=h.mono||o.mono;if(!o.corp){rsvp.dataset.add=o.rsvp;copy.dataset.add=o.copy}$('fee').textContent=o.fee;
+  $('adds').hidden=$('addh').hidden=$('inc').hidden=!!o.corp;$('inc-c').hidden=!o.corp;$('fine-bi').hidden=!!o.corp;
+  const tn=o.corp?o.tiers.map(x=>x.name):TN;tabs.forEach((b,i)=>b.textContent=tn[i]);const tr=o.corp?o.tiers[cur]:t;$('inc-mono').textContent=h.mono||o.mono;if(!o.corp){rsvp.dataset.add=o.rsvp;copy.dataset.add=o.copy}$('fee').textContent=o.fee;
   tabs.forEach((b,i)=>b.setAttribute('aria-selected',i===cur));
   $('pill').style.transform='translateX('+(-100*cur)+'%)';
-  $('pline').textContent=o.corp?'دعوة باسم كل ضيف بهوية شركتكم':(cur===2&&h.royal)||t.line;$('pfrom').hidden=!o.corp;$('sfrom').hidden=!o.corp;
-  $('pchips').innerHTML=(o.corp?['السعر النهائي حسب عدد الضيوف']:t.chips).map(c=>'<span>'+c+'</span>').join('');
-  document.querySelectorAll('#inc li').forEach((li,i)=>{const on=+li.dataset.t<=cur||(li.id==='inc-rsvp'&&rsvp.getAttribute('aria-pressed')==='true')||(li.id==='inc-copy'&&copy.getAttribute('aria-pressed')==='true');
+  $('pline').textContent=o.corp?tr.line:(cur===2&&h.royal)||t.line;
+  $('pchips').innerHTML=tr.chips.map(c=>'<span>'+c+'</span>').join('');
+  document.querySelectorAll(o.corp?'#inc-c li':'#inc li').forEach((li,i)=>{const on=+li.dataset.t<=cur||(li.id==='inc-rsvp'&&rsvp.getAttribute('aria-pressed')==='true')||(li.id==='inc-copy'&&copy.getAttribute('aria-pressed')==='true');
     setTimeout(()=>li.classList.toggle('on',on),reduce?0:i*45)});
   // the royal package already includes RSVP
   rsvp.disabled=cur===2;$('a-rsvp-p').textContent=cur===2?'مشمول':o.rsvp+' درهم';if(cur===2)rsvp.setAttribute('aria-pressed','true');
   copy.disabled=cur===2;$('a-copy-p').textContent=cur===2?'مشمول':o.copy+' درهم';if(cur===2)copy.setAttribute('aria-pressed','true');
   rush.disabled=cur===2;$('a-rush-p').textContent=cur===2?'غير متاح':'+30%';if(cur===2)rush.setAttribute('aria-pressed','false');
   roll('pnum',t.price);const s=total();roll('sum',s);
-  const adds=[];if(cur<2&&rsvp.getAttribute('aria-pressed')==='true')adds.push(h.rsvp||'تأكيد الحضور وصفحة المتابعة');
-  if(cur<2&&copy.getAttribute('aria-pressed')==='true')adds.push('نسخة ثانية');if(cur<2&&rush.getAttribute('aria-pressed')==='true')adds.push('تسليم مستعجل');
-  const msg='السلام عليكم، أبغي '+(h.ask||o.ask)+'.\nالمناسبة: '+(window.hyOcc||o.name)+'\n'+(o.corp?'':'الباقة: '+t.name+'\n')+(adds.length?'الإضافات: '+adds.join('، ')+'\n':'')+'السعر التقديري: '+(o.corp?'من ':'')+s.toLocaleString('en-US')+' درهم';
+  const adds=[];if(!o.corp&&cur<2&&rsvp.getAttribute('aria-pressed')==='true')adds.push(h.rsvp||'تأكيد الحضور وصفحة المتابعة');
+  if(!o.corp&&cur<2&&copy.getAttribute('aria-pressed')==='true')adds.push('نسخة ثانية');if(!o.corp&&cur<2&&rush.getAttribute('aria-pressed')==='true')adds.push('تسليم مستعجل');
+  const msg='السلام عليكم، أبغي '+(h.ask||o.ask)+'.\nالمناسبة: '+(window.hyOcc||o.name)+'\n'+'الباقة: '+tr.name+'\n'+(adds.length?'الإضافات: '+adds.join('، ')+'\n':'')+'السعر التقديري: '+s.toLocaleString('en-US')+' درهم';
   $('cta').href='https://wa.me/971563877292?text='+encodeURIComponent(msg)}
 function setOcc(i){
-  if(O[i].corp&&!O[oc].corp){was.prev=cur;if(cur!==2)was={...was,r:rsvp.getAttribute('aria-pressed'),c:copy.getAttribute('aria-pressed'),u:rush.getAttribute('aria-pressed')};cur=2}
-  else if(!O[i].corp&&O[oc].corp){cur=was.prev??1;if(cur!==2){rsvp.setAttribute('aria-pressed',was.r||'false');copy.setAttribute('aria-pressed',was.c||'false');rush.setAttribute('aria-pressed',was.u||'false')}}
   oc=i;T.forEach((t,k)=>t.price=O[i].p[k]);
   document.dispatchEvent(new CustomEvent('hy:occasion',{detail:{index:i,name:O[i].name,prices:O[i].p.slice()}}));
   render()}
@@ -491,39 +506,53 @@ const OCC={
   open:['فانوس ينور باللمس','الضيف يلمس الفانوس، وينور وتنفتح الدعوة.'],sig:['موعد أذان المغرب','وقت أذان المغرب يوم العزيمة في مكانها، مع عد تنازلي للإفطار.']},
  birthday:{calc:1,mono:'الحرف الأول من اسم صاحب الحفلة أو شعار خاص',hero:['عيد ميلاد','شما'],v:'birthday',ltr:'ش',slug:'shamma',
   open:['شمعة تنطفي باللمس أو بالنفخ','الضيف يطفي الشمعة بإصبعه، أو ينفخ على مايك التلفون.'],sig:['بالونات تفقع','تفاصيل الحفلة مخبية في البالونات، والضيف يفقعها ويكشفها.']},
- corp:{calc:2,hero:['دعوة خاصة','افتتاح'],v:'corp',slug:'company',corp:true,mono:'شعار شركتكم في الدعوة'}};
-const LINK={corp:'n/corp/?g=%D8%A8%D9%88%20%D8%AE%D8%A7%D9%84%D8%AF',baby:'n/baby/',grad:'n/grad/',ramadan:'n/ramadan/',birthday:'n/birthday/'};
+ corp:{calc:2,hero:['دعوة خاصة','افتتاح'],v:'corp',vids:['corp-basic'],links:['n/corp/','n/corp/','n/corp/?g=%D8%A8%D9%88%20%D8%AE%D8%A7%D9%84%D8%AF'],names:['الأساسية','المميزة','التنفيذية'],corp:true,mono:'شعار شركتكم في الدعوة',
+  what:['دعوة فعاليتكم في رابط واحد','رابط تطرشونه لضيوفكم على الواتساب أو الإيميل، بدون طباعة ولا توصيل.','بهوية شركتكم','شعاركم وألوانكم على الدعوة، بالعربي والإنجليزي.','التاريخ، وبرنامج الفعالية، والموقع على الخريطة.',
+   'كيف نطرش الدعوة لضيوفنا؟','تستلمون رابط، وتطرشونه على الواتساب أو الإيميل. الضيف يفتحه من تلفونه على طول، بدون ما ينزل أي برنامج.',
+   'الأساسية: شعار شركتكم وألوانها على تصميم من تصاميمنا، مع البرنامج والموقع، بالعربي والإنجليزي. المميزة: كل اللي في الأساسية، والتصميم كامل مبني على هوية شركتكم. التنفيذية: كل اللي في المميزة، وكل ضيف يوصله رابط باسمه فيه بطاقة دخول برمز (QR)، ويسجل حضوره منها، والردود توصلكم في صفحة متابعة. كل باقة لين 300 ضيف.',
+   'نبي نعرف منو بيحضر، أي باقة نختار؟','التنفيذية. فيها تسجيل الحضور وصفحة متابعة الردود، وكل ضيف يدخل ببطاقة باسمه. باقات الشركات ما لها إضافات، كل شي داخل في الباقة.',
+   'الأساسية تشوفونها وهي تنفتح، والمميزة والتنفيذية يبين لكم شو يزيد فيها خطوة بخطوة.',
+   'إيه. تشوفون التصميم وتعتمدونه قبل ما يوصل ضيوفكم، وأي تعديل بعد الاعتماد بـ50 درهم.']}};
+// the 3 ready colours of each occasion: colour 1 is n/<occ>/, the others n/<occ>/2/ and n/<occ>/3/
+const PAL={"baby": [["زيتوني ناعم", "#8fab89", "#f4d6d0"], ["سماوي", "#809cb3", "#d5e4ef"], ["وردي", "#b3818b", "#f4d6d0"]], "grad": [["كحلي وذهبي", "#14244a", "#c9a656"], ["عنابي وذهبي", "#49151e", "#c9a656"], ["زمردي وذهبي", "#174737", "#c9a656"]], "ramadan": [["ليلي وذهبي", "#1c2b5a", "#d9b464"], ["زمردي وذهبي", "#21554b", "#d9b464"], ["بنفسجي وذهبي", "#3d2155", "#d9b464"]], "birthday": [["وردي", "#f9cbd6", "#ddd1f5"], ["أزرق ونعناعي", "#cbe0f9", "#d5f1e7"], ["بنفسجي", "#e6d0f4", "#f5d1da"]]};
+const LINK={baby:'n/baby/',grad:'n/grad/',ramadan:'n/ramadan/',birthday:'n/birthday/'};
 let occ='wed';
 const o=()=>OCC[occ],wed=()=>occ==='wed',ann=()=>!!o().ann,N=()=>o().noun||'دعوة';
-const vidOf=i=>o().vids?o().vids[i]:o().v,linkOf=i=>o().links?o().links[i]:LINK[occ];
+const vidOf=i=>o().vids?o().vids[i]||o().vids[0]:o().v,linkOf=i=>o().links?o().links[i]:LINK[occ];
 const monoOf=()=>o().mono||'حروفكم الأولى أو شعار خاص فيكم';
 
 // what each package gives, worded for the chosen occasion
 function PK(){const w=wed(),a=ann(),n=N();
- if(o().corp)return [{fit:'دعوة لفعاليات شركتكم بهويتها، وكل ضيف يوصله رابط باسمه.',meta:['السعر حسب عدد الضيوف'],h:'شو فيها:',
-  l:[['بطاقة دخول باسم كل ضيف','تنقلب ويطلع فيها رمز دخول (QR)'],['شعار شركتكم وألوانها',''],['برنامج الفعالية وموقعها',''],['تسجيل الحضور وصفحة متابعة','تعرفون منو جاي قبل الفعالية'],['بالعربي والإنجليزي','']]}];
+ if(o().corp)return [
+ {fit:'لفعالية تبون دعوتها توصل بسرعة بشعار شركتكم.',meta:['لين 300 ضيف'],h:'شو فيها:',
+  l:[['شعار شركتكم وألوانها','على تصميم من تصاميمنا'],['برنامج الفعالية',''],['الموقع وزر الخرائط',''],['بالعربي والإنجليزي','']]},
+ {fit:'للي يبي الدعوة تشبه هوية شركته بالكامل.',meta:['لين 300 ضيف'],h:'كل اللي في الأساسية، وزيادة:',
+  l:[['تصميم كامل مبني على هوية شركتكم','ألوانكم وخطوطكم وأسلوبكم']]},
+ {fit:'للي يبي يعرف منو جاي، وكل ضيف يدخل ببطاقته.',meta:['لين 300 ضيف'],h:'كل اللي في المميزة، وزيادة:',
+  l:[['بطاقة دخول باسم كل ضيف','تنقلب ويطلع فيها رمز دخول (QR)'],['تسجيل الحضور','الضيف يأكد حضوره من الدعوة نفسها'],['صفحة متابعة الردود','تعرفون منو جاي قبل الفعالية']]}];
  return [
- {fit:'للي يبي '+n+' أنيقة توصل بسرعة وبأقل تكلفة.',meta:w?['التسليم خلال يوم','5 ألوان']:['التسليم خلال يوم'],h:'شو فيها:',
-  l:[[o().open[0],o().open[1]],[w?'أسماؤكم وأسماء العائلتين':'بياناتكم وأغنيتكم',''],[o().sig[0],'']].concat(a?[['معنى اسم المولود',''],['مكان استقبال المهنئين وزر الخرائط','']]:[[w?'تقويم وعد تنازلي':'الموعد وعد تنازلي',''],['الموقع وزر الخرائط','']]).concat(w?[['تختارون لون من 5 ألوان جاهزة','']]:[])},
+ {fit:'للي يبي '+n+' أنيقة توصل بسرعة وبأقل تكلفة.',meta:['التسليم خلال يوم',w?'5 ألوان':'3 ألوان'],h:'شو فيها:',
+  l:[[o().open[0],o().open[1]],[w?'أسماؤكم وأسماء العائلتين':'بياناتكم وأغنيتكم',''],[o().sig[0],'']].concat(a?[['معنى اسم المولود',''],['مكان استقبال المهنئين وزر الخرائط','']]:[[w?'تقويم وعد تنازلي':'الموعد وعد تنازلي',''],['الموقع وزر الخرائط','']]).concat([['تختارون لون من '+(w?5:3)+' ألوان جاهزة','']])},
  {fit:'للي يبي ال'+n+' على ذوقه وفيها لمسته.',meta:['التسليم خلال 3 أيام','تعديلين'],h:'كل اللي في الجاهزة، وزيادة:',
-  l:[['ألوان وغلاف على ذوقكم',w?'مب لازم تختارون من الخمسة':''],[monoOf(),''],['رابط باسمكم',o().slug+'.hayyakum.net'],['جولتين تعديل','']]},
+  l:[['ألوان وغلاف على ذوقكم',w?'مب لازم تختارون من الخمسة':'مب لازم تختارون من الثلاثة'],[monoOf(),''],['رابط باسمكم',o().slug+'.hayyakum.net'],['جولتين تعديل','']]},
  {fit:a?'للي يبي البشارة توصل كل واحد باسمه، والتهاني تتجمع له في مكان واحد.':'للي يبي الدعوة تستقبل ضيوفه وتحسبهم عنه.',meta:['التسليم خلال أسبوع','3 جولات تعديل'],h:'كل اللي في المخصصة، وزيادة:',
   l:(a?[['بشارة باسم كل شخص','اسمه يطلع على البطاقة'],['دفتر تهاني يوصلكم','التهنئة تنكتب في البشارة نفسها'],['صفحة التهاني','كل التهاني ومنو أرسلها']]:[['دعوة باسم كل ضيف','اسمه يطلع على الغلاف'],['تأكيد حضور ورسايل لكم','الضيف يرد من الدعوة نفسها'],['صفحة متابعة','كم أكد، كم اعتذر، ومجموع الحضور']]).concat([['غلاف مرسوم لكم خصيصاً',''],[w?'نسخة ثانية رياييل / حريم':'نسخة ثانية (مثلاً رياييل / حريم)','']])}]}
 
-const vid=$('vid'),tabs=[$('v0'),$('v1'),$('v2')];let cur=0,from=false;
+const vid=$('vid'),tabs=[$('v0'),$('v1'),$('v2')];let cur=0;
 function price(i){return (typeof T!=='undefined'&&T[i])?T[i].price:null}
-function ptxt(i){const p=price(i);return p==null?'':(from?'من ':'')+num(p)}
+function ptxt(i){const p=price(i);return p==null?'':num(p)}
+const pnames=()=>o().names||['الجاهزة','المخصصة','الملكية'];
 function show(i,play){const pk=PK();if(i>=pk.length)i=0;cur=i;const p=pk[i];
   $('vseg').hidden=pk.length<2;
-  tabs.forEach((b,k)=>b.setAttribute('aria-selected',k===i));$('vpill').style.transform='translateX('+(-100*i)+'%)';
-  $('pk-n').textContent=o().corp?'دعوات الشركات':['الجاهزة','المخصصة','الملكية'][i];$('pk-p').textContent=ptxt(i);
+  tabs.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.textContent=pnames()[k]});$('vpill').style.transform='translateX('+(-100*i)+'%)';
+  $('pk-n').textContent=pnames()[i];$('pk-p').textContent=ptxt(i);
   $('pk-fit').textContent=p.fit;$('pk-meta').innerHTML=p.meta.map(m=>'<span>'+m+'</span>').join('');
   $('pk-h').textContent=p.h;const ul=$('pk-l');ul.textContent='';
   p.l.forEach(([t,s])=>{const li=document.createElement('li'),d=document.createElement('div');d.textContent=t;if(s){const sm=document.createElement('small');sm.textContent=s;if(/hayyakum/.test(s))sm.style.direction='ltr',sm.style.textAlign='right';d.append(sm)}li.append(d);ul.append(li)});
-  $('pk-a').href=linkOf(i);$('vlive').textContent=o().corp?'مثال، ويتصمم بهوية شركتكم':'نموذج للعرض';
-  $('cmock').hidden=true;if(o().corp){demo(-1);$('vlive').textContent='نموذج للعرض، ويتصمم بهوية شركتكم'}
-  $('pk-a').firstElementChild.textContent='افتحوا النموذج وجربوه';
-  if(!o().corp)demo(i);if(i>0){vid.pause();vid.hidden=true;$('vlive').textContent='توضيح للفرق';return}vid.hidden=false;
+  const pl=PAL[occ],pw=$('pk-pal');pw.hidden=!(pl&&i===0);if(!pw.hidden)$('pk-pal-l').innerHTML=pl.map(([n,a,b],k)=>'<a href="n/'+occ+'/'+(k?k+1+'/':'')+'"><i style="background:linear-gradient(135deg,'+a+' 50%,'+b+' 50%)"></i>'+n+'</a>').join('');
+  $('pk-a').href=linkOf(i);$('vlive').textContent=o().corp?'نموذج للعرض، ويتصمم بهوية شركتكم':'نموذج للعرض';
+  $('cmock').hidden=true;$('pk-a').firstElementChild.textContent='افتحوا النموذج وجربوه';
+  demo(i);if(i>0){vid.pause();vid.hidden=true;$('vlive').textContent='توضيح للفرق';return}vid.hidden=false;
   const v=vidOf(i);if(vid.dataset.v!==v){vid.dataset.v=v;vid.poster='about/'+v+'.jpg';vid.src='about/'+v+'.mp4';if(play||seen)vid.play().catch(()=>{})}
   else if(play)vid.play().catch(()=>{})}
 tabs.forEach((b,i)=>b.addEventListener('click',()=>show(i,true)));
@@ -532,14 +561,18 @@ const ROYAL_ANN=[['guest','الفرق الأول: اسم كل شخص على بش
 const STEPS=[null,
  [['base','نفس تصميم الجاهزة…',-1],['color','الفرق الأول: ألوان على ذوقكم',0],['color2','أي ألوان تبونها',0],['mono','الفرق الثاني: '+'MONO',1],['url','الفرق الثالث: رابط باسمكم',2]],
  [['guest','الفرق الأول: اسم كل ضيف على بطاقته',0],['rsvp','الفرق الثاني: الضيف يأكد حضوره منها',1],['follow','الفرق الثالث: الردود توصلكم أول بأول',2]]];
+const CORP=[null,[['base','نفس تصميم الأساسية…',-1],['color','الفرق: تصميم كامل بهوية شركتكم',0],['color2','بألوان شركتكم وأسلوبها',0]],
+ [['guest','الفرق الأول: بطاقة دخول باسم كل ضيف',0],['rsvp','الفرق الثاني: الضيف يسجل حضوره منها',1],['follow','الفرق الثالث: الردود توصلكم أول بأول',2]]];
+let G0=null;
 let dmT=null;
 function demo(i){clearTimeout(dmT);const dm=$('dm'),now=$('dm-now');
-  if(i<=0){dm.hidden=true;dm.removeAttribute('data-k');now.innerHTML=i===0&&!o().corp?'<span>الأساس: التصميم كامل ببياناتكم</span>':'';return}
+  if(i<=0){dm.hidden=true;dm.removeAttribute('data-k');now.innerHTML=i===0?'<span>'+(o().corp?'الأساس: شعار شركتكم وبيانات الفعالية':'الأساس: التصميم كامل ببياناتكم')+'</span>':'';return}
   const c=o();dm.hidden=false;dm.dataset.k=i===1?'custom':'royal';
   $('dm-base').src=c.v?'about/'+c.v+'-cover.webp':'about/ready.jpg';
   $('dm-u1').innerHTML='hayyakum.net/<b></b>';$('dm-u2').innerHTML='<b></b>.hayyakum.net';document.querySelectorAll('.dm-url b').forEach(b=>b.textContent=c.slug);
   $('dm-l').textContent=c.ltr||'س م';
-  dm.classList.toggle('ann',ann());const st=i===2&&ann()?ROYAL_ANN:STEPS[i];let k=0;
+  const g=dm.querySelector('.dm-guest'),nw=dm.querySelector('.dm-new.dm-i');if(G0==null)G0=[g.innerHTML,nw.textContent];g.innerHTML=c.corp?'<small>بطاقة دخول</small>بو خالد':G0[0];nw.textContent=c.corp?'رد يديد: بو خالد':G0[1];dm.classList.toggle('corp',!!c.corp);
+  dm.classList.toggle('ann',ann());const st=c.corp?CORP[i]:i===2&&ann()?ROYAL_ANN:STEPS[i];let k=0;
   (function step(){const [name,txt,li]=st[k];dm.dataset.s=name;
     now.innerHTML='<span></span>';now.firstChild.textContent=txt.replace('MONO',wed()?'حروفكم الأولى على الختم':'حروفكم الأولى أو شعاركم');
     [...$('pk-l').children].forEach((x,j)=>x.classList.toggle('now',j===li));
@@ -552,11 +585,14 @@ const NAMES=['الجاهزة','المخصصة','الملكية'];
 function addPrice(id){const b=$(id);return b&&b.dataset.add?num(b.dataset.add):null}
 
 // comparison table: [service, ready, custom, royal]; 1 = included, 0 = no, 'add:<button id>' = paid extra, text = shown as is
-function rows(){const w=wed(),a=ann();return [[w?'ظرف بختم شمعي ينفتح بلمسة':o().open[0],1,1,1],[w?'أسماؤكم وأغنيتكم':'بياناتكم وأغنيتكم',1,1,1],[a?'تفاصيل الولادة ومعنى الاسم ومكان الاستقبال':w?'تقويم وبرنامج وموقع على الخريطة':'الموعد وعد تنازلي وموقع على الخريطة',1,1,1],
- ['التصميم',w?'5 ألوان':'جاهز','على ذوقكم','على ذوقكم'],[w?'الحروف الأولى على الختم':'الحروف الأولى أو شعار خاص',0,1,1],['رابط باسمكم',0,1,1],[a?'بشارة باسم كل شخص':'دعوة باسم كل ضيف',0,0,1],
+function rows(){const w=wed(),a=ann();
+ if(o().corp)return [['شعار شركتكم وألوانها',1,1,1],['برنامج الفعالية وموقعها',1,1,1],['بالعربي والإنجليزي',1,1,1],['التصميم','من تصاميمنا','بهوية شركتكم','بهوية شركتكم'],
+  ['بطاقة دخول باسم كل ضيف (QR)',0,0,1],['تسجيل الحضور وصفحة متابعة',0,0,1],['عدد الضيوف','لين 300','لين 300','لين 300']];
+ return [[w?'ظرف بختم شمعي ينفتح بلمسة':o().open[0],1,1,1],[w?'أسماؤكم وأغنيتكم':'بياناتكم وأغنيتكم',1,1,1],[a?'تفاصيل الولادة ومعنى الاسم ومكان الاستقبال':w?'تقويم وبرنامج وموقع على الخريطة':'الموعد وعد تنازلي وموقع على الخريطة',1,1,1],
+ ['التصميم',w?'5 ألوان':'3 ألوان','على ذوقكم','على ذوقكم'],[w?'الحروف الأولى على الختم':'الحروف الأولى أو شعار خاص',0,1,1],['رابط باسمكم',0,1,1],[a?'بشارة باسم كل شخص':'دعوة باسم كل ضيف',0,0,1],
  [a?'دفتر تهاني وصفحة متابعة':'تأكيد حضور وصفحة متابعة','add:a-rsvp','add:a-rsvp',1],['غلاف مرسوم لكم خصيصاً',0,0,1],['نسخة ثانية (رياييل / حريم)','add:a-copy','add:a-copy',1],['جولات التعديل','–','2','3'],['التسليم','يوم','3 أيام','أسبوع']]}
-function table(){$('cmp').hidden=!!o().corp;if(o().corp)return;
-  document.querySelectorAll('#cmp [data-p]').forEach(s=>{s.textContent=ptxt(+s.dataset.p)});
+function table(){$('cmp-note').hidden=!!o().corp;
+  document.querySelectorAll('#cmp [data-p]').forEach(s=>{s.previousSibling.textContent=pnames()[+s.dataset.p];s.textContent=ptxt(+s.dataset.p)});
   $('cmp-b').innerHTML=rows().map(r=>'<tr><th scope="row">'+r[0]+'</th>'+r.slice(1).map(c=>{
     if(c===1)return '<td><span class="y" role="img" aria-label="موجود"></span></td>';
     if(c===0)return '<td><span class="n" aria-label="غير موجود">–</span></td>';
@@ -571,9 +607,9 @@ function hero(){if(!chosen){if(!htimer){heroShow(HO[hk]);htimer=setInterval(()=>
 // the top row lights up only once the visitor picks; the row above the examples always shows which occasion they are about
 function chips(){document.querySelectorAll('.occ2 button').forEach(b=>b.setAttribute('aria-selected',(chosen||b.closest('.occin')!==null)&&b.dataset.o===occ))}
 // the opening lines follow the occasion too: an announcement is not an invitation
-const WI=['w-h','w-1','w-2b','w-2','w-3','q-1','q-1a','q-2a','q-3','q-3a'],W0=WI.map(id=>$(id).textContent);
+const WI=['w-h','w-1','w-2b','w-2','w-3','q-1','q-1a','q-2a','q-3','q-3a','tour-l','q-4a'],W0=WI.map(id=>$(id).textContent);
 function what(){const t=o().what||W0;WI.forEach((id,i)=>$(id).textContent=t[i]||W0[i])}
-function all(){from=!!o().corp;what();chips();hero();show(cur,false);table()}
+function all(){what();chips();hero();show(cur,false);table()}
 
 // the picker at the top drives the calculator's occasion too
 function setTxt(){const c=o();window.hyTxt=c.ann?{open:c.open[0],info:'تفاصيل الولادة ومعنى الاسم ومكان الاستقبال',guest:'بشارة باسم كل شخص',rsvp:'دفتر تهاني وصفحة متابعة',ask:'بطاقة بشارة رقمية',royal:'البشارة توصل كل واحد باسمه والتهاني تتجمع لكم',mono:c.mono}:c.calc===1?{open:c.open[0],info:'الموعد وعد تنازلي وموقع على الخريطة',mono:c.mono}:null}
