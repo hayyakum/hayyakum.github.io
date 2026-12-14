@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>حيّاكم | دعوات وبطاقات رقمية لكل المناسبات</title>
 <meta name="claude:search" content="صفحة «حيّاكم» لدعوات وبطاقات رقمية لكل المناسبات: زفاف، بشارة مولود، تخرج، عزايم رمضان، عيد ميلاد، وشركات. الزائر يختار مناسبته فتتغير الصفحة كلها: فيديو لكل باقة، صورة لكل خدمة، جدول فرق الباقات، وحاسبة سعر ترسل الطلب على الواتساب. هوية خضراء زمردية وعاجية ونحاسية. Digital invitations for every occasion, package explainer and price calculator.">
 <meta name="description" content="حيّاكم · دعوات رقمية للأعراس وكل المناسبات · اختاروا باقتكم واحسبوا سعرها">
@@ -24,6 +24,8 @@ h2{font-family:var(--f-b);font-weight:700;font-size:29px;line-height:1.45;text-w
 @supports (animation-timeline:view()){.rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 30%}}
 @keyframes rise{from{opacity:.4;transform:translateY(20px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button,summary,input,label{touch-action:manipulation}
 </style>
 </head>
 <body>
@@ -488,7 +490,7 @@ const OCC={
  ramadan:{calc:1,mono:'شعار العائلة أو حروفكم الأولى',hero:['دعوة إفطار','حيّاكم الله'],v:'ramadan',ltr:'خ',slug:'iftar',
   open:['فانوس ينور باللمس','الضيف يلمس الفانوس، وينور وتنفتح الدعوة.'],sig:['موعد أذان المغرب','وقت أذان المغرب يوم العزيمة في مكانها، مع عد تنازلي للإفطار.']},
  birthday:{calc:1,mono:'الحرف الأول من اسم صاحب الحفلة أو شعار خاص',hero:['عيد ميلاد','شما'],v:'birthday',ltr:'ش',slug:'shamma',
-  open:['شمعة تنطفي باللمس أو بالنفخ','الضيف يطفي الشمعة بإصبعه، أو ينفخ صدق على مايك التلفون.'],sig:['بالونات تفقع','تفاصيل الحفلة مخبية في البالونات، والضيف يفقعها ويكشفها.']},
+  open:['شمعة تنطفي باللمس أو بالنفخ','الضيف يطفي الشمعة بإصبعه، أو ينفخ على مايك التلفون.'],sig:['بالونات تفقع','تفاصيل الحفلة مخبية في البالونات، والضيف يفقعها ويكشفها.']},
  corp:{calc:2,hero:['دعوة خاصة','افتتاح'],slug:'company',corp:true,mono:'شعار شركتكم في الدعوة'}};
 const LINK={baby:'n/baby/',grad:'n/grad/',ramadan:'n/ramadan/',birthday:'n/birthday/'};
 let occ='wed';
@@ -588,6 +590,10 @@ document.addEventListener('hy:occasion',e=>{const i=(e.detail||{}).index;
 let start='';try{start=new URLSearchParams(location.search).get('o')||location.hash.slice(1)}catch(_){}
 chosen=!!(start&&OCC[start]);pick(OCC[start]?start:'wed',false);
 })();
+</script>
+<script>// the page does not zoom: iOS Safari ignores user-scalable=no, so cancel its pinch gestures (touch-action stops double-tap zoom)
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 </script>
 </body>
 </html>
