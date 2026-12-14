@@ -145,6 +145,9 @@ a,button,summary,input,label{touch-action:manipulation}
 .dm-new{margin:0;font-size:11px;font-weight:700;color:#fffaf0;background:#0f3d33;border-radius:8px;padding:5px;transform:scale(.6);opacity:0;transition:transform .5s .9s,opacity .5s .9s}
 .dm[data-s=follow] .dm-follow{opacity:1}.dm[data-s=follow] .dm-new{transform:none;opacity:1}
 .dm.ann .dm-mono{top:80%}
+.pal{margin-top:14px;padding-top:12px;border-top:1px dashed #d9cfb6}.pal p{margin:0 0 8px;font-size:14px;font-weight:700}
+.pal div{display:flex;gap:8px;flex-wrap:wrap}.pal a{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 8px;border:1px solid #ddd5c2;border-radius:99px;background:#fff;color:inherit;text-decoration:none;font-size:13px;font-weight:600}
+.pal a i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
 .dm.corp .dm-rsvp p.dm-f.dm-i,.dm.corp .dm-tiles p:nth-child(3){display:none}.dm.corp .dm-tiles.dm-i{grid-template-columns:1fr 1fr}
 .dm .dm-a,.dm.ann .dm-i{display:none}.dm.ann .dm-a{display:block}.dm.ann .dm-tiles.dm-a{display:grid}
 .dm-one{grid-template-columns:1fr!important}.dm-msg{text-align:right;line-height:1.5;min-height:3.2em}
@@ -262,7 +265,7 @@ a,button,summary,input,label{touch-action:manipulation}
       </div>
     </div>
     <p class="dm-now" id="dm-now" aria-live="polite"></p>
-    <div class="plus"><p id="pk-h"></p><ul id="pk-l"></ul></div>
+    <div class="plus"><p id="pk-h"></p><ul id="pk-l"></ul><div class="pal" id="pk-pal" hidden><p>الألوان الجاهزة، المسوا اللون وشوفوه:</p><div id="pk-pal-l"></div></div></div>
     <a class="try" id="pk-a" href="n/royal/"><span>افتحوا النموذج وجربوه</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
   </div>
 </section>
@@ -510,6 +513,8 @@ const OCC={
    'نبي نعرف منو بيحضر، أي باقة نختار؟','التنفيذية. فيها تسجيل الحضور وصفحة متابعة الردود، وكل ضيف يدخل ببطاقة باسمه. باقات الشركات ما لها إضافات، كل شي داخل في الباقة.',
    'الأساسية تشوفونها وهي تنفتح، والمميزة والتنفيذية يبين لكم شو يزيد فيها خطوة بخطوة.',
    'إيه. تشوفون التصميم وتعتمدونه قبل ما يوصل ضيوفكم، وأي تعديل بعد الاعتماد بـ50 درهم.']}};
+// the 3 ready colours of each occasion: colour 1 is n/<occ>/, the others n/<occ>/2/ and n/<occ>/3/
+const PAL={"baby": [["زيتوني ناعم", "#8fab89", "#f4d6d0"], ["سماوي", "#809cb3", "#d5e4ef"], ["وردي", "#b3818b", "#f4d6d0"]], "grad": [["كحلي وذهبي", "#14244a", "#c9a656"], ["عنابي وذهبي", "#49151e", "#c9a656"], ["زمردي وذهبي", "#174737", "#c9a656"]], "ramadan": [["ليلي وذهبي", "#1c2b5a", "#d9b464"], ["زمردي وذهبي", "#21554b", "#d9b464"], ["بنفسجي وذهبي", "#3d2155", "#d9b464"]], "birthday": [["وردي", "#f9cbd6", "#ddd1f5"], ["أزرق ونعناعي", "#cbe0f9", "#d5f1e7"], ["بنفسجي", "#e6d0f4", "#f5d1da"]]};
 const LINK={baby:'n/baby/',grad:'n/grad/',ramadan:'n/ramadan/',birthday:'n/birthday/'};
 let occ='wed';
 const o=()=>OCC[occ],wed=()=>occ==='wed',ann=()=>!!o().ann,N=()=>o().noun||'دعوة';
@@ -544,6 +549,7 @@ function show(i,play){const pk=PK();if(i>=pk.length)i=0;cur=i;const p=pk[i];
   $('pk-fit').textContent=p.fit;$('pk-meta').innerHTML=p.meta.map(m=>'<span>'+m+'</span>').join('');
   $('pk-h').textContent=p.h;const ul=$('pk-l');ul.textContent='';
   p.l.forEach(([t,s])=>{const li=document.createElement('li'),d=document.createElement('div');d.textContent=t;if(s){const sm=document.createElement('small');sm.textContent=s;if(/hayyakum/.test(s))sm.style.direction='ltr',sm.style.textAlign='right';d.append(sm)}li.append(d);ul.append(li)});
+  const pl=PAL[occ],pw=$('pk-pal');pw.hidden=!(pl&&i===0);if(!pw.hidden)$('pk-pal-l').innerHTML=pl.map(([n,a,b],k)=>'<a href="n/'+occ+'/'+(k?k+1+'/':'')+'"><i style="background:linear-gradient(135deg,'+a+' 50%,'+b+' 50%)"></i>'+n+'</a>').join('');
   $('pk-a').href=linkOf(i);$('vlive').textContent=o().corp?'نموذج للعرض، ويتصمم بهوية شركتكم':'نموذج للعرض';
   $('cmock').hidden=true;$('pk-a').firstElementChild.textContent='افتحوا النموذج وجربوه';
   demo(i);if(i>0){vid.pause();vid.hidden=true;$('vlive').textContent='توضيح للفرق';return}vid.hidden=false;
