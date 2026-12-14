@@ -115,6 +115,8 @@ h2{font-family:"Aref Ruqaa",serif;font-weight:700;font-size:40px;line-height:1.5
 .js .wishes p{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
 .wishes.seen p{opacity:1;transform:none}.wishes.seen p:nth-child(2){transition-delay:.35s}
 .wa{display:inline-flex;align-items:center;gap:10px;margin-bottom:30px;padding:12px 26px 14px;border-radius:40px;background:#3f6a4c;color:#fff;text-decoration:none;font-size:18px;font-weight:400;box-shadow:0 14px 24px -14px rgba(40,70,50,.8)}
+.wanote{max-width:300px;margin:-16px auto 28px;font-size:14px;line-height:1.7;color:#6b5a3a}
+.wanote[hidden]{display:none}
 .wa svg,.pill svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 form{display:grid;gap:12px;max-width:420px;margin:0 auto;text-align:start}
 input,textarea{font:inherit;font-size:17px;color:var(--ink);background:#fffdf8;border:1px solid rgba(160,134,82,.4);border-radius:18px;padding:11px 16px;width:100%}
@@ -182,7 +184,8 @@ footer .ruq{font-size:44px;margin-top:10px}
 <section class="band blushb">
   <p class="lat">Congratulations</p>
   <h2>باركوا لنا</h2>
-  <a class="wa" href="https://wa.me/?text=%D9%85%D8%A8%D8%B1%D9%88%D9%83%20%D9%85%D8%A7%20%D9%8A%D8%A7%D9%83%D9%85%D8%8C%20%D8%A8%D8%A7%D8%B1%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%84%D9%83%D9%85%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D9%88%D9%87%D9%88%D8%A8%20%D9%88%D8%B4%D9%83%D8%B1%D8%AA%D9%85%20%D8%A7%D9%84%D9%88%D8%A7%D9%87%D8%A8%D8%8C%20%D9%88%D9%8A%D8%AA%D8%B1%D8%A8%D9%91%D9%89%20%D9%81%D9%8A%20%D8%B9%D8%B2%D9%91%D9%83%D9%85"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg>أرسل المباركة لبو حمد</a>
+  <a class="wa" id="wa" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg>أرسل المباركة لبو حمد</a>
+  <p class="wanote" id="wanote" role="status" hidden>هذا نموذج للعرض. في بشارتكم، هالزر يطرش المباركة على واتساب الأب مباشرة.</p>
   <div class="wishes" id="wishes">
     <p><b>أم سالم</b>مبروك ما ياكم، الله يحفظه ويجعله قرّة عين لكم، ويتربّى في عزّكم</p>
     <p><b>خالد وعائلته</b>بارك الله لكم في الموهوب، وشكرتم الواهب، وبلغ أشدّه، ورُزقتم برّه</p>
@@ -243,6 +246,13 @@ function fxLoop(){fx.clearRect(0,0,innerWidth,innerHeight);parts=parts.filter(p=
   if(parts.length)requestAnimationFrame(fxLoop);else{fxOn=false;fx.clearRect(0,0,innerWidth,innerHeight)}}
 
 seen('.stats',.5);seen('.wishes',.5);sampleForm('f','وصلت مباركتك، الله يبارك فيك');
+// WhatsApp congratulations: FATHER_WA = father's number, international digits only (e.g. 9715XXXXXXXX).
+// Empty in the sample, so the button never opens WhatsApp and only explains what it does.
+const FATHER_WA='';
+const WATEXT='?text=%D9%85%D8%A8%D8%B1%D9%88%D9%83%20%D9%85%D8%A7%20%D9%8A%D8%A7%D9%83%D9%85%D8%8C%20%D8%A8%D8%A7%D8%B1%D9%83%20%D8%A7%D9%84%D9%84%D9%87%20%D9%84%D9%83%D9%85%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D9%88%D9%87%D9%88%D8%A8%20%D9%88%D8%B4%D9%83%D8%B1%D8%AA%D9%85%20%D8%A7%D9%84%D9%88%D8%A7%D9%87%D8%A8%D8%8C%20%D9%88%D9%8A%D8%AA%D8%B1%D8%A8%D9%91%D9%89%20%D9%81%D9%8A%20%D8%B9%D8%B2%D9%91%D9%83%D9%85';
+(function(){const a=document.getElementById('wa'),n=document.getElementById('wanote');
+  if(FATHER_WA){a.href='https://wa.me/'+FATHER_WA+WATEXT;a.target='_blank';a.rel='noopener';return}
+  a.addEventListener('click',e=>{e.preventDefault();n.hidden=false})})();
 // live age since birth (Abu Dhabi time)
 const BORN=Date.parse('2026-12-10T04:20:00+04:00');
 const pl=(n,a)=>n===1?a[0]:n===2?a[1]:n>=3&&n<=10?a[2]:a[0];
