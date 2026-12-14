@@ -8,107 +8,33 @@
 <meta name="description" content="دعوة عيد ميلاد رقمية: الضيف يطفي الشمعة باللمس أو بالنفخ.">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=block" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;800&display=block" rel="stylesheet">
 <style>
-:root{--f-name:"Aref Ruqaa","Amiri",serif;--f-body:"Amiri","Times New Roman",serif;--f-lat:"Cormorant Garamond","Amiri",serif}
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:20px;line-height:1.9;text-align:center;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
-main{display:grid;gap:30px;padding:40px 16px 20px;max-width:540px;margin-inline:auto}
-.js body:not(.unlocked) main,.js body:not(.unlocked) footer{display:none}
+body{text-align:center;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+.js body:not(.unlocked)>main,.js body:not(.unlocked)>footer{display:none}
 .js body:not(.unlocked){overflow:hidden;height:100dvh}
 body.unlocked #cover{display:none}
-section{position:relative;padding:52px 22px 48px;background:var(--card);border:1px solid var(--line);border-radius:var(--rad);box-shadow:0 34px 44px -28px var(--shadow),0 2px 6px rgba(0,0,0,.08)}
-section::before{content:"";position:absolute;inset:8px;border:1px solid var(--line2);border-radius:calc(var(--rad) - 6px);pointer-events:none}
-.foil{background:var(--foil);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s linear infinite}
-@keyframes sheen{to{background-position:-220% 0}}
-.eyebrow{font-family:var(--f-lat);font-weight:600;letter-spacing:.4em;font-size:14px;text-transform:uppercase;color:var(--acc-d)}
-h2{font-family:var(--f-name);font-weight:700;font-size:37px;line-height:1.5;text-wrap:balance}
-.rule{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px auto 30px;color:var(--acc)}
-.rule::before,.rule::after{content:"";height:1.5px;width:64px;background:linear-gradient(90deg,transparent,var(--acc))}
-.rule::after{transform:scaleX(-1)}
-.rule i{width:7px;height:7px;background:var(--acc);transform:rotate(45deg)}
-button{font:inherit;color:inherit}
-.lead{font-size:23px;line-height:1.8}
-.host{font-size:27px;font-weight:700;line-height:1.6;margin:4px 0}
-.host span{display:block;font-weight:400;font-size:21px}
-.big{font-family:var(--f-name);font-weight:700;font-size:clamp(58px,17vw,84px);line-height:1.35;margin:14px 0 6px}
-.when{font-size:23px;font-weight:700}
-.when small{display:block;font-family:var(--f-lat);font-weight:600;letter-spacing:.2em;font-size:16px;color:var(--acc-d);direction:ltr}
-@supports (animation-timeline:view()){.rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
-@keyframes rise{from{opacity:.5;transform:translateY(22px)}to{opacity:1;transform:none}}
-:focus-visible{outline:2px solid var(--acc-d);outline-offset:3px}
-#demo{position:fixed;z-index:30;inset:10px auto auto 10px;margin:0;padding:1px 12px 4px;font-size:14px;font-weight:700;line-height:1.5;color:var(--ink);background:rgba(255,255,255,.82);border:1px solid var(--acc);border-radius:20px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-#bloom{position:fixed;inset:0;background:var(--bloom);opacity:0;pointer-events:none;transition:opacity .7s;z-index:25}
+#demo{position:fixed;z-index:30;inset:10px auto auto 10px;margin:0;padding:1px 12px 4px;font:700 14px/1.5 "Amiri",serif;color:#333;background:rgba(255,255,255,.85);border:1px solid rgba(0,0,0,.15);border-radius:20px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#bloom{position:fixed;inset:0;opacity:0;pointer-events:none;transition:opacity .7s;z-index:25}
 #bloom.on{opacity:1}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:26}
-.js .opened .stagger>*{opacity:1;transform:none}
-.js .stagger>*{opacity:0;transform:translateY(14px);transition:opacity 1s,transform 1s}
-.js .stagger>*:nth-child(2){transition-delay:.15s}.js .stagger>*:nth-child(3){transition-delay:.3s}.js .stagger>*:nth-child(4){transition-delay:.45s}.js .stagger>*:nth-child(5){transition-delay:.6s}.js .stagger>*:nth-child(6){transition-delay:.75s}.js .stagger>*:nth-child(7){transition-delay:.9s}.js .stagger>*:nth-child(8){transition-delay:1.05s}
+html.js:not(.ready) #cover>*{opacity:0}
+#cover>*{transition:opacity .5s}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* calendar leaf + countdown */
-.leaf{max-width:330px;margin-inline:auto;padding:22px 20px 18px;background:var(--paper);border:1px solid var(--line);border-radius:calc(var(--rad)/2);box-shadow:0 2px 0 var(--paper2),0 3px 0 var(--line),0 6px 0 var(--paper2),0 7px 0 var(--line2),0 26px 36px -22px var(--shadow)}
-.leaf .mo{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:10px}
-.leaf .mo b{font-family:var(--f-name);font-weight:700;font-size:27px}
-.leaf .mo span{font-family:var(--f-lat);letter-spacing:.3em;font-size:13px;color:var(--acc-d)}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);row-gap:2px;font-family:var(--f-lat);font-weight:600;font-size:21px;line-height:38px;font-variant-numeric:tabular-nums}
-.cal .h{font-family:var(--f-body);font-weight:700;font-size:16px;color:var(--muted)}
-.cal .day{position:relative;color:var(--acc-d);font-weight:700;font-size:24px}
-.cal .day::after{content:"";position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:2px solid var(--acc);box-shadow:0 0 0 3px var(--line2);transition:transform .9s cubic-bezier(.2,1.4,.4,1),opacity .6s}
-.js .leaf:not(.seen) .day::after{transform:scale(2.4);opacity:0}
-.sub{font-size:17px;color:var(--muted);margin-top:8px}
-.left{margin-top:30px;font-size:22px;font-weight:700}
-.left b{display:block;font-family:var(--f-lat);font-weight:600;font-size:88px;line-height:1;color:var(--acc-d);font-variant-numeric:tabular-nums}
-.left .hms{display:block;font-family:var(--f-lat);font-weight:600;font-size:25px;letter-spacing:.16em;direction:ltr;font-variant-numeric:tabular-nums;margin-top:6px}
+#bloom{background:radial-gradient(circle,#fffaf8,#f8d6dc)}
 
-/* venue card that turns over */
-.flip{max-width:420px;margin-inline:auto}
-.flip .in{display:grid;gap:14px}
-.face{min-height:290px;padding:38px 22px 32px;border:1px solid var(--line);border-radius:calc(var(--rad)/2);position:relative;display:grid;align-content:center;justify-items:center;line-height:1.9}
-.front{width:100%;background:var(--front);color:var(--front-ink);cursor:pointer}
-.front h3{font-family:var(--f-name);font-weight:700;font-size:38px;line-height:1.5}
-.front>span{font-weight:700}
-.back{background:var(--paper)}
-.icos{display:flex;gap:30px;justify-content:center;margin-top:20px}
-.ico{display:grid;justify-items:center;gap:10px;text-decoration:none;color:var(--ink);font-size:18px;line-height:1.4;background:none;border:0;padding:0;cursor:pointer}
-.ico b{font-weight:700}
-.med{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;position:relative;background:var(--med);box-shadow:inset 0 0 0 3px rgba(255,255,255,.35),0 14px 20px -8px var(--shadow);transition:transform .2s}
-.med::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid var(--acc);animation:ring 2.4s ease-out infinite}
-@keyframes ring{from{transform:scale(.9);opacity:.9}to{transform:scale(1.4);opacity:0}}
-.med svg{width:30px;height:30px;stroke:var(--med-ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.ico:active .med{transform:scale(.88)}
-.front .ico{margin-top:16px;color:inherit}
-.turn{background:none;border:0;border-bottom:1px solid currentColor;padding:0;margin-top:22px;font-size:18px;font-weight:700;line-height:1.5;color:var(--muted);cursor:pointer}
-.js .flip{perspective:1400px}
-.js .flip .in{gap:0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.6,0,.2,1)}
-.js .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.js .back{transform:rotateY(180deg)}
-.js .flip.on .in{transform:rotateY(180deg)}
+:root{--ink:#3b2232;--muted:#7a5664;--acc:#c0826a;--acc-d:#7d3f3a;--berry:#7e3a60;--pink:#f9cbd6;--lilac:#ddd1f5;--mint:#cdeee2;--peach:#ffdcc0;--yel:#fdeaa8;--shadow:rgba(122,62,80,.38);--f-lat:"Baloo Bhaijaan 2",sans-serif;color-scheme:light}
+body{background:#fff7f2;color:var(--ink);font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:400;font-size:18px;line-height:1.7}
+.foil{background:linear-gradient(100deg,#7d3f3a,#cf9078 30%,#8a4a42 52%,#e0a98f 76%,#7d3f3a);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s linear infinite}
+@keyframes sheen{to{background-position:-220% 0}}
+.eyebrow{font-weight:600;letter-spacing:.3em;font-size:13px;text-transform:uppercase;color:var(--acc-d)}
+@keyframes ring{from{transform:scale(.9);opacity:.9}to{transform:scale(1.5);opacity:0}}
 
-/* rsvp (sample) */
-form{display:grid;gap:14px;text-align:start}
-label{font-size:19px;font-weight:700;color:var(--muted);display:grid;gap:4px}
-input,textarea,select{font:inherit;font-weight:400;font-size:20px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-bottom:2px solid var(--acc);padding:9px 12px;border-radius:calc(var(--rad)/3);width:100%}
-textarea{min-height:120px;resize:vertical}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.seg label{display:block;text-align:center;border:1px solid var(--acc);border-radius:calc(var(--rad)/3);padding:8px 6px 10px;color:var(--ink);font-size:18px;cursor:pointer}
-.seg input{position:absolute;opacity:0;width:0}
-.seg label:has(input:checked){background:var(--solid);color:var(--solid-ink);border-color:var(--acc-d)}
-form .ico{justify-self:center;margin-top:8px}
-#done{font-size:18px;color:var(--muted);text-align:center;min-height:1.9em}
-footer{padding:34px 22px 60px;color:var(--foot)}
-footer .n{font-family:var(--f-name);font-weight:700;font-size:38px;line-height:1.5}
-footer .d{font-family:var(--f-lat);font-weight:600;letter-spacing:.3em;font-size:17px;margin-top:4px;direction:ltr}
-footer .w{font-size:17px;margin-top:10px;opacity:.85}
-</style>
-<style>
-:root{--bg:#f6e4e3;--card:linear-gradient(180deg,#fffcfb,#fcf1ef);--paper:#fffdfc;--paper2:#f6e6e3;--line:rgba(192,130,106,.55);--line2:rgba(192,130,106,.22);
---acc:#c0826a;--acc-d:#7d3f3a;--ink:#3b2232;--muted:#7a5664;--shadow:rgba(122,62,80,.38);--rad:30px;
---foil:linear-gradient(100deg,#7d3f3a,#cf9078 30%,#8a4a42 52%,#e0a98f 76%,#7d3f3a);
---front:linear-gradient(160deg,#a5587c,#6b2f52);--front-ink:#fff4f2;--med:radial-gradient(circle at 32% 28%,#fde3d6,#d99a80 55%,#9a5a48);--med-ink:#3b1a14;
---solid:linear-gradient(135deg,#8e4469,#b5638a);--solid-ink:#fff;--bloom:radial-gradient(circle,#fffaf8,#f8d6dc);--foot:#7d3f3a;color-scheme:light}
 body{background:var(--bg) radial-gradient(circle at 15% 20%,#fdf3f1,transparent 40%),radial-gradient(circle at 85% 70%,#f3d3d8,transparent 45%) fixed}
 #cover{position:relative;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;width:100%;max-width:540px;height:100vh;height:100dvh;min-height:600px;margin-inline:auto;padding:9vh 20px 5vh;overflow:hidden;
 background:radial-gradient(110% 70% at 50% 100%,#f7c9d2,transparent 60%),linear-gradient(180deg,#fff5f1,#fbe0e2)}
@@ -143,12 +69,39 @@ background:radial-gradient(110% 70% at 50% 100%,#f7c9d2,transparent 60%),linear-
 @keyframes pulse{50%{box-shadow:0 0 0 9px rgba(181,99,138,.2)}}
 #cover.blown .bottom{opacity:0}
 html.js:not(.ready) #cover>*{opacity:0}
-/* invite */
-#invite{padding-top:60px}
-.age{position:relative;width:132px;height:132px;margin:8px auto 4px;border-radius:50%;display:grid;place-items:center;align-content:center;line-height:1;background:radial-gradient(circle at 35% 30%,#fff,#fbe3e5);border:2px solid var(--acc);box-shadow:inset 0 0 0 6px #fffdfc,inset 0 0 0 7.5px var(--line),0 16px 22px -10px var(--shadow)}
-.age b{font-family:var(--f-lat);font-weight:700;font-size:64px;line-height:.85;color:var(--acc-d);font-variant-numeric:tabular-nums}
-.age span{font-size:17px;font-weight:700;margin-top:10px;line-height:1}
-/* balloon reveal */
+
+.cv-t{font-family:"Baloo Bhaijaan 2",sans-serif!important;font-weight:800!important;line-height:1.25!important;font-size:clamp(36px,11vw,54px)!important}
+main{max-width:540px;margin-inline:auto;padding:22px 14px 10px;display:grid;grid-template-columns:1fr 1fr;gap:12px;background-image:radial-gradient(circle,#f3b6c4 2px,transparent 2.5px),radial-gradient(circle,#bfe3d6 2px,transparent 2.5px);background-size:44px 44px,58px 58px;background-position:0 0,22px 30px}
+.t{position:relative;border-radius:30px;padding:22px 16px;overflow:hidden;box-shadow:0 18px 26px -22px var(--shadow)}
+.w2{grid-column:span 2}
+.js .t{opacity:0;transform:translateY(20px) scale(.94);transition:opacity .6s,transform .7s cubic-bezier(.2,1.4,.4,1)}
+.t.seen{opacity:1;transform:none}
+.hero{background:var(--berry);color:#fff;padding:30px 16px 34px}
+.hero .eyebrow{color:#ffd6e2;letter-spacing:.2em;padding-left:84px}
+.hero .nm{font-weight:800;font-size:clamp(96px,30vw,140px);line-height:1.1;margin-top:8px;color:#fff;text-shadow:0 6px 0 rgba(0,0,0,.12)}
+.hero .s{font-size:20px;color:#ffe3ea}
+.five{position:absolute;top:20px;left:16px;width:84px;height:84px;border-radius:50%;background:var(--yel);color:var(--berry);display:grid;place-items:center;align-content:center;line-height:1;transform:rotate(-12deg);box-shadow:0 8px 0 rgba(0,0,0,.12)}
+.five b{font-weight:800;font-size:42px}
+.five span{font-size:14px;font-weight:600}
+.hb{position:absolute;width:34px;height:42px;border-radius:50% 50% 47% 53%/58% 58% 42% 42%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.8),transparent 25%),var(--c);animation:bob 5s ease-in-out infinite}
+.inv{background:#fff;font-size:20px;line-height:1.8}
+.inv b{display:block;font-weight:800;font-size:24px;color:var(--berry)}
+.date{background:var(--pink);transform-origin:center}
+.date .d{font-weight:800;font-size:76px;line-height:1;color:var(--berry)}
+.date small,.time small{display:block;font-weight:600;font-size:17px}
+.time{background:var(--mint)}
+.time svg{width:38px;height:38px;stroke:#2f6b5a;fill:none;stroke-width:1.8;stroke-linecap:round}
+.time .h{font-weight:800;font-size:52px;line-height:1.1;color:#2f6b5a;direction:ltr}
+.t.seen.date{transform:rotate(-2deg)}.t.seen.time{transform:rotate(2deg)}
+.cd{background:var(--yel)}
+.cd p{font-weight:600}
+.cdg{display:flex;justify-content:center;gap:8px;margin-top:8px;direction:rtl}
+.cdg span{display:grid;min-width:64px;padding:6px 4px;border-radius:18px;background:#fff8dc;line-height:1.2}
+.cdg b{font-weight:800;font-size:32px;color:var(--berry);font-variant-numeric:tabular-nums}
+.cdg i{font-style:normal;font-size:13px;font-weight:600}
+.party{background:var(--lilac)}
+.party h2,.venue h2,.rs h2{font-weight:800;font-size:28px;line-height:1.4;color:var(--berry)}
+
 .pops{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end;min-height:200px}
 .pop{position:relative;display:grid;justify-items:center;align-content:end;min-height:190px}
 .pb{position:absolute;bottom:56px;left:50%;margin-left:-38px;width:76px;height:92px;border:0;padding:0;cursor:pointer;border-radius:50% 50% 47% 53%/58% 58% 42% 42%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.85),transparent 22%),var(--c);box-shadow:inset -9px -12px 18px rgba(0,0,0,.12),0 18px 20px -14px var(--shadow);animation:bob var(--d,5s) ease-in-out infinite;transition:transform .25s,opacity .25s}
@@ -161,6 +114,29 @@ html.js:not(.ready) #cover>*{opacity:0}
 .rv small{display:block;font-size:15px;color:var(--muted);font-weight:700}
 .rv b{display:block;font-size:20px}
 .tap{font-size:17px;color:var(--muted);margin-top:4px}
+
+.pb{box-shadow:inset -9px -12px 18px rgba(0,0,0,.12),0 18px 20px -14px var(--shadow)}
+.venue{background:var(--peach)}
+.venue .p{font-weight:800;font-size:26px;line-height:1.4}
+.acts{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.act{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:30px;background:#fff;color:var(--berry);text-decoration:none;font-weight:600;font-size:16px;box-shadow:0 6px 0 rgba(126,58,96,.15)}
+.act.solid{background:var(--berry);color:#fff}
+.act svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
+.rs{background:#fff}
+form{display:grid;gap:12px;text-align:start;margin-top:6px}
+input,textarea,select{font:inherit;font-size:18px;color:var(--ink);background:#fff7f2;border:2px solid #f3d6dc;border-radius:18px;padding:8px 14px;width:100%}
+textarea{min-height:100px;resize:vertical}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{display:block;text-align:center;border-radius:18px;padding:8px 4px;background:#fff7f2;border:2px solid #f3d6dc;font-weight:600;cursor:pointer}
+.seg input{position:absolute;opacity:0;width:0}
+.seg label:has(input:checked){background:var(--berry);border-color:var(--berry);color:#fff}
+.sub{justify-self:center;display:inline-flex;align-items:center;gap:8px;padding:9px 30px;border:0;border-radius:30px;background:var(--berry);color:#fff;font-weight:600;font-size:18px;cursor:pointer;box-shadow:0 6px 0 #4f2140}
+.sub:active{transform:translateY(4px);box-shadow:0 2px 0 #4f2140}
+.sub svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
+.done{font-size:15px;color:var(--muted);text-align:center;min-height:1.7em}
+footer{padding:36px 20px 70px}
+footer .n{font-weight:800;font-size:44px;line-height:1.3;color:var(--berry)}
+footer .w{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -200,88 +176,44 @@ html.js:not(.ready) #cover>*{opacity:0}
   </div>
 </div>
 
-<main>
-<section id="invite">
-  <div class="stagger">
-    <p class="eyebrow">Birthday Invitation</p>
-    <p class="lead">بكل حب وفرح</p>
-    <p class="host"><span>تدعوكم عائلة السيد</span>راشد خميس السويدي</p>
-    <p class="lead">لحضور حفلة عيد ميلاد ابنتهم</p>
-    <p class="big"><span class="foil">شمّا</span></p>
-    <div class="age" id="age"><b id="ageN">0</b><span>سنوات</span></div>
-    <div><div class="rule" style="margin-bottom:12px"><i></i></div>
-    <p class="when">يوم السبت · 13 مارس 2027<small>4:00 PM</small></p></div>
-  </div>
-</section>
 
-<section id="party" class="rise">
-  <p class="eyebrow">Party Details</p>
-  <h2 class="foil">تفاصيل الحفلة</h2>
-  <div class="rule"><i></i></div>
+<main>
+<section class="t w2 hero" id="invite">
+  <span class="hb" style="--c:#f3a3b6;top:26px;right:22px" aria-hidden="true"></span>
+  <span class="hb" style="--c:#9fc7c2;top:58px;right:52px;width:24px;height:30px;animation-delay:-2s" aria-hidden="true"></span>
+  <div class="five" aria-hidden="true"><b>5</b><span>سنوات</span></div>
+  <p class="eyebrow">Birthday Party</p>
+  <p class="nm">شمّا</p>
+  <p class="s">تكمل خمس سنوات، وتبا تحتفل وياكم</p>
+</section>
+<section class="t w2 inv">
+  <p>بكل حب وفرح، تدعوكم عائلة السيد</p><b>راشد خميس السويدي</b><p>لحضور حفلة عيد ميلاد ابنتهم</p>
+</section>
+<section class="t date"><small>السبت</small><p class="d">13</p><small>مارس 2027</small></section>
+<section class="t time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p class="h">4:00</p><small>العصر</small></section>
+<section class="t w2 cd"><p>باقي على الحفلة</p>
+  <div class="cdg"><span><b id="cdd">0</b><i>يوم</i></span><span><b id="ch">0</b><i>ساعة</i></span><span><b id="cm">0</b><i>دقيقة</i></span><span><b id="cs">0</b><i>ثانية</i></span></div></section>
+<section class="t w2 party" id="party"><h2>فرقع البالونات</h2>
   <div class="pops">
     <div class="pop"><button class="pb" type="button" style="--c:#f3a3b6;--d:5s" aria-label="فرقع البالونة الأولى"><i>1</i></button><div class="rv"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><small>الوقت</small><b>4:00 العصر</b></div></div>
     <div class="pop"><button class="pb" type="button" style="--c:#b9a3d6;--d:6s" aria-label="فرقع البالونة الثانية"><i>2</i></button><div class="rv"><svg viewBox="0 0 24 24"><path d="M9 3h6l-1 4 5 14H5l5-14z"/><path d="M10 7h4"/></svg><small>اللبس</small><b>اللون الوردي</b></div></div>
     <div class="pop"><button class="pb" type="button" style="--c:#9fc7c2;--d:5.5s" aria-label="فرقع البالونة الثالثة"><i>3</i></button><div class="rv"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M3 13h18M12 9v12M12 9c-2-4-7-4-6-1s6 1 6 1zm0 0c2-4 7-4 6-1s-6 1-6 1z"/></svg><small>المفاجأة</small><b>ساحر وألعاب</b></div></div>
   </div>
-  <p class="tap">فرقع البالونات وشوف المفاجآت</p>
-</section>
-
-<section id="date" class="rise">
-  <p class="eyebrow">Save the Date</p>
-  <h2 class="foil">يوم السبت</h2>
-  <div class="rule"><i></i></div>
-  <div class="leaf" id="leaf">
-    <div class="mo"><b>مارس 2027</b><span>MARCH</span></div>
-    <div class="cal" id="cal" aria-label="13 مارس 2027"></div>
-  </div>
   
-  <p class="left">باقي على الحفلة<b id="cd-d">–</b>يوم<span class="hms" id="cd-hms">– : – : –</span></p>
-</section>
-
-<section id="place" class="rise">
-  <p class="eyebrow">Venue</p>
-  <h2 class="foil">الموقع</h2>
-  <div class="rule"><i></i></div>
-  <div class="flip" id="flip"><div class="in">
-    <button type="button" class="face front" id="turn">
-      <span class="eyebrow" style="color:inherit;opacity:.8">Dubai</span>
-      <h3>حديقة المنزل</h3>
-      <span>الخوانيج، دبي</span>
-      <span class="ico"><span class="med"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4"/></svg></span><b>اقلب البطاقة للوصول</b></span>
-    </button>
-    <div class="face back" id="back">
-      <p style="font-size:22px;font-weight:700">الحفلة تبدأ 4:00 العصر</p>
-      <div class="icos">
-        <a class="ico" href="https://www.google.com/maps/search/?api=1&amp;query=25.2320%2C55.5370"><span class="med"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><b>افتح الخريطة</b></a>
-        <a class="ico" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D8%B9%D9%8A%D8%AF%20%D9%85%D9%8A%D9%84%D8%A7%D8%AF%20%D8%B4%D9%85%D9%91%D8%A7&amp;dates=20270313T120000Z/20270313T150000Z"><span class="med"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 9.5h16M8 3v4M16 3v4"/></svg></span><b>أضفه للتقويم</b></a>
-      </div>
-      <button type="button" class="turn" id="unturn">رجوع للبطاقة</button>
-    </div>
-  </div></div>
-</section>
-
-<section id="rsvp" class="rise">
-  <p class="eyebrow">RSVP</p>
-  <h2 class="foil">تأكيد الحضور</h2>
-  <div class="rule"><i></i></div>
+  <p class="tap">كل بالونة فيها تفصيل من الحفلة</p></section>
+<section class="t w2 venue"><h2>وين الحفلة؟</h2><p class="p">حديقة المنزل</p><p>الخوانيج، دبي</p>
+  <div class="acts"><a class="act solid" href="https://www.google.com/maps/search/?api=1&amp;query=25.2320%2C55.5370"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>الموقع</a><a class="act" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D8%B9%D9%8A%D8%AF%20%D9%85%D9%8A%D9%84%D8%A7%D8%AF%20%D8%B4%D9%85%D9%91%D8%A7&amp;dates=20270313T120000Z/20270313T150000Z"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 9.5h16M8 3v4M16 3v4"/></svg>أضفه للتقويم</a></div></section>
+<section class="t w2 rs"><h2>بتيي؟</h2>
   <form id="f" novalidate>
-    <label for="nm">الاسم<input id="nm" name="nm" autocomplete="name" required></label>
-    <div class="seg" role="group" aria-label="الحضور">
-      <label><input type="radio" name="att" value="yes" checked>بحضر بإذن الله</label>
-      <label><input type="radio" name="att" value="no">أعتذر عن الحضور</label>
-    </div>
-    <label for="cnt">عدد الحضور<select id="cnt" name="cnt"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
-    <label for="msg">اكتب أمنيتك لشمّا<textarea id="msg" name="msg"></textarea></label>
-    <button class="ico" type="submit"><span class="med"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></span><b>إرسال</b></button>
-    <p id="done" role="status"></p>
-  </form>
-</section>
+    <input name="nm" placeholder="اسمك" aria-label="الاسم" autocomplete="name">
+    <div class="seg" role="group" aria-label="الحضور"><label><input type="radio" name="att" value="yes" checked>بحضر بإذن الله</label><label><input type="radio" name="att" value="no">أعتذر</label></div>
+    <select name="cnt" aria-label="عدد الحضور"><option>شخص واحد</option><option>شخصين</option><option>3 أشخاص</option><option>4 أشخاص</option><option>5 أشخاص</option></select>
+    <textarea name="msg" placeholder="اكتب أمنيتك لشمّا" aria-label="أمنيتك لشمّا"></textarea>
+    <button class="sub" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>إرسال</button>
+    <p class="done" role="status"></p>
+  </form></section>
 </main>
-<footer>
-  <p class="n foil">شمّا</p>
-  <p class="d">13 | 03 | 2027</p>
-  <p class="w">كل عام وأنتِ بخير</p>
-</footer>
+<footer><p class="n">شمّا</p><p class="w">كل عام وأنتِ بخير</p></footer>
 
 <div id="bloom" aria-hidden="true"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -290,54 +222,31 @@ html.js:not(.ready) #cover>*{opacity:0}
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 (function(){const go=()=>document.documentElement.classList.add('ready');const f=document.fonts;
-  if(f&&f.load){Promise.all([f.load('700 44px "Aref Ruqaa"','شمّا تكمل خمس'),f.load('400 19px "Amiri"','تمنّى أمنية وطفّ الشمعة'),f.load('600 14px "Cormorant Garamond"','BIRTHDAY')]).then(go,go)}else go();setTimeout(go,4000)})();
-function once(el,fn,th){new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){fn();o.disconnect()}},{threshold:th}).observe(el)}
-const inv=$('invite'),bloom=$('bloom');
-function unlock(){document.body.classList.add('unlocked');window.scrollTo(0,0);setTimeout(()=>inv.classList.add('opened'),300)}
+  if(f&&f.load){Promise.all([f.load('800 44px "Baloo Bhaijaan 2"','شمّا تكمل خمس'),f.load('400 19px "Baloo Bhaijaan 2"','تمنّى أمنية وطفّ الشمعة')]).then(go,go)}else go();setTimeout(go,4000)})();
+function once(el,fn,th){new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){fn();o.disconnect()}},{threshold:th||.4}).observe(el)}
+function seen(sel,th){document.querySelectorAll(sel).forEach(el=>once(el,()=>el.classList.add('seen'),th))}
+function unlock(){document.body.classList.add('unlocked');window.scrollTo(0,0);setTimeout(()=>document.body.classList.add('opened'),250)}
 function openWithBloom(delay){if(reduce){unlock();return}
-  setTimeout(()=>bloom.classList.add('on'),delay);setTimeout(()=>{unlock();bloom.classList.remove('on')},delay+750)}
-
-// calendar leaf, weeks run Sunday to Saturday
-(function(){const Y=2027,M=3,D=13;let h='';
-for(const n of ['ح','ن','ث','ر','خ','ج','س'])h+='<span class="h">'+n+'</span>';
-const first=new Date(Y,M-1,1).getDay(),len=new Date(Y,M,0).getDate();
-for(let i=0;i<first;i++)h+='<span></span>';
-for(let k=1;k<=len;k++)h+='<span'+(k===D?' class="day"':'')+'>'+k+'</span>';
-$('cal').innerHTML=h;once($('leaf'),()=>$('leaf').classList.add('seen'),.7)})();
-
-// countdown
-let T=Date.parse('2027-03-13T16:00:00+04:00');const p2=n=>String(n).padStart(2,'0');
-function tick(){const s=Math.max(0,Math.floor((T-Date.now())/1000));
-  $('cd-d').textContent=Math.floor(s/86400);
-  $('cd-hms').textContent=p2(Math.floor(s%86400/3600))+' : '+p2(Math.floor(s%3600/60))+' : '+p2(s%60)}
-tick();setInterval(tick,1000);
-
-// venue card
-(function(){const flip=$('flip'),back=$('back');back.inert=true;
-$('turn').addEventListener('click',()=>{flip.classList.add('on');back.inert=false;$('turn').inert=true});
-$('unturn').addEventListener('click',()=>{flip.classList.remove('on');back.inert=true;$('turn').inert=false})})();
-
+  setTimeout(()=>$('bloom').classList.add('on'),delay);setTimeout(()=>{unlock();$('bloom').classList.remove('on')},delay+750)}
+const p2=n=>String(n).padStart(2,'0');
+// countdown: calls back with days, hours, minutes, seconds
+function countdown(T,cb){const t=()=>{const s=Math.max(0,Math.floor((T()-Date.now())/1000));cb(Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60)};t();setInterval(t,1000)}
 // sample only: replies are not saved anywhere
-(function(){const f=$('f');f.addEventListener('submit',e=>{e.preventDefault();
-  if(!$('nm').value.trim()){$('nm').focus();$('done').textContent='اكتب الاسم لو سمحت';return}
-  $('done').textContent='وصل ردك، شكراً لك (نموذج للعرض، ما ينحفظ الرد)';f.reset();confetti(innerWidth/2,innerHeight*.8,60)})})();
-
-// confetti on a fixed canvas
-const FX=$('fx'),fx=FX.getContext('2d');let parts=[],fxOn=false;
-const COLS=['#f3a3b6','#f1c99b','#b9a3d6','#9fc7c2','#e891a6','#ffffff'];
+function sampleForm(id,okText){const f=$(id);if(!f)return;f.addEventListener('submit',e=>{e.preventDefault();const n=f.querySelector('[name=nm]'),d=f.querySelector('.done');
+  if(n&&!n.value.trim()){n.focus();d.textContent='اكتب الاسم لو سمحت';return}
+  d.textContent=okText+' (نموذج للعرض، ما ينحفظ)';f.reset();confetti(innerWidth/2,innerHeight*.8,60)})}
+const FX=$('fx'),fx=FX.getContext('2d');let parts=[],fxOn=false;const COLS=['#f3a3b6','#f1c99b','#b9a3d6','#9fc7c2','#e891a6','#ffffff'];
 function fxSize(){const d=Math.min(devicePixelRatio||1,2);FX.width=innerWidth*d;FX.height=innerHeight*d;fx.setTransform(d,0,0,d,0,0)}
 fxSize();addEventListener('resize',fxSize);
 function confetti(x,y,n,spread){if(reduce)return;spread=spread||1;
   for(let i=0;i<n;i++){const a=-Math.PI/2+(Math.random()-.5)*2.2*spread,v=6+Math.random()*9;
     parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,w:5+Math.random()*7,h:3+Math.random()*5,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:COLS[i%COLS.length],l:0,round:Math.random()<.3})}
   if(!fxOn){fxOn=true;requestAnimationFrame(fxLoop)}}
-function fxLoop(){fx.clearRect(0,0,innerWidth,innerHeight);
-  parts=parts.filter(p=>p.y<innerHeight+30&&p.l<260);
+function fxLoop(){fx.clearRect(0,0,innerWidth,innerHeight);parts=parts.filter(p=>p.y<innerHeight+30&&p.l<260);
   for(const p of parts){p.l++;p.vy+=.22;p.vx*=.985;p.vy*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
     fx.save();fx.translate(p.x,p.y);fx.rotate(p.r);fx.fillStyle=p.c;
     if(p.round){fx.beginPath();fx.arc(0,0,p.w/2.4,0,6.28);fx.fill()}else{fx.scale(1,Math.cos(p.l/6));fx.fillRect(-p.w/2,-p.h/2,p.w,p.h)}fx.restore()}
   if(parts.length)requestAnimationFrame(fxLoop);else{fxOn=false;fx.clearRect(0,0,innerWidth,innerHeight)}}
-
 const cover=$('cover');let micStream=null;
 function blow(){if(cover.classList.contains('blown'))return;cover.classList.add('blown');stopMic();
   if(reduce){unlock();return}
@@ -355,11 +264,12 @@ $('mic').addEventListener('click',async()=>{const b=$('mic');if(micStream)return
     (function lis(){if(!micStream){A.close();return}an.getFloatTimeDomainData(buf);let s=0;for(const v of buf)s+=v*v;
       hot=Math.sqrt(s/buf.length)>.12?hot+1:0;if(hot>5){blow();return}requestAnimationFrame(lis)})()}
   catch(_){b.classList.remove('on');$('micT').textContent='ما وصلنا للمايك، المس الشمعة'}});
-// age counts up
-once($('age'),()=>{let n=0;const t=setInterval(()=>{$('ageN').textContent=++n;if(n>=5)clearInterval(t)},reduce?0:260)},.6);
-// balloons pop to reveal details
+// balloons pop
 document.querySelectorAll('.pop').forEach(p=>p.querySelector('.pb').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();
   p.classList.add('popped');confetti(r.left+r.width/2,r.top+r.height/2,40,2)}));
+
+seen('.t',.25);sampleForm('f','وصل ردك، نشوفك في الحفلة');
+countdown(()=>Date.parse('2027-03-13T16:00:00+04:00'),(d,h,m,s)=>{$('cdd').textContent=d;$('ch').textContent=p2(h);$('cm').textContent=p2(m);$('cs').textContent=p2(s)});
 </script>
 </body>
 </html>
