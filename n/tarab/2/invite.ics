@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Hayyakum//Invitation//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:n-tarab-2-20270211T170000Z@hayyakum.net
+DTSTAMP:20261215T101540Z
+DTSTART:20270211T170000Z
+DTEND:20270211T210000Z
+SUMMARY:جلسة طرب — زفاف إبراهيم وليد الحوسني
+LOCATION:بيت المعرس، الخوانيج، دبي
+URL:https://www.google.com/maps/search/?api=1&query=25.2285%2C55.5530
+DESCRIPTION:الموقع على الخريطة: https://www.google.com/maps
+ /search/?api=1&query=25.2285%2C55.5530
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:جلسة طرب — زفاف إبراهيم وليد الحوس
+ ني
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
