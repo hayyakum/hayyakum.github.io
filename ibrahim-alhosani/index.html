@@ -247,7 +247,6 @@ body.playing #snd i b{animation:eq .7s ease-in-out infinite alternate}
 <footer><p class="w">حيّاكم الله وبحضوركم تكتمل فرحتنا</p><p class="n foil">إبراهيم</p><p class="d">19 · 12 · 2026</p></footer>
 <a id="by" href="https://hayyakum.net/" target="_blank" rel="noopener"><b>حيّاكم</b><span>دعوات رقمية لكل المناسبات</span><i>صمّم دعوتك</i></a>
 
-<audio id="strumA" src="strum.mp3" preload="auto" playsinline></audio>
 <audio id="song" src="song.mp3" preload="auto" loop playsinline></audio>
 <button id="snd" type="button" aria-label="إيقاف الصوت"><i><b></b><b></b><b></b></i></button>
 <div id="more" aria-hidden="true"></div>
@@ -282,8 +281,8 @@ const sx=(i,y)=>TOPX[i]+(BOTX[i]-TOPX[i])*(y-NUT)/(BR-NUT);
 /* ---- oud sound (Karplus-Strong) ---- */
 // Arabic oud tuning, low to high (C2 F2 A2 D3 G3 C4); the strings on screen go low (right in RTL view? no: left) to high
 const FREQ=[65.41,87.31,110,146.83,196,261.63];
-let AC=null,BUF=[],MASTER=null;
-function audio(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();
+let AC=null,BUF=[],MASTER=null;const SYNTH=false;
+function audio(){if(!SYNTH)return null;if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();
   MASTER=AC.createGain();MASTER.gain.value=.45;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;MASTER.connect(lp);lp.connect(AC.destination);
   const sr=AC.sampleRate;FREQ.forEach(f=>{const len=Math.floor(sr*2.2),b=AC.createBuffer(1,len,sr),d=b.getChannelData(0),N=Math.round(sr/f);
     const ring=new Float32Array(N);for(let i=0;i<N;i++)ring[i]=Math.random()*2-1;
@@ -294,7 +293,7 @@ function audio(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;
     for(let i=0;i<400;i++)d[i]*=(i/400)*(i/400);BUF.push(b)})}
   if(AC.state!=='running')AC.resume();return AC}
 function pluck(i,delay,vol){STR[i].classList.remove('v');void STR[i].getBBox;requestAnimationFrame(()=>STR[i].classList.add('v'));
-  const a=AC;if(!a||!BUF[i])return;const s=a.createBufferSource(),g=a.createGain();s.buffer=BUF[i];
+  if(!SYNTH)return;const a=AC;if(!a||!BUF[i])return;const s=a.createBufferSource(),g=a.createGain();s.buffer=BUF[i];
   g.gain.value=(vol||1)*(i<2?.9:1.05);s.connect(g);g.connect(MASTER);s.start(a.currentTime+(delay||0))}
 
 /* ---- opening ---- */
@@ -324,10 +323,8 @@ function strum(gap,down){for(let k=0;k<6;k++){const i=down?5-k:k;pluck(i,k*gap,1
 /* first touch: the oud strum plays loud and clear, the song comes in one second later.
    iPhone only lets sound start inside a touch, so the song starts muted now and is unmuted after the strum. */
 let songOn=false,strummed=false;
-function playStrum(){if(strummed)return;const sa=$('strumA');try{sa.currentTime=0;const q=sa.play();if(q&&q.then)q.then(()=>{strummed=true},()=>{})}catch(e){}}
-function startSong(){playStrum();if(songOn)return;song.muted=true;const p=song.play();
-  const go=()=>{songOn=true;setTimeout(()=>{song.currentTime=0;song.muted=false;setSnd(true)},1000)};
-  if(p&&p.then)p.then(go,()=>{song.muted=false});else go()}
+function startSong(){if(songOn)return;song.muted=false;const p=song.play();
+  if(p&&p.then)p.then(()=>{songOn=true;setSnd(true)},()=>{});else{songOn=true;setSnd(true)}}
 function open(){if(opened)return;opened=true;cover.classList.add('go');
   snd.classList.add('show');startSong();
   if(reduce){unlock();return}
