@@ -283,17 +283,17 @@ const sx=(i,y)=>TOPX[i]+(BOTX[i]-TOPX[i])*(y-NUT)/(BR-NUT);
 
 /* ---- oud sound (Karplus-Strong) ---- */
 // Arabic oud tuning, low to high (C2 F2 A2 D3 G3 C4); the strings on screen go low (right in RTL view? no: left) to high
-const FREQ=[65.41,87.31,110,146.83,196,261.63];
+const FREQ=[146.83,196,220,293.66,329.63,392];
 let AC=null,BUF=[],MASTER=null;
 function audio(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();
-  MASTER=AC.createGain();MASTER.gain.value=.9;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;MASTER.connect(lp);lp.connect(AC.destination);
+  MASTER=AC.createGain();MASTER.gain.value=.45;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;MASTER.connect(lp);lp.connect(AC.destination);
   const sr=AC.sampleRate;FREQ.forEach(f=>{const len=Math.floor(sr*2.2),b=AC.createBuffer(1,len,sr),d=b.getChannelData(0),N=Math.round(sr/f);
     const ring=new Float32Array(N);for(let i=0;i<N;i++)ring[i]=Math.random()*2-1;
     // soften the pluck (oud is played with a risha, bright but round)
-    for(let p=0;p<2;p++)for(let i=1;i<N;i++)ring[i]=(ring[i]+ring[i-1])*.5;
-    let j=0;const damp=f<100?.996:.993;
+    for(let p=0;p<6;p++)for(let i=1;i<N;i++)ring[i]=(ring[i]+ring[i-1])*.5;
+    let j=0;const damp=.9965;
     for(let i=0;i<len;i++){const nx=(j+1)%N,v=ring[j];d[i]=v;ring[j]=damp*.5*(v+ring[nx]);j=nx}
-    for(let i=0;i<300;i++)d[i]*=i/300;BUF.push(b)})}
+    for(let i=0;i<400;i++)d[i]*=(i/400)*(i/400);BUF.push(b)})}
   if(AC.state!=='running')AC.resume();return AC}
 function pluck(i,delay,vol){STR[i].classList.remove('v');void STR[i].getBBox;requestAnimationFrame(()=>STR[i].classList.add('v'));
   const a=AC;if(!a||!BUF[i])return;const s=a.createBufferSource(),g=a.createGain();s.buffer=BUF[i];
