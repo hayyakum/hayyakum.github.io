@@ -246,6 +246,7 @@ body.playing #snd i b{animation:eq .7s ease-in-out infinite alternate}
 <footer><p class="w">حيّاكم الله وبحضوركم تكتمل فرحتنا</p><p class="n foil">إبراهيم</p><p class="d">19 · 12 · 2026</p></footer>
 <a id="by" href="https://hayyakum.net/" target="_blank" rel="noopener"><b>حيّاكم</b><span>دعوات رقمية لكل المناسبات</span><i>صمّم دعوتك</i></a>
 
+<audio id="strumA" src="strum.mp3" preload="auto" playsinline></audio>
 <audio id="song" src="song.mp3" preload="auto" loop playsinline></audio>
 <button id="snd" type="button" aria-label="إيقاف الصوت"><i><b></b><b></b><b></b></i></button>
 <div id="veil" aria-hidden="true"></div>
@@ -254,6 +255,7 @@ body.playing #snd i b{animation:eq .7s ease-in-out infinite alternate}
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const NS='http://www.w3.org/2000/svg';
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 (function(){const go=()=>document.documentElement.classList.add('ready');const f=document.fonts;
   if(f&&f.load){Promise.all([f.load('700 60px "Aref Ruqaa"','جلسة طرب إبراهيم'),f.load('400 18px "El Messiri"','مرّر إصبعك على أوتار العود'),f.load('600 12px "Cormorant Garamond"','A Night of Tarab')]).then(go,go)}else go();setTimeout(go,4000)})();
 
@@ -320,7 +322,7 @@ function strum(gap,down){for(let k=0;k<6;k++){const i=down?5-k:k;pluck(i,k*gap,1
 let songOn=false;
 function startSong(){if(songOn)return;const p=song.play();if(p&&p.then)p.then(()=>{songOn=true;setSnd(true)},()=>{});else{songOn=true;setSnd(true)}}
 function open(){if(opened)return;opened=true;cover.classList.add('go');
-  setTimeout(()=>strum(.06,true),120);
+  const sa=$('strumA');try{sa.currentTime=0;const q=sa.play();if(q&&q.catch)q.catch(()=>strum(.06,true))}catch(e){strum(.06,true)}
   snd.classList.add('show');startSong();
   if(reduce){unlock();return}
   setTimeout(()=>$('veil').classList.add('on'),700);setTimeout(()=>{unlock();$('veil').classList.remove('on')},1500)}
