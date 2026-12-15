@@ -138,6 +138,13 @@ footer .d{font-family:var(--f-lat);font-weight:600;letter-spacing:.4em;font-size
 #by i{font-style:normal;margin-top:10px;padding:5px 16px 7px;border:1px solid rgba(195,147,73,.5);border-radius:20px;font-size:14px;color:var(--brass-l)}
 .js body:not(.unlocked)>#by{display:none}
 footer{padding-bottom:40px!important}
+#more{position:fixed;z-index:7;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);display:grid;justify-items:center;gap:0;color:var(--brass-l);font-size:13px;line-height:1.4;pointer-events:none;opacity:0;transition:opacity .6s}
+body.opened #more{opacity:.9}
+body.opened #more.gone{opacity:0}
+#more::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:150px;height:90px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(17,12,9,.85),rgba(17,12,9,0))}
+#more svg{width:22px;height:30px;animation:nudge 1.6s ease-in-out infinite}
+#more svg+svg{margin-top:-16px;opacity:.5;animation-delay:.15s}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
 #snd{position:fixed;z-index:8;inset:auto auto 16px 16px;width:46px;height:46px;border-radius:50%;border:1px solid var(--brass);background:rgba(17,12,9,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:none;place-items:center;cursor:pointer;box-shadow:0 8px 18px -8px rgba(0,0,0,.8)}
 #snd.show{display:grid}
 #snd i{display:flex;gap:3px;align-items:flex-end;height:16px}
@@ -203,14 +210,12 @@ body.playing #snd i b{animation:eq .7s ease-in-out infinite alternate}
 </section>
 
 <section class="sec">
-  <span class="idx">01</span>
   <h2>المعرس</h2>
   <figure class="arch reveal"><img src="groom.jpg" alt="المعرس إبراهيم وليد الحوسني" width="720" height="900" loading="lazy"></figure>
   <i class="base"></i>
 </section>
 
 <section class="sec">
-  <span class="idx">02</span>
   <h2>يحييها الفنان</h2>
   <div class="art reveal">
     <div class="aph"><img src="artist.jpg" alt="الفنان علاء الشهري" width="720" height="822" loading="lazy"></div>
@@ -221,7 +226,6 @@ body.playing #snd i b{animation:eq .7s ease-in-out infinite alternate}
 </section>
 
 <section class="sec">
-  <span class="idx">03</span>
   <h2>الموعد</h2>
   <div class="reveal">
     <div class="when"><span class="side"><small>اليوم</small>السبت</span><span class="day">19</span><span class="side"><small>الساعة</small><span style="direction:ltr;display:inline-block">9:00</span> مساءً</span></div>
@@ -232,7 +236,6 @@ body.playing #snd i b{animation:eq .7s ease-in-out infinite alternate}
 </section>
 
 <section class="sec">
-  <span class="idx">04</span>
   <h2>المكان</h2>
   <div class="place reveal">
     <svg class="door" viewBox="0 0 150 120" aria-hidden="true"><path d="M30 118V48Q75 2 120 48V118" fill="rgba(59,37,22,.6)" stroke="#c39349" stroke-width="1.2"/><path d="M42 118V54Q75 18 108 54V118" fill="none" stroke="#c39349" stroke-width=".7" opacity=".7"/><path d="M75 30V118" stroke="#c39349" stroke-width=".7" opacity=".7"/><circle cx="68" cy="84" r="2.2" fill="#f0d49a"/><circle cx="82" cy="84" r="2.2" fill="#f0d49a"/><path d="M10 118H140" stroke="#c39349" stroke-width="1.2"/></svg>
@@ -249,6 +252,7 @@ body.playing #snd i b{animation:eq .7s ease-in-out infinite alternate}
 <audio id="strumA" src="strum.mp3" preload="auto" playsinline></audio>
 <audio id="song" src="song.mp3" preload="auto" loop playsinline></audio>
 <button id="snd" type="button" aria-label="إيقاف الصوت"><i><b></b><b></b><b></b></i></button>
+<div id="more" aria-hidden="true">انزل تحت<svg viewBox="0 0 22 30"><path d="M3 10l8 8 8-8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><svg viewBox="0 0 22 30"><path d="M3 10l8 8 8-8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div>
 <div id="veil" aria-hidden="true"></div>
 
 <script>
@@ -282,7 +286,7 @@ const sx=(i,y)=>TOPX[i]+(BOTX[i]-TOPX[i])*(y-NUT)/(BR-NUT);
 const FREQ=[65.41,87.31,110,146.83,196,261.63];
 let AC=null,BUF=[],MASTER=null;
 function audio(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();
-  MASTER=AC.createGain();MASTER.gain.value=.55;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;MASTER.connect(lp);lp.connect(AC.destination);
+  MASTER=AC.createGain();MASTER.gain.value=.9;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;MASTER.connect(lp);lp.connect(AC.destination);
   const sr=AC.sampleRate;FREQ.forEach(f=>{const len=Math.floor(sr*2.2),b=AC.createBuffer(1,len,sr),d=b.getChannelData(0),N=Math.round(sr/f);
     const ring=new Float32Array(N);for(let i=0;i<N;i++)ring[i]=Math.random()*2-1;
     // soften the pluck (oud is played with a risha, bright but round)
@@ -319,21 +323,27 @@ cover.addEventListener('pointerup',e=>{audio();startSong();if(opened)return;
   last=null;if(plucks>=3)open()});
 cover.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();audio();strum(.03);open()}});
 function strum(gap,down){for(let k=0;k<6;k++){const i=down?5-k:k;pluck(i,k*gap,1)}}
-let songOn=false;
-function startSong(){if(songOn)return;const p=song.play();if(p&&p.then)p.then(()=>{songOn=true;setSnd(true)},()=>{});else{songOn=true;setSnd(true)}}
+/* first touch: the oud strum plays loud and clear, the song comes in one second later.
+   iPhone only lets sound start inside a touch, so the song starts muted now and is unmuted after the strum. */
+let songOn=false,strummed=false;
+function playStrum(){if(strummed)return;const sa=$('strumA');try{sa.currentTime=0;const q=sa.play();if(q&&q.then)q.then(()=>{strummed=true},()=>{})}catch(e){}}
+function startSong(){playStrum();if(songOn)return;song.muted=true;const p=song.play();
+  const go=()=>{songOn=true;setTimeout(()=>{song.currentTime=0;song.muted=false;setSnd(true)},1000)};
+  if(p&&p.then)p.then(go,()=>{song.muted=false});else go()}
 function open(){if(opened)return;opened=true;cover.classList.add('go');
-  const sa=$('strumA');try{sa.currentTime=0;const q=sa.play();if(q&&q.catch)q.catch(()=>strum(.06,true))}catch(e){strum(.06,true)}
   snd.classList.add('show');startSong();
   if(reduce){unlock();return}
-  setTimeout(()=>$('veil').classList.add('on'),700);setTimeout(()=>{unlock();$('veil').classList.remove('on')},1500)}
+  setTimeout(()=>$('veil').classList.add('on'),900);setTimeout(()=>{unlock();$('veil').classList.remove('on')},1700)}
 function unlock(){document.body.classList.add('unlocked');window.scrollTo(0,0);setTimeout(()=>document.body.classList.add('opened'),250)}
 
 /* ---- song toggle ---- */
 function setSnd(on){snd.classList.toggle('on',on);document.body.classList.toggle('playing',on);snd.setAttribute('aria-label',on?'إيقاف الصوت':'تشغيل الصوت');
 }
-snd.addEventListener('click',()=>{if(song.paused){const p=song.play();if(p&&p.then)p.then(()=>setSnd(true),()=>{});else setSnd(true)}else{song.pause();setSnd(false)}});
+snd.addEventListener('click',()=>{song.muted=false;if(song.paused){const p=song.play();if(p&&p.then)p.then(()=>setSnd(true),()=>{});else setSnd(true)}else{song.pause();setSnd(false)}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!song.paused){song.pause();setSnd(false);snd.dataset.r=1}else if(!document.hidden&&snd.dataset.r){delete snd.dataset.r;song.play().then(()=>setSnd(true),()=>{})}});
 
+/* ---- scroll cue: shows until the guest nears the end ---- */
+addEventListener('scroll',()=>$('more').classList.toggle('gone',scrollY+innerHeight>document.documentElement.scrollHeight-260),{passive:true});
 /* ---- reveals and countdown ---- */
 document.querySelectorAll('.reveal').forEach(el=>new IntersectionObserver((en,o)=>{if(en[0].isIntersecting){el.classList.add('seen');o.disconnect()}},{threshold:.3}).observe(el));
 const p2=n=>String(n).padStart(2,'0'),T=Date.parse('2026-12-19T21:00:00+04:00');
