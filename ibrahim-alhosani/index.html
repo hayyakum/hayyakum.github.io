@@ -198,7 +198,7 @@ body.playing #snd i b{animation:eq .7s ease-in-out infinite alternate}
 <section class="sec">
   <span class="idx">01</span>
   <h2>المعرس</h2>
-  <figure class="arch reveal"><img src="groom.jpg" alt="المعرس إبراهيم وليد الحوسني" width="720" height="900" loading="lazy"><figcaption><small>عساه مبارك</small>إبراهيم</figcaption></figure>
+  <figure class="arch reveal"><img src="groom.jpg" alt="المعرس إبراهيم وليد الحوسني" width="720" height="900" loading="lazy"></figure>
   <i class="base"></i>
 </section>
 
@@ -210,7 +210,6 @@ body.playing #snd i b{animation:eq .7s ease-in-out infinite alternate}
     <p>بصوته وعوده</p>
     <p class="who foil">علاء الشهري</p>
     <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <p class="eqc" id="eqc"></p>
   </div>
 </section>
 
@@ -289,7 +288,7 @@ function pluck(i,delay,vol){STR[i].classList.remove('v');void STR[i].getBBox;req
 /* ---- opening ---- */
 const cover=$('cover'),oud=$('oud'),song=$('song'),snd=$('snd'),DOTS=[...document.querySelectorAll('.dots i')];
 let plucks=0,opened=false,last=null;
-function count(n){plucks+=n;DOTS.forEach((d,k)=>d.classList.toggle('on',k<Math.min(4,Math.floor(plucks/1.5))));
+function count(n){plucks+=n;DOTS.forEach((d,k)=>d.classList.toggle('on',k<Math.min(4,Math.ceil(plucks*4/3))));
   oud.classList.add('lit');clearTimeout(count.t);count.t=setTimeout(()=>oud.classList.remove('lit'),300)}
 function floatNote(x,y){if(reduce)return;const n=document.createElement('span');n.className='note';n.textContent=Math.random()<.5?'♪':'♫';
   n.style.left=(x-8)+'px';n.style.top=(y-14)+'px';cover.appendChild(n);
@@ -298,27 +297,30 @@ function toSvg(e){const p=oud.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const
 function crossings(a,b){const out=[];if(!a)return out;const y=Math.min(BR,Math.max(NUT,(a.y+b.y)/2));
   for(let i=0;i<6;i++){const x=sx(i,y);if((a.x-x)*(b.x-x)<0)out.push(i)}
   if(b.x<a.x)out.reverse();return out}
-cover.addEventListener('pointerdown',e=>{audio();last=toSvg(e);cover.setPointerCapture&&cover.setPointerCapture(e.pointerId);last.moved=0});
+cover.addEventListener('pointerdown',e=>{audio();startSong();last=toSvg(e);cover.setPointerCapture&&cover.setPointerCapture(e.pointerId);last.moved=0});
 cover.addEventListener('pointermove',e=>{if(!last||opened)return;const p=toSvg(e);const hit=crossings(last,p);
   if(p.y>NUT-30&&p.y<BR+60)hit.forEach((i,k)=>{pluck(i,k*.012,.9);count(1);floatNote(e.clientX,e.clientY)});
   if(Math.hypot(p.x-last.x,p.y-last.y)>2)last.moved=(last.moved||0)+1;p.moved=last.moved;last=p});
-cover.addEventListener('pointerup',e=>{audio();if(opened)return;
+cover.addEventListener('touchend',()=>{audio();startSong()},{passive:true});
+cover.addEventListener('pointerup',e=>{audio();startSong();if(opened)return;
   if(last&&(last.moved||0)<3){ // a tap: pluck the nearest string, or strum everything when tapped off the strings
     const p=toSvg(e);let best=-1,bd=1e9;for(let i=0;i<6;i++){const d=Math.abs(sx(i,Math.min(BR,Math.max(NUT,p.y)))-p.x);if(d<bd){bd=d;best=i}}
     if(bd<14&&p.y>NUT-10&&p.y<BR+20){pluck(best,0,1);count(1.5)}else{strum(.025);count(3)}floatNote(e.clientX,e.clientY)}
-  last=null;if(plucks>=6)open()});
+  last=null;if(plucks>=3)open()});
 cover.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();audio();strum(.03);open()}});
 function strum(gap,down){for(let k=0;k<6;k++){const i=down?5-k:k;pluck(i,k*gap,1)}}
+let songOn=false;
+function startSong(){if(songOn)return;const p=song.play();if(p&&p.then)p.then(()=>{songOn=true;setSnd(true)},()=>{});else{songOn=true;setSnd(true)}}
 function open(){if(opened)return;opened=true;cover.classList.add('go');
   setTimeout(()=>strum(.06,true),120);
-  snd.classList.add('show');const p=song.play();if(p&&p.then)p.then(()=>setSnd(true),()=>setSnd(false));else setSnd(true);
+  snd.classList.add('show');startSong();
   if(reduce){unlock();return}
   setTimeout(()=>$('veil').classList.add('on'),700);setTimeout(()=>{unlock();$('veil').classList.remove('on')},1500)}
 function unlock(){document.body.classList.add('unlocked');window.scrollTo(0,0);setTimeout(()=>document.body.classList.add('opened'),250)}
 
 /* ---- song toggle ---- */
 function setSnd(on){snd.classList.toggle('on',on);document.body.classList.toggle('playing',on);snd.setAttribute('aria-label',on?'إيقاف الصوت':'تشغيل الصوت');
-  $('eqc').textContent=on?'تسمعون الحين مقطع من صوته':'اضغط زر الصوت تحت عشان تسمعه'}
+}
 snd.addEventListener('click',()=>{if(song.paused){const p=song.play();if(p&&p.then)p.then(()=>setSnd(true),()=>{});else setSnd(true)}else{song.pause();setSnd(false)}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!song.paused){song.pause();setSnd(false);snd.dataset.r=1}else if(!document.hidden&&snd.dataset.r){delete snd.dataset.r;song.play().then(()=>setSnd(true),()=>{})}});
 
