@@ -281,7 +281,7 @@ const sx=(i,y)=>TOPX[i]+(BOTX[i]-TOPX[i])*(y-NUT)/(BR-NUT);
 
 /* ---- oud sound (Karplus-Strong) ---- */
 // Arabic oud tuning, low to high (C2 F2 A2 D3 G3 C4); the strings on screen go low (right in RTL view? no: left) to high
-const FREQ=[146.83,196,220,293.66,329.63,392];
+const FREQ=[65.41,87.31,110,146.83,196,261.63];
 let AC=null,BUF=[],MASTER=null;
 function audio(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();
   MASTER=AC.createGain();MASTER.gain.value=.45;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;MASTER.connect(lp);lp.connect(AC.destination);
