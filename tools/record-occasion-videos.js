@@ -20,6 +20,9 @@ const jobs={
    await to(p,'main section:nth-of-type(3)',2600,60);await p.waitForTimeout(1800);await to(p,'main section:nth-of-type(4)',2400,60);await p.waitForTimeout(1400)},
  'corp-basic':async p=>{await p.goto(B+'n/corp/');await p.waitForTimeout(2200);await p.click('#cover');await p.waitForTimeout(3600);
    await to(p,'main section:nth-of-type(3)',2600,60);await p.waitForTimeout(1800);await to(p,'main section:nth-of-type(4)',2400,60);await p.waitForTimeout(1400)},
+ tarab:async p=>{await p.goto(B+'n/tarab/');await p.waitForTimeout(2200);const r=await (await p.$('#oud')).boundingBox(),y=r.y+r.height*.62;
+   for(let s=0;s<2;s++){await p.mouse.move(r.x+r.width*.15,y);await p.mouse.down();for(let k=0;k<=14;k++)await p.mouse.move(r.x+r.width*(.15+.7*k/14),y,{steps:2});await p.mouse.up();await p.waitForTimeout(250)}
+   await p.waitForTimeout(3200);await to(p,'.arch',2400,140);await p.waitForTimeout(1200);await to(p,'.art',2400,90);await p.waitForTimeout(1200);await to(p,'.when',2400,160);await p.waitForTimeout(1600);await to(p,'.place',2200,120);await p.waitForTimeout(900)},
  birthday:async p=>{await p.goto(B+'n/birthday/');await p.waitForTimeout(2200);await p.click('#cake');await p.waitForTimeout(3800);
    await to(p,'#party',2400,120);await p.waitForTimeout(700);
    for(const b of await p.$$('#party .pb')){await b.click({force:true});await p.waitForTimeout(800)}
