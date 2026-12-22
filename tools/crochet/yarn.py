@@ -1,5 +1,5 @@
 # ورد وأوراق كورشيه مرسومة بالكود (بدون أي أداة مدفوعة). يحتاج numpy و scipy و Pillow.
-# python3 tools/crochet/yarn.py  ثم  python3 tools/crochet/comp.py <مجلد البطاقة>. الألوان (RGB) في آخر الملف.
+# python3 tools/crochet/yarn.py  ثم  python3 tools/crochet/branch.py <مجلد البطاقة> (للدانتيل). الألوان (RGB) في آخر الملف.
 import numpy as np, math, os, tempfile
 from PIL import Image
 from scipy.ndimage import gaussian_filter
