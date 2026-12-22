@@ -1,5 +1,5 @@
 const {chromium}=require('playwright');const B='http://localhost:8765/';
-(async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2});const p=await c.newPage();
+(async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2});const p=await c.newPage();await p.addInitScript(()=>{const h=()=>{const s=document.createElement('style');s.textContent='#demo{display:none!important}';document.head.append(s)};document.addEventListener('DOMContentLoaded',h)});
 for(const col of ['royal','olive','rose','sky','night']){await p.goto(B+'n/'+col+'/');await p.waitForTimeout(2200);await p.screenshot({path:`st/c-${col}.png`})}
 await p.goto(B+'n/royal/');await p.waitForTimeout(2200);await p.screenshot({path:'st/env.png',clip:{x:0,y:330,width:390,height:310}});
 await p.mouse.click(195,515);await p.waitForTimeout(3500);await p.screenshot({path:'st/card.png'});
