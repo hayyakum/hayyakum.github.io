@@ -104,6 +104,23 @@ def leaf(out,col,N=1000,seed=1,bend=.12):
     for i in range(n):
         a,b=mid(i/n),mid((i+1)/n); vst(cv,a,math.atan2(b[1]-a[1],b[0]-a[0]),r*2.2,r*.95,col*.86,30)
     return cv.render(out)
+def lace(out,col,N=1500,seed=9,shells=36):
+    """دائرة دانتيل مفتوحة من الوسط: سلسلة، أعمدة رفيعة، وأقواس بطرف بيكو"""
+    global rng; rng=np.random.default_rng(seed); cv=Cv(N); c=N/2; col=np.array(col,float); r=N*.0031; R0=N*.415
+    P=lambda R,a:(c+math.cos(a)*R,c+math.sin(a)*R)
+    for R,k in((R0,1.),(R0+r*9,.99)):
+        n=int(2*math.pi*R/(r*2.6))
+        for i in range(n): vst(cv,P(R,2*math.pi*i/n),2*math.pi*i/n+math.pi/2,r*2.1,r,col*k,14)
+    n=shells*5
+    for i in range(n):
+        a=2*math.pi*i/n; cv.strand([P(R0+(r*9)*t,a) for t in np.linspace(0,1,5)],r*.95,col*.98,8,taper=.9)
+    for j in range(shells):
+        a0=2*math.pi*j/shells; w=2*math.pi/shells; Rb=R0+r*10
+        for lift,rad in((r*8,.85),(r*15,1.)):
+            cv.strand([P(Rb+lift*math.sin(math.pi*t)**.7,a0+w*t) for t in np.linspace(0,1,22)],r*rad,col,12)
+        for t in(.3,.5,.7): cv.strand([P(Rb+r*8*math.sin(math.pi*t)**.7,a0+w*t),P(Rb+r*15*math.sin(math.pi*t)**.7,a0+w*t)],r*.7,col*.98,10,taper=.9)
+        x,y=P(Rb+r*17.5,a0+w/2); cv.strand([(x+math.cos(q)*r*1.8,y+math.sin(q)*r*1.8) for q in np.linspace(0,6.6,12)],r*.7,col,13,taper=1)
+    return cv.render(out)
 if __name__=='__main__':
     D=os.path.join(tempfile.gettempdir(),'crochet')+'/'; os.makedirs(D,exist_ok=True)
     from multiprocessing import Pool
@@ -112,6 +129,7 @@ if __name__=='__main__':
      (rose,(D+'r3.png',[(222,156,170),(228,168,180),(234,180,190),(239,193,201)]),dict(seed=3,layers=((6,.98),(5,.74),(5,.52),(3,.34)))),
      (rose,(D+'r4.png',[(244,210,215),(222,156,170)]),dict(N=640,seed=5,layers=((5,.98),),yarn=.0125)),
      (rose,(D+'r5.png',[(232,176,187),(250,232,232)]),dict(N=640,seed=6,layers=((5,.98),),yarn=.0125)),
+     (lace,(D+'lace.png',(253,246,241)),{}),
      (leaf,(D+'l1.png',(157,162,115)),dict(seed=1)),(leaf,(D+'l2.png',(178,181,139)),dict(seed=2,bend=-.08))]
     with Pool(4) as p:
         for h in [p.apply_async(*j) for j in J]: h.get()
