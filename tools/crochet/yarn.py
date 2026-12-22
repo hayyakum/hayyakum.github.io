@@ -37,7 +37,7 @@ class Cv:
         n=1/np.sqrt(gx*gx+gy*gy+1.1); lx,ly,lz=-.42,-.58,.70
         dif=np.clip((-gx*lx-gy*ly+lz)*n,0,1)
         ao=1-np.clip((gaussian_filter(f,9)-f)/42,0,.55)-np.clip((gaussian_filter(f,30)-f)/130,0,.3)
-        sh=(.66+.50*dif)*(.30+.70*ao)*(.35+.65*s.g)
+        sh=(.76+.38*dif)*(.42+.58*ao)*(.45+.55*s.g)
         c=s.c*sh[...,None]
         c=c+(255-c)*(np.clip(dif-.82,0,1)*.55)[...,None]
         warm=np.array([1.0,.93,.93]); w=np.clip(1-sh,0,1)[...,None]; c=c*(1-w*(1-warm)*1.2)   # soft coloured shadows
@@ -72,25 +72,25 @@ def petal(cv,cx,cy,ang,r0,r1,half,col,z,r,lift=14):
         u2=u+.02; e2=edge(min(u2,1))+r*.6
         p=(cx+math.cos(th)*e,cy+math.sin(th)*e); p2=(cx+math.cos(ang+u2*half)*e2,cy+math.sin(ang+u2*half)*e2)
         vst(cv,p,math.atan2(p2[1]-p[1],p2[0]-p[0]),r*2.1,r*.92,col*1.05,z+lift*(1-.4*u*u)+r*.5)
-def rose(out,pal,N=1300,seed=1,layers=((7,.98),(6,.76),(5,.55),(4,.37))):
-    global rng; rng=np.random.default_rng(seed); cv=Cv(N); c=N/2; R=N*.43; r=N*.0125
+def rose(out,pal,N=1300,seed=1,layers=((7,.98),(6,.76),(5,.55),(4,.37)),yarn=.0082):
+    global rng; rng=np.random.default_rng(seed); cv=Cv(N); c=N/2; R=N*.43; r=N*yarn
     for k,(n,f) in enumerate(layers):
         off=rng.random()*6.28; col=np.array(pal[min(k,len(pal)-1)],float)
         for j in range(n):
             a=off+j*2*math.pi/n+rng.normal(0,.05)
-            petal(cv,c,c,a,R*f*.20,R*f*(1+rng.normal(0,.03)),math.pi/n*1.24,col*(1+rng.normal(0,.025)),k*30+(j%2)*13+j*.6,r*(1-.05*k))
+            petal(cv,c,c,a,R*f*.20,R*f*(1+rng.normal(0,.03)),math.pi/n*1.24,col*(1+rng.normal(0,.025)),k*19+(j%2)*8+j*.5,r*(1-.05*k),lift=9)
     # rolled heart: a spiral of V stitches
     col=np.array(pal[-1],float); th=0.
     while True:
         rr=R*.215*(1-th/(2*math.pi*3.1))
         if rr<r*.7: break
-        p=(c+math.cos(th)*rr,c+math.sin(th)*rr); vst(cv,p,th+math.pi/2+.12,r*2.1,r*1.0,col*(1.0+.02*th/6),len(layers)*30+26+th*3.2)
+        p=(c+math.cos(th)*rr,c+math.sin(th)*rr); vst(cv,p,th+math.pi/2+.12,r*2.1,r*1.0,col*(1.0+.02*th/6),len(layers)*19+17+th*2)
         th+=r*2.5/max(rr,r*2.2)
     return cv.render(out)
 def leaf(out,col,N=1000,seed=1,bend=.12):
-    global rng; rng=np.random.default_rng(seed); cv=Cv(N); r=N*.0135; col=np.array(col,float); L=N*.84; x0=N*.08
+    global rng; rng=np.random.default_rng(seed); cv=Cv(N); r=N*.0105; col=np.array(col,float); L=N*.84; x0=N*.08
     mid=lambda t:(x0+L*t,N/2+math.sin(t*math.pi)*-N*bend)
-    wid=lambda t:N*.165*math.sin(math.pi*min(max(t,0),1)**.82)**.85
+    wid=lambda t:N*.125*math.sin(math.pi*min(max(t,0),1)**.82)**.85
     n=int(L/(r*2.15))
     for sd in(-1,1):
         E=[]
@@ -107,11 +107,11 @@ def leaf(out,col,N=1000,seed=1,bend=.12):
 if __name__=='__main__':
     D=os.path.join(tempfile.gettempdir(),'crochet')+'/'; os.makedirs(D,exist_ok=True)
     from multiprocessing import Pool
-    J=[(rose,(D+'r1.png',[(219,140,156),(228,157,170),(236,176,187),(242,195,203)]),dict(seed=1)),
-     (rose,(D+'r2.png',[(246,216,218),(248,222,224),(243,202,208),(236,178,189)]),dict(seed=2)),
-     (rose,(D+'r3.png',[(196,108,128),(206,122,141),(216,139,155),(225,156,170)]),dict(N=1100,seed=3,layers=((6,.98),(5,.72),(4,.47)))),
-     (rose,(D+'r4.png',[(240,196,203),(214,128,146)]),dict(N=640,seed=5,layers=((5,.98),))),
-     (rose,(D+'r5.png',[(222,146,161),(248,222,224)]),dict(N=640,seed=6,layers=((6,.98),))),
-     (leaf,(D+'l1.png',(133,137,86)),dict(seed=1)),(leaf,(D+'l2.png',(160,162,112)),dict(seed=2,bend=-.08))]
+    J=[(rose,(D+'r1.png',[(236,186,195),(240,197,205),(244,208,214),(247,218,222)]),dict(seed=1)),
+     (rose,(D+'r2.png',[(250,232,232),(250,228,229),(247,218,221),(242,203,209)]),dict(seed=2)),
+     (rose,(D+'r3.png',[(222,156,170),(228,168,180),(234,180,190),(239,193,201)]),dict(seed=3,layers=((6,.98),(5,.74),(5,.52),(3,.34)))),
+     (rose,(D+'r4.png',[(244,210,215),(222,156,170)]),dict(N=640,seed=5,layers=((5,.98),),yarn=.0125)),
+     (rose,(D+'r5.png',[(232,176,187),(250,232,232)]),dict(N=640,seed=6,layers=((5,.98),),yarn=.0125)),
+     (leaf,(D+'l1.png',(157,162,115)),dict(seed=1)),(leaf,(D+'l2.png',(178,181,139)),dict(seed=2,bend=-.08))]
     with Pool(4) as p:
         for h in [p.apply_async(*j) for j in J]: h.get()
