@@ -121,15 +121,55 @@ def lace(out,col,N=1500,seed=9,shells=36):
         for t in(.3,.5,.7): cv.strand([P(Rb+r*8*math.sin(math.pi*t)**.7,a0+w*t),P(Rb+r*15*math.sin(math.pi*t)**.7,a0+w*t)],r*.7,col*.98,10,taper=.9)
         x,y=P(Rb+r*17.5,a0+w/2); cv.strand([(x+math.cos(q)*r*1.8,y+math.sin(q)*r*1.8) for q in np.linspace(0,6.6,12)],r*.7,col,13,taper=1)
     return cv.render(out)
+def veil(im,out,col,a=.72,soft=.10):
+    """بطانة شفافة داخل البتلات وتفتيح خفيف للخيط"""
+    from scipy.ndimage import binary_fill_holes
+    A=np.asarray(im).astype(float); al=A[...,3:]/255; f=gaussian_filter(binary_fill_holes(al[...,0]>.35).astype(float),1.2)[...,None]*a
+    yarn=A[...,:3]*(1-soft)+np.array([255,246,244.])*soft; o=al+f*(1-al)
+    rgb=(yarn*al+np.array(col,float)*f*(1-al))/np.maximum(o,1e-4)
+    im=Image.fromarray(np.dstack([rgb,o*255]).clip(0,255).astype(np.uint8),'RGBA'); im.save(out); return im
+def airy(out,pal,n=5,layers=2,N=760,seed=1,y=.0085,threads=3):
+    """وردة خفيفة: بتلات مفتوحة (حلقة خيط وخيوط قليلة داخلها) مثل الدانتيل، بدون طبقات كثيفة"""
+    global rng; rng=np.random.default_rng(seed); cv=Cv(N); c=N/2; r=N*y
+    for k in range(layers):
+        R=N*.44*(1-.40*k); off=k*math.pi/n+.2; col=np.array(pal[min(k,len(pal)-1)],float); hw=math.pi/n*.98
+        for j in range(n):
+            a=off+j*2*math.pi/n+rng.normal(0,.03); z=k*22+j*.5
+            def pt(u,f=1.):                      # u: -1..1 حول حافة البتلة
+                th=a+hw*math.sin(u*math.pi/2)*(.96 if abs(u)<1 else 1); rr=R*(.16+.84*math.cos(u*math.pi/2)**.42)*(1-.05*math.exp(-(u/.16)**2))*f
+                return (c+math.cos(th)*rr,c+math.sin(th)*rr)
+            for i in range(threads):
+                u=-.62+1.24*i/(threads-1); e=pt(u,.96); b=(c+math.cos(a+u*.25)*R*.12,c+math.sin(a+u*.25)*R*.12)
+                cv.strand([(b[0]+(e[0]-b[0])*t,b[1]+(e[1]-b[1])*t) for t in np.linspace(0,1,7)],r*.72,col*1.0,z,taper=.8)
+            if layers==1: cv.strand([pt(u,.70) for u in np.linspace(-.8,.8,15)],r*.62,col*1.01,z+r*.8,taper=.8)
+            E=np.array([pt(u) for u in np.linspace(-1,1,60)]); q=np.r_[0,np.cumsum(np.hypot(*np.diff(E,axis=0).T))]; m=int(q[-1]/(r*2.5)); g=np.linspace(0,q[-1],m)
+            X=np.interp(g,q,E[:,0]); Y=np.interp(g,q,E[:,1])
+            for i in range(m-1): vst(cv,(X[i],Y[i]),math.atan2(Y[i+1]-Y[i],X[i+1]-X[i]),r*2.0,r*.85,col*1.01,z+r)
+    col=np.array(pal[-1],float)
+    for R,m in((N*.045,9),(N*.016,4)):
+        for i in range(m):
+            t=2*math.pi*i/m; vst(cv,(c+math.cos(t)*R,c+math.sin(t)*R),t+math.pi/2,r*2,r*.95,col,layers*22+14)
+    return veil(cv.render(out),out,np.array(pal[0],float)*.6+np.array([255,240,240.])*.4)
+def airy_leaf(out,col,N=700,seed=1,bend=.10):
+    """ورقة رفيعة مفتوحة: حافة وعرق وخيوط قليلة"""
+    global rng; rng=np.random.default_rng(seed); cv=Cv(N); r=N*.0095; col=np.array(col,float); L=N*.86; x0=N*.07
+    mid=lambda t:(x0+L*t,N/2-math.sin(t*math.pi)*N*bend); wid=lambda t:N*.105*math.sin(math.pi*t**.85)**.9 if 0<t<1 else 0
+    for sd in(-1,1):
+        for i in range(1,8):
+            t=i/8.6; m=mid(t); e=mid(min(t+.1,1)); w=wid(min(t+.1,.99)); cv.strand([(m[0]+(e[0]-m[0])*s,m[1]+(e[1]+sd*w-m[1])*s) for s in np.linspace(0,1,6)],r*.8,col,6,taper=.8)
+        E=np.array([(mid(t)[0],mid(t)[1]+sd*wid(t)) for t in np.linspace(0,1,50)]); q=np.r_[0,np.cumsum(np.hypot(*np.diff(E,axis=0).T))]; k=int(q[-1]/(r*2.5)); g=np.linspace(0,q[-1],k); X=np.interp(g,q,E[:,0]); Y=np.interp(g,q,E[:,1])
+        for i in range(k-1): vst(cv,(X[i],Y[i]),math.atan2(Y[i+1]-Y[i],X[i+1]-X[i]),r*2,r*.9,col*1.02,12)
+    cv.strand([mid(t) for t in np.linspace(0,1,30)],r*1.0,col*.96,16,taper=.8)
+    return veil(cv.render(out),out,col*.5+np.array([250,250,236.])*.5,.7,.05)
 if __name__=='__main__':
     D=os.path.join(tempfile.gettempdir(),'crochet')+'/'; os.makedirs(D,exist_ok=True)
     from multiprocessing import Pool
-    J=[(rose,(D+'r1.png',[(236,186,195),(240,197,205),(244,208,214),(247,218,222)]),dict(seed=1)),
-     (rose,(D+'r2.png',[(250,232,232),(250,228,229),(247,218,221),(242,203,209)]),dict(seed=2)),
-     (rose,(D+'r3.png',[(222,156,170),(228,168,180),(234,180,190),(239,193,201)]),dict(seed=3,layers=((6,.98),(5,.74),(5,.52),(3,.34)))),
-     (rose,(D+'r4.png',[(244,210,215),(222,156,170)]),dict(N=640,seed=5,layers=((5,.98),),yarn=.0125)),
-     (rose,(D+'r5.png',[(232,176,187),(250,232,232)]),dict(N=640,seed=6,layers=((5,.98),),yarn=.0125)),
+    J=[(airy,(D+'r1.png',[(236,180,191),(243,202,209),(222,150,166)]),dict(seed=1,n=6)),
+     (airy,(D+'r2.png',[(246,212,217),(249,224,227),(228,160,174)]),dict(seed=2,n=6)),
+     (airy,(D+'r3.png',[(231,168,181),(241,196,204),(250,230,230)]),dict(seed=3,n=5)),
+     (airy,(D+'r4.png',[(240,190,199),(222,150,166)]),dict(N=420,seed=5,layers=1,y=.016,threads=3)),
+     (airy,(D+'r5.png',[(232,170,183),(251,236,235)]),dict(N=420,seed=6,layers=1,y=.016,threads=3)),
      (lace,(D+'lace.png',(253,246,241)),{}),
-     (leaf,(D+'l1.png',(157,162,115)),dict(seed=1)),(leaf,(D+'l2.png',(178,181,139)),dict(seed=2,bend=-.08))]
+     (airy_leaf,(D+'l1.png',(164,171,122)),dict(seed=1)),(airy_leaf,(D+'l2.png',(184,190,146)),dict(seed=2,bend=-.08))]
     with Pool(4) as p:
         for h in [p.apply_async(*j) for j in J]: h.get()
