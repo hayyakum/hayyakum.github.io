@@ -40,6 +40,17 @@ button{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>:root{--champ:#2c2927}#cover .eyebrow,.hint{color:#ecdcae!important}.cv-names.foil{background-image:linear-gradient(100deg,#c9a352,#fff1c4 30%,#d9b866 52%,#fff6d8 76%,#c9a352)!important;filter:none!important}.front,.front .eyebrow,.front .ico{color:#f1e2b8!important}.front h3{color:#f6e7bf}footer .n.foil{background-image:linear-gradient(100deg,#c9a352,#fff1c4 30%,#d9b866 52%,#fff6d8 76%,#c9a352)}footer .d,footer .w{color:#e2c478!important}.guestp[hidden]{display:none}.guestp{position:absolute;inset:3.2% 0 auto;margin-inline:auto;width:max-content;padding:3px 20px 7px;border:1px solid #c9a352;background:rgba(255,251,240,.92);color:#33240f;font-size:17px;font-weight:700;line-height:1.5}.guestp b{display:block;font-family:var(--f-name);font-size:22px}.cv-top{inset:16% 0 auto!important}</style>
+<link rel="preload" href="/fonts/Hayyakum-Names.woff2" as="font" type="font/woff2" crossorigin>
+<style id="hy-font">
+@font-face{font-family:"Hayyakum Names";font-weight:400 700;font-display:block;size-adjust:122%;src:url(/fonts/Hayyakum-Names.woff2) format("woff2")}
+@font-face{font-family:Hayyakum;font-weight:400;font-display:block;size-adjust:112%;src:url(/fonts/Hayyakum-Regular.woff2) format("woff2")}
+@font-face{font-family:Hayyakum;font-weight:700;font-display:block;size-adjust:112%;src:url(/fonts/Hayyakum-Bold.woff2) format("woff2")}
+:root{--f-name:"Hayyakum Names","Aref Ruqaa","Amiri",serif;--f-body:"Hayyakum","Amiri",serif}
+h2,.cv-names,.names,.front h3,footer .n{font-weight:400;line-height:1.75}
+.foil{padding:.45em .15em .4em}h2.foil,p.foil,h3.foil{margin-top:-.05em}.front h3{margin-top:.3em}
+.cv-names small{display:block;line-height:1;margin:.1em 0 3.4vh}#cover .cv-names{font-size:min(10.6vw,4.9vh,50px);line-height:1.6}.names .amp{margin:.15em 0 .3em}
+#cover .cv-names{white-space:nowrap;font-size:min(11.5vw,5.6vh,54px);padding-top:.85em;margin-top:-.4em}#cover .cv-names small{display:inline;margin:0 .5em}
+</style>
 </head>
 <body>
 
@@ -69,7 +80,7 @@ html.js:not(.ready) .cv-top,html.js:not(.ready) .hint{opacity:0}
   <canvas id="dust" aria-hidden="true"></canvas>
   <span class="cv-top">
     <span class="eyebrow">Wedding Invitation</span>
-    <span class="cv-names foil">عيسـى <small>&amp;</small> فجـر</span>
+    <span class="cv-names foil">عيسى <small>&amp;</small> فجر</span>
   </span>
   <span class="sealmono" aria-hidden="true"></span>
   <span class="guestp" id="guestp" hidden>حياك الله<b id="guestn"></b></span><span class="ring" aria-hidden="true"></span>
@@ -115,7 +126,7 @@ html.js:not(.ready) .cv-top,html.js:not(.ready) .hint{opacity:0}
   <p class="amp">و</p>
   <p class="fam"><span>عائلة السيد</span>ناصر حمد</p>
   <p class="lead" style="margin-top:12px">بدعوتكم لحضور حفل زفاف نجليهما</p>
-  <p class="names"><span class="nm foil">عيسـى</span><span class="amp">&amp;</span><span class="nm foil">فجـر</span></p>
+  <p class="names"><span class="nm foil">عيسى</span><span class="amp">&amp;</span><span class="nm foil">فجر</span></p>
   <div class="rule" style="margin-bottom:14px"><i></i></div>
   <p class="when">يوم الجمعة · 5 مارس 2027</p>
 </section>
@@ -284,7 +295,7 @@ footer .w{font-family:var(--f-lat);font-style:italic;font-size:20px;color:var(--
 
 </main>
 <footer>
-  <p class="n foil">عيسـى | فجـر</p>
+  <p class="n foil">عيسى | فجر</p>
   <p class="d">05 | 03 | 2027</p>
   <p class="w">with love</p>
 </footer>
